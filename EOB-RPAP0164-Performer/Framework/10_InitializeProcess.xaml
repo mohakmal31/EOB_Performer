@@ -137,14 +137,21 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
             <p1:LoadTaxonomy DisplayName="Load Taxonomy of Project" sap:VirtualizedContainerService.HintSize="574.6666666666666,140" sap2010:WorkflowViewState.IdRef="LoadTaxonomy_1" Taxonomy="[out_DocTaxonomy]" />
-            <ui:ReadRange Range="{x:Null}" WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[configDT]" DisplayName="Read range Assets" sap:VirtualizedContainerService.HintSize="574.6666666666666,120" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="[in_AssetsSheet]" WorkbookPath="[in_ConfigFile]" />
+            <ui:ReadRange Range="{x:Null}" WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[configDT]" DisplayName="Read asset mappings from Settings" sap:VirtualizedContainerService.HintSize="574.6666666666666,120" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="Settings" WorkbookPath="[in_ConfigFile]" />
+            <If Condition="[Not configDT.Columns.Contains(&quot;Asset&quot;)]" DisplayName="Use Legacy Assets Sheet When Needed" sap:VirtualizedContainerService.HintSize="574.6666666666666,210" sap2010:WorkflowViewState.IdRef="If_LegacyAssetsSheet">
+              <If.Then>
+                <Sequence DisplayName="Read Legacy Asset Mappings" sap:VirtualizedContainerService.HintSize="416,160" sap2010:WorkflowViewState.IdRef="Sequence_LegacyAssetMappings">
+                  <ui:ReadRange Range="{x:Null}" WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[configDT]" DisplayName="Read range (Legacy Assets sheet)" sap:VirtualizedContainerService.HintSize="382,120" sap2010:WorkflowViewState.IdRef="ReadRange_LegacyAssets" SheetName="[in_AssetsSheet]" WorkbookPath="[in_ConfigFile]" />
+                </Sequence>
+              </If.Then>
+            </If>
             <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[configDT]" DisplayName="For each row - Get Assets" sap:VirtualizedContainerService.HintSize="574.6666666666666,1133.3333333333333" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
               <ui:ForEachRow.Body>
                 <ActivityAction x:TypeArguments="sd:DataRow">
                   <ActivityAction.Argument>
                     <DelegateInArgument x:TypeArguments="sd:DataRow" Name="row" />
                   </ActivityAction.Argument>
-                  <If Condition="[not String.IsNullOrWhiteSpace(row(&quot;Name&quot;).ToString)]" DisplayName="If empty row, skip" sap:VirtualizedContainerService.HintSize="540.6666666666666,911.3333333333334" sap2010:WorkflowViewState.IdRef="If_1">
+                  <If Condition="[Not String.IsNullOrWhiteSpace(row(&quot;Name&quot;).ToString) AndAlso Not String.IsNullOrWhiteSpace(row(&quot;Asset&quot;).ToString) AndAlso (Not configDT.Columns.Contains(&quot;AssetType&quot;) OrElse String.Equals(row(&quot;AssetType&quot;).ToString.Trim, &quot;Asset&quot;, StringComparison.OrdinalIgnoreCase))]" DisplayName="Process configured asset rows" sap:VirtualizedContainerService.HintSize="540.6666666666666,911.3333333333334" sap2010:WorkflowViewState.IdRef="If_1">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -195,7 +202,7 @@
                               <ActivityAction.Argument>
                                 <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
                               </ActivityAction.Argument>
-                              <If Condition="[not io_Config.Keys.Contains(row(&quot;Name&quot;).ToString)]" DisplayName="If - Check if Missing Setting" sap:VirtualizedContainerService.HintSize="334,153.33333333333334" sap2010:WorkflowViewState.IdRef="If_3">
+                              <If Condition="[Not io_Config.Keys.Contains(row(&quot;Name&quot;).ToString) OrElse String.IsNullOrWhiteSpace(io_Config(row(&quot;Name&quot;).ToString))]" DisplayName="If asset value is missing" sap:VirtualizedContainerService.HintSize="334,153.33333333333334" sap2010:WorkflowViewState.IdRef="If_3">
                                 <If.Then>
                                   <Sequence DisplayName="Asset Failed to Load Sequence" sap:VirtualizedContainerService.HintSize="416,382.4" sap2010:WorkflowViewState.IdRef="Sequence_7">
                                     <sap:WorkflowViewStateService.ViewState>

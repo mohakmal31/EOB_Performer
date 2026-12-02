@@ -1,0 +1,81 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="GetAssetFromSettings" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_ConfigFile" Type="InArgument(x:String)" />
+    <x:Property Name="in_AssetSettingName" Type="InArgument(x:String)" />
+    <x:Property Name="out_AssetValue" Type="OutArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>GetAssetFromSettings_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Get Asset From Settings" sap:VirtualizedContainerService.HintSize="846,680" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="settingsTable" />
+      <Variable x:TypeArguments="sd:DataRow[]" Name="matchingRows" />
+      <Variable x:TypeArguments="x:String" Name="assetName" />
+      <Variable x:TypeArguments="x:String" Name="assetFolder" />
+    </Sequence.Variables>
+    <ui:ReadRange Range="{x:Null}" WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[settingsTable]" DisplayName="Read Settings Sheet" sap:VirtualizedContainerService.HintSize="812,120" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="Settings" WorkbookPath="[in_ConfigFile]" />
+    <If Condition="[Not settingsTable.Columns.Contains(&quot;Asset&quot;) OrElse Not settingsTable.Columns.Contains(&quot;OrchestratorAssetFolder&quot;) OrElse Not settingsTable.Columns.Contains(&quot;AssetType&quot;)]" DisplayName="Validate Asset Settings Columns" sap:VirtualizedContainerService.HintSize="812,210" sap2010:WorkflowViewState.IdRef="If_Columns">
+      <If.Then>
+        <Throw Exception="[New Exception(&quot;Settings must include Asset, OrchestratorAssetFolder, and AssetType columns.&quot;)]" sap:VirtualizedContainerService.HintSize="334,48" sap2010:WorkflowViewState.IdRef="Throw_Columns" />
+      </If.Then>
+    </If>
+    <Assign sap:VirtualizedContainerService.HintSize="812,108" sap2010:WorkflowViewState.IdRef="Assign_MatchingRows">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataRow[]">[matchingRows]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataRow[]">[settingsTable.Select(&quot;Name = '&quot; + in_AssetSettingName.Replace(&quot;'&quot;, &quot;''&quot;) + &quot;'&quot;)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <If Condition="[matchingRows.Length &lt;&gt; 1 OrElse Not String.Equals(matchingRows(0)(&quot;AssetType&quot;).ToString.Trim, &quot;Asset&quot;, StringComparison.OrdinalIgnoreCase) OrElse String.IsNullOrWhiteSpace(matchingRows(0)(&quot;Asset&quot;).ToString) OrElse String.IsNullOrWhiteSpace(matchingRows(0)(&quot;OrchestratorAssetFolder&quot;).ToString)]" DisplayName="Validate Asset Setting" sap:VirtualizedContainerService.HintSize="812,272" sap2010:WorkflowViewState.IdRef="If_Asset">
+      <If.Then>
+        <Throw Exception="[New Exception(&quot;The Settings row for &quot; + in_AssetSettingName + &quot; is missing or is not a valid Asset mapping.&quot;)]" sap:VirtualizedContainerService.HintSize="334,48" sap2010:WorkflowViewState.IdRef="Throw_Asset" />
+      </If.Then>
+    </If>
+    <Assign sap:VirtualizedContainerService.HintSize="812,108" sap2010:WorkflowViewState.IdRef="Assign_AssetName">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[assetName]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[matchingRows(0)(&quot;Asset&quot;).ToString.Trim]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign sap:VirtualizedContainerService.HintSize="812,108" sap2010:WorkflowViewState.IdRef="Assign_AssetFolder">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[assetFolder]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[matchingRows(0)(&quot;OrchestratorAssetFolder&quot;).ToString.Trim]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="[assetName]" CacheStrategy="None" DisplayName="Get Asset Value" FolderPath="[assetFolder]" sap:VirtualizedContainerService.HintSize="812,176" sap2010:WorkflowViewState.IdRef="GetRobotAsset_1">
+      <ui:GetRobotAsset.Value>
+        <OutArgument x:TypeArguments="x:String">[out_AssetValue]</OutArgument>
+      </ui:GetRobotAsset.Value>
+    </ui:GetRobotAsset>
+  </Sequence>
+</Activity>

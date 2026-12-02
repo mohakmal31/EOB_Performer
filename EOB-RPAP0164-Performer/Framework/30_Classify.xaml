@@ -189,27 +189,8 @@
                 <ActivityAction>
                   <p3:ClassifyDocumentScope ClassificationResults="[out_ClassificationResultsArray]" DisplayName="Classify Document Scope - Classify" DocumentObjectModel="[in_DOM]" DocumentPath="[in_TargetDocument]" DocumentText="[in_DocText]" sap:VirtualizedContainerService.HintSize="478,528" sap2010:WorkflowViewState.IdRef="ClassifyDocumentScope_1" Taxonomy="[in_DocTaxonomy]" TaxonomyConfiguration="{}{&quot;TaxonomyMappings&quot;:{&quot;UI4250d95f247640adb3aaac9cad4d6ec9&quot;:{&quot;DocumentTypeMappings&quot;:{&quot;VAPTEMS.ClaimForms.Claim1500&quot;:{&quot;OriginalDocumentTypeId&quot;:&quot;VAPTEMS.ClaimForms.Claim1500&quot;,&quot;ClassifierDocumentTypeId&quot;:&quot;\&quot;CMS 1500\&quot;&quot;,&quot;IsDocumentTypeIdMapped&quot;:true},&quot;VAPTEMS.ClaimForms.Claim1450(UB-04)&quot;:{&quot;OriginalDocumentTypeId&quot;:&quot;VAPTEMS.ClaimForms.Claim1450(UB-04)&quot;,&quot;ClassifierDocumentTypeId&quot;:&quot;\&quot;UB04\&quot;&quot;,&quot;IsDocumentTypeIdMapped&quot;:true},&quot;VAPTEMS.EOBForms.EOBForm&quot;:{&quot;OriginalDocumentTypeId&quot;:&quot;VAPTEMS.EOBForms.EOBForm&quot;,&quot;ClassifierDocumentTypeId&quot;:null,&quot;IsDocumentTypeIdMapped&quot;:false}}}},&quot;ClassifierMinimumConfidence&quot;:{&quot;UI4250d95f247640adb3aaac9cad4d6ec9&quot;:&quot;0&quot;},&quot;DocumentTypesByPersistenceId&quot;:{&quot;UI4250d95f247640adb3aaac9cad4d6ec9&quot;:[&quot;UB04&quot;,&quot;CMS 1500&quot;,&quot;Explanation of Benefits&quot;]}}">
                     <p3:ClassifyDocumentScope.Classifiers>
-                      <p3:DuAppClassifier AvailableTags="{x:Array Type=x:String}" ReferenceDocumentId="{x:Null}" RuntimeAssetPath="{x:Null}" RuntimeTenantUrl="{x:Null}" SelectedTag="{x:Null}" DisplayName="Document Understanding Project Classifier" ErrorMessage="" sap:VirtualizedContainerService.HintSize="288.6666666666667,198" sap2010:WorkflowViewState.IdRef="DuAppClassifier_1" PersistenceId="UI4250d95f247640adb3aaac9cad4d6ec9" SelectedProject="RPAP0164" SelectedVersion="RPAP1064_ClaimsForm" TimeoutMs="900000" WarningMessage="">
-                        <p3:DuAppClassifier.AvailableAssetPaths>
-                          <x:Array Type="x:String">
-                            <x:String>VA/CITC/RPAP0165/RPAP0165_CHARLESTON/COMMON_GRAPH_Secret</x:String>
-                            <x:String>VA/AIPO/RPAP0163/COMMON_GRAPH_Secret</x:String>
-                            <x:String>VA/AIPO/RPAP0164/COMMON_GRAPH_Secret</x:String>
-                            <x:String>VA/CITC/RPAP0196/COMMON_GRAPH_Secret</x:String>
-                            <x:String>VA/CITC/RPAP0165/RPAP0165_CHARLESTON/RPAP0165_VISTA_AccessCode</x:String>
-                            <x:String>VA/CITC/RPAP0165/RPAP0165_CHARLESTON/RPAP0165_VISTA_VerifyCode</x:String>
-                            <x:String>VA/AIPO/RPAP0164/COMMON_AIUNITS_APIKey</x:String>
-                            <x:String>VA/AIPO/RPAP0164/RPAP0164_DATANET_Credentials</x:String>
-                            <x:String>VA/CITC/RPAP0165/RPAP0165_CHARLESTON/COMMON_VA_COE_APP_QUEUE_RW_Secret</x:String>
-                            <x:String>Common/AiUnitsApiKey</x:String>
-                            <x:String>VA/CITC/RPAP0165/RPA0165_AWS_SB_ClientSecret</x:String>
-                            <x:String>VA/CITC/RPAP0165/RPAP0165_CHARLESTON/RPA0165_AWS_SB_ClientSecret</x:String>
-                            <x:String>VA/CITC/CITC_COMMON_S3_AZURE_CLIENT_SECRET</x:String>
-                            <x:String>VA/CITC/RPAP0165/CITC_COMMON_S3_AZURE_CLIENT_SECRET</x:String>
-                            <x:String>VA/CITC/CITC_COMMON_VISTA_CHA</x:String>
-                            <x:String>VA/CITC/RPAP0165/RPAP0165_CHARLESTON/RPAP0165_AZURE_PRINCIPAL_PPD</x:String>
-                          </x:Array>
-                        </p3:DuAppClassifier.AvailableAssetPaths>
+                      <p3:DuAppClassifier AvailableTags="{x:Array Type=x:String}" ReferenceDocumentId="{x:Null}" RuntimeAssetPath="{x:Null}" RuntimeTenantUrl="{x:Null}" SelectedTag="{x:Null}" DisplayName="Document Understanding Project Classifier" ErrorMessage="" sap:VirtualizedContainerService.HintSize="288.6666666666667,198" sap2010:WorkflowViewState.IdRef="DuAppClassifier_1" PersistenceId="UI4250d95f247640adb3aaac9cad4d6ec9" SelectedProject="RPAP0164" SelectedVersion="RPAP1064_ClaimsForm" TimeoutMs="900000" WarningMessage="" AvailableAssetPaths="[in_Config(&quot;RPAP0164_DUClassifierAvailableAssetPaths&quot;).Split(&quot;|&quot;c)]">
+                        
                         <p3:DuAppClassifier.AvailableProjects>
                           <x:Array Type="x:String">
                             <x:String>Predefined</x:String>
@@ -323,27 +304,8 @@
                 <ActivityAction>
                   <p3:ClassifyDocumentScope ClassificationResults="[out_ClassificationResultsArray]" DisplayName="Classify Document Scope - Classify" DocumentObjectModel="[in_DOM]" DocumentPath="[in_TargetDocument]" DocumentText="[in_DocText]" sap:VirtualizedContainerService.HintSize="478,528" sap2010:WorkflowViewState.IdRef="ClassifyDocumentScope_4" Taxonomy="[in_DocTaxonomy]" TaxonomyConfiguration="{}{&quot;TaxonomyMappings&quot;:{&quot;UI4250d95f247640adb3aaac9cad4d6ec9&quot;:{&quot;DocumentTypeMappings&quot;:{&quot;VAPTEMS.ClaimForms.Claim1500&quot;:{&quot;OriginalDocumentTypeId&quot;:&quot;VAPTEMS.ClaimForms.Claim1500&quot;,&quot;ClassifierDocumentTypeId&quot;:&quot;\&quot;cms1500\&quot;&quot;,&quot;IsDocumentTypeIdMapped&quot;:false},&quot;VAPTEMS.ClaimForms.Claim1450(UB-04)&quot;:{&quot;OriginalDocumentTypeId&quot;:&quot;VAPTEMS.ClaimForms.Claim1450(UB-04)&quot;,&quot;ClassifierDocumentTypeId&quot;:&quot;\&quot;ub04\&quot;&quot;,&quot;IsDocumentTypeIdMapped&quot;:false},&quot;VAPTEMS.EOBForms.EOBForm&quot;:{&quot;OriginalDocumentTypeId&quot;:&quot;VAPTEMS.EOBForms.EOBForm&quot;,&quot;ClassifierDocumentTypeId&quot;:&quot;\&quot;Explanation of Benefits\&quot;&quot;,&quot;IsDocumentTypeIdMapped&quot;:true}}}},&quot;ClassifierMinimumConfidence&quot;:{&quot;UI4250d95f247640adb3aaac9cad4d6ec9&quot;:&quot;0&quot;},&quot;DocumentTypesByPersistenceId&quot;:{&quot;UI4250d95f247640adb3aaac9cad4d6ec9&quot;:[&quot;CMS 1500&quot;,&quot;UB04&quot;,&quot;Explanation of Benefits&quot;]}}">
                     <p3:ClassifyDocumentScope.Classifiers>
-                      <p3:DuAppClassifier AvailableTags="{x:Array Type=x:String}" ReferenceDocumentId="{x:Null}" RuntimeAssetPath="{x:Null}" RuntimeTenantUrl="{x:Null}" SelectedTag="{x:Null}" DisplayName="Document Understanding Project Classifier" ErrorMessage="" sap:VirtualizedContainerService.HintSize="282,198" sap2010:WorkflowViewState.IdRef="DuAppClassifier_3" PersistenceId="UI4250d95f247640adb3aaac9cad4d6ec9" SelectedProject="RPAP0164" SelectedVersion="RPAP0164_EOB_Form" TimeoutMs="900000" WarningMessage="">
-                        <p3:DuAppClassifier.AvailableAssetPaths>
-                          <x:Array Type="x:String">
-                            <x:String>VA/CITC/RPAP0165/RPAP0165_CHARLESTON/COMMON_GRAPH_Secret</x:String>
-                            <x:String>VA/AIPO/RPAP0163/COMMON_GRAPH_Secret</x:String>
-                            <x:String>VA/AIPO/RPAP0164/COMMON_GRAPH_Secret</x:String>
-                            <x:String>VA/CITC/RPAP0196/COMMON_GRAPH_Secret</x:String>
-                            <x:String>VA/CITC/RPAP0165/RPAP0165_CHARLESTON/RPAP0165_VISTA_AccessCode</x:String>
-                            <x:String>VA/CITC/RPAP0165/RPAP0165_CHARLESTON/RPAP0165_VISTA_VerifyCode</x:String>
-                            <x:String>VA/AIPO/RPAP0164/COMMON_AIUNITS_APIKey</x:String>
-                            <x:String>VA/AIPO/RPAP0164/RPAP0164_DATANET_Credentials</x:String>
-                            <x:String>VA/CITC/RPAP0165/RPAP0165_CHARLESTON/COMMON_VA_COE_APP_QUEUE_RW_Secret</x:String>
-                            <x:String>Common/AiUnitsApiKey</x:String>
-                            <x:String>VA/CITC/RPAP0165/RPA0165_AWS_SB_ClientSecret</x:String>
-                            <x:String>VA/CITC/RPAP0165/RPAP0165_CHARLESTON/RPA0165_AWS_SB_ClientSecret</x:String>
-                            <x:String>VA/CITC/CITC_COMMON_S3_AZURE_CLIENT_SECRET</x:String>
-                            <x:String>VA/CITC/RPAP0165/CITC_COMMON_S3_AZURE_CLIENT_SECRET</x:String>
-                            <x:String>VA/CITC/CITC_COMMON_VISTA_CHA</x:String>
-                            <x:String>VA/CITC/RPAP0165/RPAP0165_CHARLESTON/RPAP0165_AZURE_PRINCIPAL_PPD</x:String>
-                          </x:Array>
-                        </p3:DuAppClassifier.AvailableAssetPaths>
+                      <p3:DuAppClassifier AvailableTags="{x:Array Type=x:String}" ReferenceDocumentId="{x:Null}" RuntimeAssetPath="{x:Null}" RuntimeTenantUrl="{x:Null}" SelectedTag="{x:Null}" DisplayName="Document Understanding Project Classifier" ErrorMessage="" sap:VirtualizedContainerService.HintSize="282,198" sap2010:WorkflowViewState.IdRef="DuAppClassifier_3" PersistenceId="UI4250d95f247640adb3aaac9cad4d6ec9" SelectedProject="RPAP0164" SelectedVersion="RPAP0164_EOB_Form" TimeoutMs="900000" WarningMessage="" AvailableAssetPaths="[in_Config(&quot;RPAP0164_DUClassifierAvailableAssetPaths&quot;).Split(&quot;|&quot;c)]">
+                        
                         <p3:DuAppClassifier.AvailableProjects>
                           <x:Array Type="x:String">
                             <x:String>Predefined</x:String>
@@ -517,7 +479,7 @@
                                         <OutArgument x:TypeArguments="x:String">[toAddresses]</OutArgument>
                                       </ui:AssignOperation.To>
                                       <ui:AssignOperation.Value>
-                                        <InArgument x:TypeArguments="x:String">[in_Config("RPAP0164_FailedClassificationAdminTeam")]</InArgument>
+                                        <InArgument x:TypeArguments="x:String">[in_Config("RPAP0164_ManualProcessRequired")]</InArgument>
                                       </ui:AssignOperation.Value>
                                     </ui:AssignOperation>
                                     <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_4">
@@ -690,7 +652,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                           <OutArgument x:TypeArguments="x:String">[toAddresses]</OutArgument>
                         </ui:AssignOperation.To>
                         <ui:AssignOperation.Value>
-                          <InArgument x:TypeArguments="x:String">[in_Config("RPAP0164_FailedClassificationAdminTeam")]</InArgument>
+                          <InArgument x:TypeArguments="x:String">[in_Config("RPAP0164_ManualProcessRequired")]</InArgument>
                         </ui:AssignOperation.Value>
                       </ui:AssignOperation>
                       <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_9">

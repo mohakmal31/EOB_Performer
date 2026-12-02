@@ -196,6 +196,7 @@
       <Variable x:TypeArguments="x:String" Name="currentErrorCode" />
       <Variable x:TypeArguments="x:String" Name="repoKeyFolderDirectory" />
       <Variable x:TypeArguments="x:String" Name="configFileLocation" />
+      <Variable x:TypeArguments="x:String" Name="originalConfigFileLocation" />
       <Variable x:TypeArguments="x:String" Name="duProcessType" />
       <Variable x:TypeArguments="s:String[]" Name="ArrayErrorCode" />
       <Variable x:TypeArguments="x:String" Name="str_NewFilePathOnly" />
@@ -216,7 +217,7 @@
           </sap:WorkflowViewStateService.ViewState>
           <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="RPAP0164_ConfigFileLocation" CacheStrategy="None" DisplayName="Get Asset" FolderPath="VA/AIPO/RPAP0164" sap:VirtualizedContainerService.HintSize="382,167.33333333333334" sap2010:WorkflowViewState.IdRef="GetRobotAsset_1">
             <ui:GetRobotAsset.Value>
-              <OutArgument x:TypeArguments="x:String">[configFileLocation]</OutArgument>
+              <OutArgument x:TypeArguments="x:String">[originalConfigFileLocation]</OutArgument>
             </ui:GetRobotAsset.Value>
           </ui:GetRobotAsset>
         </Sequence>
@@ -230,7 +231,7 @@
           </sap:WorkflowViewStateService.ViewState>
           <Assign sap:VirtualizedContainerService.HintSize="434,108" sap2010:WorkflowViewState.IdRef="Assign_55">
             <Assign.To>
-              <OutArgument x:TypeArguments="x:String">[configFileLocation]</OutArgument>
+              <OutArgument x:TypeArguments="x:String">[originalConfigFileLocation]</OutArgument>
             </Assign.To>
             <Assign.Value>
               <InArgument x:TypeArguments="x:String">[in_ConfigFileLocation]</InArgument>
@@ -239,7 +240,7 @@
         </Sequence>
       </If.Else>
     </If>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="638.6666666666666,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_96" Message="[&quot;Using Config File: &quot; + configFileLocation]" />
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="638.6666666666666,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_96" Message="[&quot;Using Config File: &quot; + originalConfigFileLocation]" />
     <Sequence DisplayName="Copy Config File" sap:VirtualizedContainerService.HintSize="638.6666666666666,1082" sap2010:WorkflowViewState.IdRef="Sequence_102">
       <Sequence.Variables>
         <Variable x:TypeArguments="x:String" Name="str0164TempFolderLocation" />
@@ -253,11 +254,13 @@
       </sap:WorkflowViewStateService.ViewState>
       <ui:GetCurrentJobInfo DisplayName="Get Current Job Info" sap:VirtualizedContainerService.HintSize="434,57.333333333333336" sap2010:WorkflowViewState.IdRef="GetCurrentJobInfo_1" Result="[jobData]" />
       <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_94" Message="[&quot;Started 'Copy Config Original'&quot;]" />
-      <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="RPAP0164_TempFolderLocation" CacheStrategy="None" DisplayName="Get Asset" FolderPath="VA/AIPO/RPAP0164" sap:VirtualizedContainerService.HintSize="434,176.66666666666666" sap2010:WorkflowViewState.IdRef="GetRobotAsset_2">
-        <ui:GetRobotAsset.Value>
-          <OutArgument x:TypeArguments="x:String">[str0164TempFolderLocation]</OutArgument>
-        </ui:GetRobotAsset.Value>
-      </ui:GetRobotAsset>
+      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Get Temp Folder Asset From Settings" sap:VirtualizedContainerService.HintSize="434,177.33333333333334" sap2010:WorkflowViewState.IdRef="Invoke_GetTempFolderFromSettings" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ReusableWorkflows\GetAssetFromSettings.xaml">
+        <ui:InvokeWorkflowFile.Arguments>
+          <InArgument x:TypeArguments="x:String" x:Key="in_ConfigFile">[originalConfigFileLocation]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="in_AssetSettingName">RPAP0164_TempFolderLocation</InArgument>
+          <OutArgument x:TypeArguments="x:String" x:Key="out_AssetValue">[str0164TempFolderLocation]</OutArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+      </ui:InvokeWorkflowFile>
       <Assign sap:VirtualizedContainerService.HintSize="434,117.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_52">
         <Assign.To>
           <OutArgument x:TypeArguments="x:String">[str_NewFilePathOnly]</OutArgument>
@@ -276,7 +279,7 @@
       </Assign>
       <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Copy File - Invoke Workflow File (Invoked Workflows\Copy File.xaml)" sap:VirtualizedContainerService.HintSize="434,177.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_94" UnSafe="False" WorkflowFileName="Invoked Workflows\Copy File.xaml">
         <ui:InvokeWorkflowFile.Arguments>
-          <InArgument x:TypeArguments="x:String" x:Key="in_OriginalFilePath">[configFileLocation]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="in_OriginalFilePath">[originalConfigFileLocation]</InArgument>
           <InArgument x:TypeArguments="x:String" x:Key="in_NewFilePathOnly">[str_NewFilePathOnly]</InArgument>
           <InArgument x:TypeArguments="x:String" x:Key="in_NewFileNameOnly">[str_NewFileNameOnly]</InArgument>
           <OutArgument x:TypeArguments="x:String" x:Key="out_NewCopiedFile">[configFileLocation]</OutArgument>
@@ -299,6 +302,15 @@
           <x:Boolean x:Key="IsPinned">False</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Ensure Performer Daily Report" sap:VirtualizedContainerService.HintSize="638.6666666666666,222.66666666666666" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_DailyReportEnsure" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ReusableWorkflows\WritePerformerDailyReport.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[config]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_TCN">[String.Empty]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_RepoKey">[String.Empty]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Status">[String.Empty]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Details">[String.Empty]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
     <ui:KillProcess ContinueOnError="{x:Null}" Process="{x:Null}" AppliesTo="OnlyCurrentUser" DisplayName="Kill Process" sap:VirtualizedContainerService.HintSize="638.6666666666666,176.66666666666666" sap2010:WorkflowViewState.IdRef="KillProcess_2" ProcessName="msedge" />
     <TryCatch DisplayName="Try Catch - Process File" sap:VirtualizedContainerService.HintSize="638.6666666666666,888" sap2010:WorkflowViewState.IdRef="TryCatch_3">
@@ -556,6 +568,90 @@
                                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                             </scg:Dictionary>
                                           </sap:WorkflowViewStateService.ViewState>
+                                          <If Condition="[ArrayErrorCode IsNot Nothing AndAlso ArrayErrorCode.Contains(config(&quot;RPAP0164_DenyForOHI&quot;))]" DisplayName="Route 73120 to Manual Processing" sap:VirtualizedContainerService.HintSize="416,57.333333333333336" sap2010:WorkflowViewState.IdRef="If_ManualProcess73120">
+                                            <If.Then>
+                                              <Sequence DisplayName="Send Manual Processing Email and Stop" sap:VirtualizedContainerService.HintSize="484,700" sap2010:WorkflowViewState.IdRef="Sequence_ManualProcess73120">
+                                                <Sequence.Variables>
+                                                  <Variable x:TypeArguments="ui:CurrentJobInfo" Name="manualProcessJobData" />
+                                                  <Variable x:TypeArguments="x:String" Name="manualProcessEmailSubject" />
+                                                  <Variable x:TypeArguments="x:String" Name="manualProcessEmailBody" />
+                                                  <Variable x:TypeArguments="x:String" Name="manualProcessImpact" />
+                                                  <Variable x:TypeArguments="x:String" Name="manualProcessRecipients" />
+                                                  <Variable x:TypeArguments="x:String" Name="manualProcessExceptionMessage" />
+                                                  <Variable x:TypeArguments="x:String" Name="manualProcessEmailStatus" />
+                                                  <Variable x:TypeArguments="x:String" Name="manualProcessEmailStatusMessage" />
+                                                </Sequence.Variables>
+                                                <ui:GetCurrentJobInfo DisplayName="Get Current Job Info" sap:VirtualizedContainerService.HintSize="450,57.333333333333336" sap2010:WorkflowViewState.IdRef="GetCurrentJobInfo_ManualProcess73120" Result="[manualProcessJobData]" />
+                                                <Assign sap:VirtualizedContainerService.HintSize="450,107.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_ManualProcessSubject">
+                                                  <Assign.To>
+                                                    <OutArgument x:TypeArguments="x:String">[manualProcessEmailSubject]</OutArgument>
+                                                  </Assign.To>
+                                                  <Assign.Value>
+                                                    <InArgument x:TypeArguments="x:String">[config("RPAP0164_BusinessExceptionEmailSubject")]</InArgument>
+                                                  </Assign.Value>
+                                                </Assign>
+                                                <Assign sap:VirtualizedContainerService.HintSize="450,107.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_ManualProcessRecipients">
+                                                  <Assign.To>
+                                                    <OutArgument x:TypeArguments="x:String">[manualProcessRecipients]</OutArgument>
+                                                  </Assign.To>
+                                                  <Assign.Value>
+                                                    <InArgument x:TypeArguments="x:String">[config("RPAP0164_ManualProcessRequired")]</InArgument>
+                                                  </Assign.Value>
+                                                </Assign>
+                                                <Assign sap:VirtualizedContainerService.HintSize="450,107.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_ManualProcessImpact">
+                                                  <Assign.To>
+                                                    <OutArgument x:TypeArguments="x:String">[manualProcessImpact]</OutArgument>
+                                                  </Assign.To>
+                                                  <Assign.Value>
+                                                    <InArgument x:TypeArguments="x:String">[config("RPAP0164_ManualProcessRequiredImpactMessage").Replace("{{ErrorCode}}", config("RPAP0164_DenyForOHI")).Replace("{{TCN}}", If(currentTCN, String.Empty)).Replace("{{RepoKey}}", If(currentRepoKey, String.Empty))]</InArgument>
+                                                  </Assign.Value>
+                                                </Assign>
+                                                <Assign sap:VirtualizedContainerService.HintSize="450,107.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_ManualProcessExceptionMessage">
+                                                  <Assign.To>
+                                                    <OutArgument x:TypeArguments="x:String">[manualProcessExceptionMessage]</OutArgument>
+                                                  </Assign.To>
+                                                  <Assign.Value>
+                                                    <InArgument x:TypeArguments="x:String">[&quot;Manual Process Required: eCams error code &quot; + config("RPAP0164_DenyForOHI") + &quot; was not submitted. TCN: &quot; + If(currentTCN, String.Empty) + &quot;; Repo Key: &quot; + If(currentRepoKey, String.Empty)]</InArgument>
+                                                  </Assign.Value>
+                                                </Assign>
+                                                <Assign sap:VirtualizedContainerService.HintSize="450,107.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_ManualProcessEmailBody">
+                                                  <Assign.To>
+                                                    <OutArgument x:TypeArguments="x:String">[manualProcessEmailBody]</OutArgument>
+                                                  </Assign.To>
+                                                  <Assign.Value>
+                                                    <InArgument x:TypeArguments="x:String" xml:space="preserve">[config("RPAP0164_BusinessExceptionEmailBody").
+Replace("{{ProcessName}}", manualProcessJobData.ProcessName).
+Replace("{{TenantName}}", manualProcessJobData.TenantName).
+Replace("{{RobotName}}", manualProcessJobData.RobotName).
+Replace("{{FaultDateTime}}", DateTime.Now.ToString).
+Replace("{{FolderName}}", manualProcessJobData.FolderName).
+Replace("{{Impact}}", manualProcessImpact).
+Replace("{{ExceptionMessage}}", manualProcessExceptionMessage).
+Replace("{{ExceptionType}}", "BusinessRuleException").
+Replace("{{ExceptionModule}}", "Main-ActionCenter").
+Replace("{{ExceptionSource}}", "Deny In eCams")]</InArgument>
+                                                  </Assign.Value>
+                                                </Assign>
+                                                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Send Manual Processing Email" sap:VirtualizedContainerService.HintSize="450,177.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_ManualProcess73120" UnSafe="False" WorkflowFileName="Invoked Workflows\Send Email.xaml">
+                                                  <ui:InvokeWorkflowFile.Arguments>
+                                                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[config]</InArgument>
+                                                    <InArgument x:TypeArguments="x:String" x:Key="in_EmailSubject">[manualProcessEmailSubject]</InArgument>
+                                                    <InArgument x:TypeArguments="x:String" x:Key="in_EmailBody">[manualProcessEmailBody]</InArgument>
+                                                    <OutArgument x:TypeArguments="x:String" x:Key="out_Status">[manualProcessEmailStatus]</OutArgument>
+                                                    <OutArgument x:TypeArguments="x:String" x:Key="out_StatusMessage">[manualProcessEmailStatusMessage]</OutArgument>
+                                                    <InArgument x:TypeArguments="x:String" x:Key="in_EmailTo">[manualProcessRecipients]</InArgument>
+                                                    <InArgument x:TypeArguments="s:String[]" x:Key="in_Attachments" />
+                                                    <InArgument x:TypeArguments="x:Boolean" x:Key="in_AttachmentsExist">False</InArgument>
+                                                  </ui:InvokeWorkflowFile.Arguments>
+                                                </ui:InvokeWorkflowFile>
+                                                <ui:LogMessage DisplayName="Log Manual Processing Email Status" sap:VirtualizedContainerService.HintSize="450,88" sap2010:WorkflowViewState.IdRef="LogMessage_ManualProcess73120" Level="Warn" Message="[&quot;Manual Processing Email Status: &quot; + manualProcessEmailStatus + &quot; | &quot; + manualProcessEmailStatusMessage]" />
+                                                <Throw Exception="[New BusinessRuleException(manualProcessExceptionMessage)]" sap:VirtualizedContainerService.HintSize="450,92" sap2010:WorkflowViewState.IdRef="Throw_ManualProcess73120" />
+                                              </Sequence>
+                                            </If.Then>
+                                            <If.Else>
+                                              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="200,90" sap2010:WorkflowViewState.IdRef="Sequence_ManualProcess73120_Else" />
+                                            </If.Else>
+                                          </If>
                                           <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_106" Message="[&quot;Started DENY IN ECAMS Process&quot;]" />
                                           <e:eCams_Login DisplayName="eCams Login" sap:VirtualizedContainerService.HintSize="416,176.66666666666666" sap2010:WorkflowViewState.IdRef="eCams_Login_2" in_LoginLoopCounter="3" in_eCamsHCEURL="[Config(&quot;RPAP0164_HCE_Url&quot;).ToString]" />
                                           <e:Navigate_To_Resolve_Claims DisplayName="Navigate To Resolve Claims" sap:VirtualizedContainerService.HintSize="416,124" sap2010:WorkflowViewState.IdRef="Navigate_To_Resolve_Claims_2" in_eCamsHCEUrl="[Config(&quot;RPAP0164_HCE_Url&quot;)]" />
@@ -597,20 +693,31 @@
                                                 <av:Size x:Key="ShapeSize">110,70</av:Size>
                                               </scg:Dictionary>
                                             </sap:WorkflowViewStateService.ViewState>
-                                            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Post-export &amp;&#xA;Set Transaction Status (Success) &amp;&#xA;Process Cleanup" DisplayName="EndProcess" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_78" LogEntry="No" LogExit="WithArguments" UnSafe="False" WorkflowFileName="Framework\80_EndProcess.xaml">
-                                              <ui:InvokeWorkflowFile.Arguments>
-                                                <InArgument x:TypeArguments="ui:QueueItem" x:Key="in_TransactionItem">[TransactionItem]</InArgument>
-                                                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[config]</InArgument>
-                                                <InArgument x:TypeArguments="x:Int32" x:Key="in_MaxAttempts">[maxAttempts]</InArgument>
-                                                <InArgument x:TypeArguments="x:TimeSpan" x:Key="in_RetryInterval">[retryInterval]</InArgument>
-                                              </ui:InvokeWorkflowFile.Arguments>
-                                              <sap:WorkflowViewStateService.ViewState>
-                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                  <x:Boolean x:Key="IsAnnotationDocked">False</x:Boolean>
-                                                </scg:Dictionary>
-                                              </sap:WorkflowViewStateService.ViewState>
-                                            </ui:InvokeWorkflowFile>
+                                            <Sequence DisplayName="End Process and Report" sap:VirtualizedContainerService.HintSize="416,250" sap2010:WorkflowViewState.IdRef="Sequence_DailyReportSuccess">
+                                              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Post-export &amp;&#xA;Set Transaction Status (Success) &amp;&#xA;Process Cleanup" DisplayName="EndProcess" sap:VirtualizedContainerService.HintSize="382,70" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_78" LogEntry="No" LogExit="WithArguments" UnSafe="False" WorkflowFileName="Framework\80_EndProcess.xaml">
+                                                <ui:InvokeWorkflowFile.Arguments>
+                                                  <InArgument x:TypeArguments="ui:QueueItem" x:Key="in_TransactionItem">[TransactionItem]</InArgument>
+                                                  <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[config]</InArgument>
+                                                  <InArgument x:TypeArguments="x:Int32" x:Key="in_MaxAttempts">[maxAttempts]</InArgument>
+                                                  <InArgument x:TypeArguments="x:TimeSpan" x:Key="in_RetryInterval">[retryInterval]</InArgument>
+                                                </ui:InvokeWorkflowFile.Arguments>
+                                                <sap:WorkflowViewStateService.ViewState>
+                                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                    <x:Boolean x:Key="IsAnnotationDocked">False</x:Boolean>
+                                                  </scg:Dictionary>
+                                                </sap:WorkflowViewStateService.ViewState>
+                                              </ui:InvokeWorkflowFile>
+                                              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Write Performer Success Report" sap:VirtualizedContainerService.HintSize="382,177.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_DailyReportSuccess" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ReusableWorkflows\WritePerformerDailyReport.xaml">
+                                                <ui:InvokeWorkflowFile.Arguments>
+                                                  <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[config]</InArgument>
+                                                  <InArgument x:TypeArguments="x:String" x:Key="in_TCN">[currentTCN]</InArgument>
+                                                  <InArgument x:TypeArguments="x:String" x:Key="in_RepoKey">[currentRepoKey]</InArgument>
+                                                  <InArgument x:TypeArguments="x:String" x:Key="in_Status">Success</InArgument>
+                                                  <InArgument x:TypeArguments="x:String" x:Key="in_Details">[String.Empty]</InArgument>
+                                                </ui:InvokeWorkflowFile.Arguments>
+                                              </ui:InvokeWorkflowFile>
+                                            </Sequence>
                                           </FlowStep>
                                         </FlowStep.Next>
                                       </FlowStep>
@@ -727,7 +834,7 @@
                                                             <x:Boolean x:Key="IsPinned">False</x:Boolean>
                                                           </scg:Dictionary>
                                                         </sap:WorkflowViewStateService.ViewState>
-                                                        <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="RPAP0164_DATANET_Credentials" CacheStrategy="None" DisplayName="Get Credential" FolderPath="VA/AIPO/RPAP0164" sap:VirtualizedContainerService.HintSize="416,176" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1" Password="[datanetPassword]" Username="[datanetUsername]" />
+                                                        <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="[config(&quot;RPAP0164_DatanetCredentialsAssetName&quot;)]" CacheStrategy="None" DisplayName="Get Credential" FolderPath="[config(&quot;RPAP0164_DatanetCredentialsAssetFolder&quot;)]" sap:VirtualizedContainerService.HintSize="416,176" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1" Password="[datanetPassword]" Username="[datanetUsername]" />
                                                         <d:Launch_DataNet DisplayName="Launch DataNet" sap:VirtualizedContainerService.HintSize="416,123.33333333333333" sap2010:WorkflowViewState.IdRef="Launch_DataNet_1" in_DataNetURL="[Config(&quot;RPAP0164_DatanetUrl&quot;).ToString]" />
                                                         <d:Login_DataNet DisplayName="Login DataNet" sap:VirtualizedContainerService.HintSize="416,218" sap2010:WorkflowViewState.IdRef="Login_DataNet_1" in_DataNetURL="[Config(&quot;RPAP0164_DatanetUrl&quot;).ToString]" in_DatanetPassword="[datanetPassword]" in_DatanetUsername="[datanetUsername]" />
                                                       </Sequence>
@@ -886,7 +993,7 @@
                                                                 </sap:WorkflowViewStateService.ViewState>
                                                                 <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="438.6666666666667,354" sap2010:WorkflowViewState.IdRef="TryCatch_6">
                                                                   <TryCatch.Try>
-                                                                    <Throw Exception="[New BusinessRuleException(&quot;Unable To Process Transaction. Python Classification = Claim Form Exists: False - Possible Due To Bad Scan&quot;)]" sap:VirtualizedContainerService.HintSize="400,92" sap2010:WorkflowViewState.IdRef="Throw_6" />
+                                                                    <Throw Exception="[New BusinessRuleException(&quot;Manual Process Required: Unable To Process Transaction. Python Classification = Claim Form Exists: False - Possible Due To Bad Scan&quot;)]" sap:VirtualizedContainerService.HintSize="400,92" sap2010:WorkflowViewState.IdRef="Throw_6" />
                                                                   </TryCatch.Try>
                                                                   <TryCatch.Catches>
                                                                     <Catch x:TypeArguments="ui:BusinessRuleException" sap:VirtualizedContainerService.HintSize="404.6666666666667,23.333333333333332" sap2010:WorkflowViewState.IdRef="Catch`1_6">
@@ -946,7 +1053,7 @@ Replace("{{TCN}}", currentTCN)]</InArgument>
                                                                                       <OutArgument x:TypeArguments="x:String">[toAddresses]</OutArgument>
                                                                                     </ui:AssignOperation.To>
                                                                                     <ui:AssignOperation.Value>
-                                                                                      <InArgument x:TypeArguments="x:String">[Config("RPAP0164_BusinessAdminTeam")]</InArgument>
+                                                                                      <InArgument x:TypeArguments="x:String">[Config("RPAP0164_ManualProcessRequired")]</InArgument>
                                                                                     </ui:AssignOperation.Value>
                                                                                   </ui:AssignOperation>
                                                                                   <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_25">
@@ -1034,7 +1141,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                                                                 </sap:WorkflowViewStateService.ViewState>
                                                                 <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="524,489.3333333333333" sap2010:WorkflowViewState.IdRef="TryCatch_7">
                                                                   <TryCatch.Try>
-                                                                    <Throw Exception="[New BusinessRuleException(&quot;Unable To Process Transaction. eCams = EOB Exists: True --&gt; Classification = EOB Exists: False - Possible Due To Bad Scan&quot;)]" sap:VirtualizedContainerService.HintSize="485.3333333333333,92" sap2010:WorkflowViewState.IdRef="Throw_7" />
+                                                                    <Throw Exception="[New BusinessRuleException(&quot;Manual Process Required: Unable To Process Transaction. eCams = EOB Exists: True --&gt; Classification = EOB Exists: False - Possible Due To Bad Scan&quot;)]" sap:VirtualizedContainerService.HintSize="485.3333333333333,92" sap2010:WorkflowViewState.IdRef="Throw_7" />
                                                                   </TryCatch.Try>
                                                                   <TryCatch.Catches>
                                                                     <Catch x:TypeArguments="ui:BusinessRuleException" sap:VirtualizedContainerService.HintSize="490,294.6666666666667" sap2010:WorkflowViewState.IdRef="Catch`1_8">
@@ -1094,7 +1201,7 @@ Replace("{{TCN}}", currentTCN)]</InArgument>
                                                                                       <OutArgument x:TypeArguments="x:String">[toAddresses]</OutArgument>
                                                                                     </ui:AssignOperation.To>
                                                                                     <ui:AssignOperation.Value>
-                                                                                      <InArgument x:TypeArguments="x:String">[Config("RPAP0164_BusinessAdminTeam")]</InArgument>
+                                                                                      <InArgument x:TypeArguments="x:String">[Config("RPAP0164_ManualProcessRequired")]</InArgument>
                                                                                     </ui:AssignOperation.Value>
                                                                                   </ui:AssignOperation>
                                                                                   <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_31">
@@ -1359,7 +1466,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                                                                                       <InArgument x:TypeArguments="x:String" x:Key="in_EmailBody">[emailBody]</InArgument>
                                                                                       <OutArgument x:TypeArguments="x:String" x:Key="out_Status">[EmailStatus]</OutArgument>
                                                                                       <OutArgument x:TypeArguments="x:String" x:Key="out_StatusMessage">[EmailStatusMessage]</OutArgument>
-                                                                                      <InArgument x:TypeArguments="x:String" x:Key="in_EmailTo">[config("RPAP0164_BusinessExceptionDistroList")]</InArgument>
+                                                                                      <InArgument x:TypeArguments="x:String" x:Key="in_EmailTo">[config("RPAP0164_ManualProcessRequired")]</InArgument>
                                                                                       <InArgument x:TypeArguments="s:String[]" x:Key="in_Attachments" />
                                                                                       <InArgument x:TypeArguments="x:Boolean" x:Key="in_AttachmentsExist">False</InArgument>
                                                                                     </ui:InvokeWorkflowFile.Arguments>
@@ -2882,6 +2989,15 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                   <InArgument x:TypeArguments="x:TimeSpan" x:Key="in_RetryInterval">[retryInterval]</InArgument>
                 </ui:InvokeWorkflowFile.Arguments>
               </ui:InvokeWorkflowFile>
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Write Performer System Exception Report" sap:VirtualizedContainerService.HintSize="450,177.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_DailyReportSystemException" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ReusableWorkflows\WritePerformerDailyReport.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[config]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_TCN">[If(currentTCN, String.Empty)]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_RepoKey">[If(currentRepoKey, String.Empty)]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_Status">System Exception</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_Details">[exception.Message]</InArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
               <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="450,48" sap2010:WorkflowViewState.IdRef="CommentOut_4">
                 <ui:CommentOut.Body>
                   <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,108" sap2010:WorkflowViewState.IdRef="Sequence_101">
@@ -2958,6 +3074,15 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                   <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[config]</InArgument>
                   <InArgument x:TypeArguments="x:Int32" x:Key="in_MaxAttempts">[maxAttempts]</InArgument>
                   <InArgument x:TypeArguments="x:TimeSpan" x:Key="in_RetryInterval">[retryInterval]</InArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Write Performer Business Exception Report" sap:VirtualizedContainerService.HintSize="450,177.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_DailyReportBusinessException" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ReusableWorkflows\WritePerformerDailyReport.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[config]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_TCN">[If(currentTCN, String.Empty)]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_RepoKey">[If(currentRepoKey, String.Empty)]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_Status">[If(exception.Message.IndexOf(&quot;Manual Process Required&quot;, StringComparison.OrdinalIgnoreCase) &gt;= 0 OrElse exception.Message.IndexOf(&quot;More Than 1 EOB&quot;, StringComparison.OrdinalIgnoreCase) &gt;= 0, &quot;Manual Processing Required&quot;, &quot;Business Exception&quot;)]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_Details">[exception.Message]</InArgument>
                 </ui:InvokeWorkflowFile.Arguments>
               </ui:InvokeWorkflowFile>
             </Sequence>
