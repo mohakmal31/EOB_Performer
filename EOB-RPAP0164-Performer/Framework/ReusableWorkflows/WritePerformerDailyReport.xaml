@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="WritePerformerDailyReport" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="WritePerformerDailyReport" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:String))" />
     <x:Property Name="in_TCN" Type="InArgument(x:String)" />
@@ -12,10 +12,13 @@
   <sap2010:WorkflowViewState.IdRef>WritePerformerDailyReport_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
       <x:String>System</x:String>
       <x:String>System.Activities</x:String>
       <x:String>System.Activities.Statements</x:String>
       <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
       <x:String>System.Data</x:String>
       <x:String>System.IO</x:String>
       <x:String>System.Linq</x:String>
@@ -28,14 +31,17 @@
       <AssemblyReference>System</AssemblyReference>
       <AssemblyReference>System.Activities</AssemblyReference>
       <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
       <AssemblyReference>System.Core</AssemblyReference>
       <AssemblyReference>System.Data</AssemblyReference>
       <AssemblyReference>System.Data.Common</AssemblyReference>
       <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
       <AssemblyReference>System.Private.CoreLib</AssemblyReference>
       <AssemblyReference>UiPath.Excel</AssemblyReference>
       <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
       <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
   <Sequence DisplayName="Write Performer Daily Report" sap:VirtualizedContainerService.HintSize="880,1240" sap2010:WorkflowViewState.IdRef="Sequence_1">
@@ -47,6 +53,11 @@
       <Variable x:TypeArguments="x:Boolean" Name="reportExists" />
       <Variable x:TypeArguments="sd:DataTable" Name="reportData" />
     </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
     <If Condition="[in_Config Is Nothing OrElse Not in_Config.ContainsKey(&quot;RPAP0164_DailyReportsFolder&quot;) OrElse String.IsNullOrWhiteSpace(in_Config(&quot;RPAP0164_DailyReportsFolder&quot;))]" DisplayName="Validate Daily Reports Config" sap:VirtualizedContainerService.HintSize="846,272" sap2010:WorkflowViewState.IdRef="If_Config">
       <If.Then>
         <Throw Exception="[New Exception(&quot;RPAP0164_DailyReportsFolder is not configured.&quot;)]" sap:VirtualizedContainerService.HintSize="334,48" sap2010:WorkflowViewState.IdRef="Throw_Config" />
@@ -60,7 +71,7 @@
         <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(in_Config("RPAP0164_DailyReportsFolder"), "Performer")]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:CreateDirectory ContinueOnError="{x:Null}" DisplayName="Create Performer Reports Folder" sap:VirtualizedContainerService.HintSize="846,123" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Output="{x:Null}" Path="[reportFolderPath]" />
+    <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Performer Reports Folder" sap:VirtualizedContainerService.HintSize="846,123" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Path="[reportFolderPath]" />
     <ui:GetCurrentJobInfo DisplayName="Get Current Job Info" sap:VirtualizedContainerService.HintSize="846,57" sap2010:WorkflowViewState.IdRef="GetCurrentJobInfo_1" Result="[jobData]" />
     <If Condition="[jobData Is Nothing OrElse String.IsNullOrWhiteSpace(jobData.RobotName)]" DisplayName="Validate Robot Name" sap:VirtualizedContainerService.HintSize="846,272" sap2010:WorkflowViewState.IdRef="If_RobotName">
       <If.Then>
