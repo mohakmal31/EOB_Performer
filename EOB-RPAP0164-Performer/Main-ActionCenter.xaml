@@ -209,7 +209,7 @@
     </sap:WorkflowViewStateService.ViewState>
     <If Condition="[String.IsNullOrEmpty(in_ConfigFileLocation)]" DisplayName="If Config File Argument Empty" sap:VirtualizedContainerService.HintSize="638.6666666666666,567.3333333333334" sap2010:WorkflowViewState.IdRef="If_11">
       <If.Then>
-        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,227.33333333333334" sap2010:Annotation.AnnotationText="Config file location argument is empty. Fetches the RPAP0164_ConfigFileLocation asset from Orchestrator to retrieve the config file path." sap2010:WorkflowViewState.IdRef="Sequence_103" sap2010:Annotation.AnnotationText="Config file location not provided as argument — retrieves the config file path from the Orchestrator asset RPAP0164_ConfigFileLocation in the VA/AIPO/RPAP0164 folder.">
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,227.33333333333334" sap2010:Annotation.AnnotationText="Config file location not provided as argument — retrieves the config file path from the Orchestrator asset RPAP0164_ConfigFileLocation in the VA/AIPO/RPAP0164 folder." sap2010:WorkflowViewState.IdRef="Sequence_103">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
