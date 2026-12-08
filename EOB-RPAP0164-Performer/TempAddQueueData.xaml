@@ -75,7 +75,7 @@
       <AssemblyReference>System.Linq.Expressions</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="TempAddQueueData" sap:VirtualizedContainerService.HintSize="1194.6666666666667,400.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="TempAddQueueData" sap:VirtualizedContainerService.HintSize="1212,415.37333333333333" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="currentTCN" />
       <Variable x:TypeArguments="x:String" Name="extractedRepoKey" />
@@ -94,7 +94,7 @@
               <OutArgument x:TypeArguments="x:String">[extractedRepoKey]</OutArgument>
             </ui:AssignOperation.To>
             <ui:AssignOperation.Value>
-              <InArgument x:TypeArguments="x:String">'262672626733505388'</InArgument>
+              <InArgument x:TypeArguments="x:String">'262662626643502408'</InArgument>
             </ui:AssignOperation.Value>
           </ui:AssignOperation>
           <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_2">
@@ -102,7 +102,7 @@
               <OutArgument x:TypeArguments="x:String">[currentTCN]</OutArgument>
             </ui:AssignOperation.To>
             <ui:AssignOperation.Value>
-              <InArgument x:TypeArguments="x:String">'302630700000018000'</InArgument>
+              <InArgument x:TypeArguments="x:String">'302632200000417000'</InArgument>
             </ui:AssignOperation.Value>
           </ui:AssignOperation>
           <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_3">
@@ -116,7 +116,7 @@
         </scg:List>
       </ui:MultipleAssign.AssignOperations>
     </ui:MultipleAssign>
-    <ui:AddQueueItem TimeoutMS="{x:Null}" DisplayName="Add Queue Item" FolderPath="VA/AIPO/RPAP0164" sap:VirtualizedContainerService.HintSize="478.6666666666667,167.33333333333334" sap2010:WorkflowViewState.IdRef="AddQueueItem_1" Priority="High" QueueType="Intake Queue UAT" Reference="[&quot;TCN: &quot; + currentTCN + &quot; - Repo Key: &quot; + extractedRepoKey.ToString]">
+    <ui:AddQueueItem TimeoutMS="{x:Null}" DisplayName="Add Queue Item" FolderPath="VA/AIPO/RPAP0164" sap:VirtualizedContainerService.HintSize="478.6666666666667,167.33333333333334" sap2010:WorkflowViewState.IdRef="AddQueueItem_1" Priority="High" QueueType="Intake Queue (Initial Test)" Reference="[&quot;TCN: &quot; + currentTCN + &quot; - Repo Key: &quot; + extractedRepoKey.ToString + &quot; - Test 2&quot;]">
       <ui:AddQueueItem.ItemInformation>
         <InArgument x:TypeArguments="x:String" x:Key="TCN">[currentTCN]</InArgument>
         <InArgument x:TypeArguments="x:String" x:Key="Repo Key">[extractedRepoKey.ToString]</InArgument>

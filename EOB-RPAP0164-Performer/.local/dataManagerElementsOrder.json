@@ -138,6 +138,332 @@
       ],
       "ConstantsSectionElementsOrder": [],
       "AddedNamespaces": null
+    },
+    {
+      "Path": "Framework/ReusableWorkflows/GetAssetFromSettings.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "settingsTable&Sequence_1",
+        "matchingRows&Sequence_1",
+        "assetName&Sequence_1",
+        "assetFolder&Sequence_1"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_ConfigFile",
+        "in_AssetSettingName",
+        "out_AssetValue"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Invoked Workflows/Copy File.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "FileExists&Sequence_1",
+        "strFileToCopy&Sequence_2"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_OriginalFilePath",
+        "in_NewFilePathOnly",
+        "in_NewFileNameOnly",
+        "out_NewCopiedFile"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Framework/00_ReadConfigFile.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "configDT&Sequence_2"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_ConfigFile",
+        "in_ConfigSheets",
+        "out_Config",
+        "out_MaxAttempts",
+        "out_RetryInterval"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Framework/10_InitializeProcess.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "configDT&Sequence_4",
+        "assetValue&Sequence_4"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_AssetsSheet",
+        "in_ConfigFile",
+        "in_MaxAttempts",
+        "in_RetryInterval",
+        "io_Config",
+        "out_DocTaxonomy"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Framework/15_GetTransactionItem.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": [
+        "in_MaxAttempts",
+        "in_RetryInterval",
+        "out_TargetFile",
+        "out_TransactionItem",
+        "io_Config"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Invoked Workflows/Python Script Process.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "tempPyScriptFile&Sequence_1",
+        "ps_command&Sequence_2",
+        "scriptOutput&Sequence_2",
+        "index&Sequence_2",
+        "pythonScript&Sequence_2",
+        "strTesseractPath&Sequence_2",
+        "tempFilePath&Sequence_11",
+        "ClaimPageFound&Sequence_3",
+        "EobPageFound&Sequence_3"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_PythonPath",
+        "in_claimKeyPhrases",
+        "in_eobKeyPhrases",
+        "in_OriginalTifFilePath",
+        "in_RepoKey",
+        "in_originalTifFolderPath",
+        "out_EOBPageFound",
+        "out_ClaimsPageFound",
+        "in_PyScript",
+        "in_Config"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Invoked Workflows/Get Tesseract Path.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "TesseractPath&Sequence_1",
+        "pathFound&Sequence_1"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "out_TesseractPath"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Framework/20_Digitize.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": [
+        "in_TargetDocument",
+        "in_Config",
+        "in_MaxAttempts",
+        "in_RetryInterval",
+        "out_DOM",
+        "out_DocText"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Framework/30_Classify.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "subjectLine&Sequence_2",
+        "toAddresses&Sequence_2",
+        "emailBody&Sequence_2",
+        "varAttachments&Sequence_2",
+        "jobData&Sequence_2",
+        "varStatus&Sequence_2",
+        "varStatusMessage&Sequence_2",
+        "test&Sequence_3",
+        "jobData&Sequence_7",
+        "test&Sequence_5",
+        "subjectLine&Sequence_5",
+        "emailBody&Sequence_5",
+        "varAttachments&Sequence_5",
+        "toAddresses&Sequence_5"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_TargetDocument",
+        "in_DocTaxonomy",
+        "in_DOM",
+        "in_DocText",
+        "in_Config",
+        "in_MaxAttempts",
+        "in_RetryInterval",
+        "out_ClassificationResultsArray",
+        "in_DocumentUnderstandingProcessFormType"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Framework/35_ClassificationBusinessRuleValidation.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "minConfidenceThreshold&Flowchart_1"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_TargetDocument",
+        "in_DocTaxonomy",
+        "in_Config",
+        "out_AutoClassificationSuccess",
+        "in_ClassificationResultsArray",
+        "in_DocumentUnderstandingFormType"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Framework/50_Extract.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": [
+        "in_TargetDocument",
+        "in_DocTaxonomy",
+        "in_DOM",
+        "in_DocText",
+        "in_ClassificationResult",
+        "in_Config",
+        "in_MaxAttempts",
+        "in_RetryInterval",
+        "out_ExtractionResults",
+        "in_DocumentUnderstandingFormType"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Framework/55_ExtractionBusinessRuleValidation.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "ExtractedData&Sequence_2",
+        "ExtractedDataDic&Sequence_2",
+        "missingFields&Sequence_22",
+        "normalizedDic&Sequence_22",
+        "cms1500MandatoryFields&Sequence_22",
+        "missingFields&Sequence_17",
+        "normalizedDic&Sequence_18",
+        "ub04MandatoryFields&Sequence_18",
+        "eobMandatoryFields&Sequence_11",
+        "missingFields&Sequence_11",
+        "normalizedDic&Sequence_11"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_TargetDocument",
+        "in_DocTaxonomy",
+        "in_Config",
+        "io_ExtractionResults",
+        "out_AutoExtractionSuccess"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Framework/ReusableWorkflows/SetTransactionProgress.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": [
+        "in_Progress",
+        "in_TransactionItem",
+        "in_Config",
+        "in_MaxAttempts",
+        "in_RetryInterval"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Framework/70_Export.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "outputPath&Sequence_1",
+        "exportDataSet&Sequence_1"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_ExtractionResults",
+        "in_Config",
+        "in_MaxAttempts",
+        "in_RetryInterval",
+        "out_DocumentTypeID",
+        "out_extractedPayerAmount",
+        "out_extractedPayerAmountConifdence",
+        "out_extractedPayerA",
+        "out_extractedPayerAConfidence",
+        "out_extractedPayerB",
+        "out_extractedPayerBConfidence",
+        "out_extractedPayerC",
+        "out_extractedPayerCConfidence",
+        "out_ExtractedDeductible",
+        "out_ExtractedCoPay",
+        "out_ExtractedCoInsurance",
+        "out_ExtractedPayerResponsibility",
+        "out_BoolCoInsuranceMissing",
+        "out_ExtractedInsuranceCompany",
+        "out_ExtractedDate",
+        "out_ExtractedPaidAmount"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Invoked Workflows/Determine Primary Status.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "matchedValue&Sequence_4",
+        "primary1450IndicatorsDT&Sequence_15",
+        "extractedPayerAmountDBL&Sequence_16"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_DocumentType",
+        "in_extractedPayerA",
+        "in_Config",
+        "out_vaPrimary",
+        "in_extractedPayerAmount",
+        "out_vaPayerResponsibilityPosition",
+        "in_extractedPayerB",
+        "in_extractedPayerC"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Framework/ERR_AbortProcess.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": [
+        "in_Exception",
+        "in_Config"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Framework/ReusableWorkflows/SetTransactionStatus.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": [
+        "in_TransactionItem",
+        "in_Exception",
+        "in_Config",
+        "in_MaxAttempts",
+        "in_RetryInterval"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
     }
   ]
 }
