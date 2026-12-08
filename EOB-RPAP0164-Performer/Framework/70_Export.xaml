@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="_70_Export" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:p="http://schemas.uipath.com/workflow/activities/document-processing-contracts/results" xmlns:p1="http://schemas.uipath.com/workflow/activities/intelligentocr/extraction" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+﻿<Activity mc:Ignorable="sap sap2010" x:Class="_70_Export" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:p="http://schemas.uipath.com/workflow/activities/document-processing-contracts/results" xmlns:p1="http://schemas.uipath.com/workflow/activities/intelligentocr/extraction" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property sap2010:Annotation.AnnotationText="The results of the data extraction process." Name="in_ExtractionResults" Type="InArgument(p:ExtractionResult)" />
     <x:Property sap2010:Annotation.AnnotationText="Dictionary structure to store configuration data of the process (settings, constants and assets)." Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:String))" />
@@ -660,7 +660,7 @@
         <x:Reference>__ReferenceID4</x:Reference>
         <x:Reference>__ReferenceID14</x:Reference>
       </Flowchart>
-      <Sequence x:Key="VAPTEMS.EOBForms.EOBForm" sap:VirtualizedContainerService.HintSize="536,1726.6666666666667" sap2010:Annotation.AnnotationText="EOB: Main extraction output container. Processes all EOB fields (Deductible, Co Pay, Co Insurance, Payer Responsibility, Insurance Company, Date, Paid Amount). Applies default values for missing fields and strips "=" suffix artifacts from raw OCR values." sap2010:WorkflowViewState.IdRef="Sequence_16">
+      <Sequence x:Key="VAPTEMS.EOBForms.EOBForm" sap:VirtualizedContainerService.HintSize="536,1726.6666666666667" sap2010:Annotation.AnnotationText="EOB: Main extraction output container. Processes all EOB fields (Deductible, Co Pay, Co Insurance, Payer Responsibility, Insurance Company, Date, Paid Amount). Applies default values for missing fields and strips &quot;=&quot; suffix artifacts from raw OCR values." sap2010:WorkflowViewState.IdRef="Sequence_16">
         <sap:WorkflowViewStateService.ViewState>
           <scg:Dictionary x:TypeArguments="x:String, x:Object">
             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -674,7 +674,7 @@
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
           <If.Then>
-            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,521.3333333333334" sap2010:Annotation.AnnotationText="EOB: Deductible field is missing. Sets out_ExtractedDeductible to default "0.00"." sap2010:WorkflowViewState.IdRef="Sequence_14">
+            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,521.3333333333334" sap2010:Annotation.AnnotationText="EOB: Deductible field is missing. Sets out_ExtractedDeductible to default &quot;0.00&quot;." sap2010:WorkflowViewState.IdRef="Sequence_14">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -693,7 +693,7 @@
             </Sequence>
           </If.Then>
           <If.Else>
-            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,402" sap2010:Annotation.AnnotationText="EOB: Deductible field was extracted. Reads the value, strips any "=" suffix artifact, and assigns to out_ExtractedDeductible." sap2010:WorkflowViewState.IdRef="Sequence_15">
+            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,402" sap2010:Annotation.AnnotationText="EOB: Deductible field was extracted. Reads the value, strips any &quot;=&quot; suffix artifact, and assigns to out_ExtractedDeductible." sap2010:WorkflowViewState.IdRef="Sequence_15">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -715,7 +715,7 @@
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
                 <If.Then>
-                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,168" sap2010:Annotation.AnnotationText="Deductible value contains a "=" character (OCR artifact). Strips everything after and including the "=" to get the clean numeric value." sap2010:WorkflowViewState.IdRef="Sequence_23">
+                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,168" sap2010:Annotation.AnnotationText="Deductible value contains a &quot;=&quot; character (OCR artifact). Strips everything after and including the &quot;=&quot; to get the clean numeric value." sap2010:WorkflowViewState.IdRef="Sequence_23">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -732,7 +732,7 @@
                   </Sequence>
                 </If.Then>
                 <If.Else>
-                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,90.66666666666667" sap2010:Annotation.AnnotationText="Deductible value does not contain "=" artifact. No further processing needed; value is used as extracted." sap2010:WorkflowViewState.IdRef="Sequence_24">
+                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,90.66666666666667" sap2010:Annotation.AnnotationText="Deductible value does not contain &quot;=&quot; artifact. No further processing needed; value is used as extracted." sap2010:WorkflowViewState.IdRef="Sequence_24">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -753,7 +753,7 @@
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
           <If.Then>
-            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,521.3333333333334" sap2010:Annotation.AnnotationText="EOB: Co Pay field is missing. Sets out_ExtractedCoPay to default "0.00"." sap2010:WorkflowViewState.IdRef="Sequence_21">
+            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,521.3333333333334" sap2010:Annotation.AnnotationText="EOB: Co Pay field is missing. Sets out_ExtractedCoPay to default &quot;0.00&quot;." sap2010:WorkflowViewState.IdRef="Sequence_21">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -772,7 +772,7 @@
             </Sequence>
           </If.Then>
           <If.Else>
-            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,402" sap2010:Annotation.AnnotationText="EOB: Co Pay field was extracted. Reads the value, strips any "=" suffix artifact, and assigns to out_ExtractedCoPay." sap2010:WorkflowViewState.IdRef="Sequence_22">
+            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,402" sap2010:Annotation.AnnotationText="EOB: Co Pay field was extracted. Reads the value, strips any &quot;=&quot; suffix artifact, and assigns to out_ExtractedCoPay." sap2010:WorkflowViewState.IdRef="Sequence_22">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -794,7 +794,7 @@
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
                 <If.Then>
-                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,168" sap2010:Annotation.AnnotationText="Co Pay value contains a "=" character (OCR artifact). Strips the artifact to get the clean numeric value." sap2010:WorkflowViewState.IdRef="Sequence_25">
+                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,168" sap2010:Annotation.AnnotationText="Co Pay value contains a &quot;=&quot; character (OCR artifact). Strips the artifact to get the clean numeric value." sap2010:WorkflowViewState.IdRef="Sequence_25">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -811,7 +811,7 @@
                   </Sequence>
                 </If.Then>
                 <If.Else>
-                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,90.66666666666667" sap2010:Annotation.AnnotationText="Co Pay value does not contain "=" artifact. No further processing needed." sap2010:WorkflowViewState.IdRef="Sequence_26">
+                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,90.66666666666667" sap2010:Annotation.AnnotationText="Co Pay value does not contain &quot;=&quot; artifact. No further processing needed." sap2010:WorkflowViewState.IdRef="Sequence_26">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -832,7 +832,7 @@
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
           <If.Then>
-            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="536,638.6666666666666" sap2010:Annotation.AnnotationText="EOB: Co Insurance field is missing. Sets out_ExtractedCoInsurance to "0.00" and flags out_BoolCoInsuranceMissing=True." sap2010:WorkflowViewState.IdRef="Sequence_19">
+            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="536,638.6666666666666" sap2010:Annotation.AnnotationText="EOB: Co Insurance field is missing. Sets out_ExtractedCoInsurance to &quot;0.00&quot; and flags out_BoolCoInsuranceMissing=True." sap2010:WorkflowViewState.IdRef="Sequence_19">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -859,7 +859,7 @@
             </Sequence>
           </If.Then>
           <If.Else>
-            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="536,950" sap2010:Annotation.AnnotationText="EOB: Co Insurance field was extracted. Reads value, strips "=" artifact, checks if value is effectively zero (also sets out_BoolCoInsuranceMissing=True if so), and assigns to out_ExtractedCoInsurance." sap2010:WorkflowViewState.IdRef="Sequence_20">
+            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="536,950" sap2010:Annotation.AnnotationText="EOB: Co Insurance field was extracted. Reads value, strips &quot;=&quot; artifact, checks if value is effectively zero (also sets out_BoolCoInsuranceMissing=True if so), and assigns to out_ExtractedCoInsurance." sap2010:WorkflowViewState.IdRef="Sequence_20">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -889,7 +889,7 @@
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
                 <If.Then>
-                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,168" sap2010:Annotation.AnnotationText="Co Insurance value contains "=" artifact. Strips it to get the clean numeric value." sap2010:WorkflowViewState.IdRef="Sequence_27">
+                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,168" sap2010:Annotation.AnnotationText="Co Insurance value contains &quot;=&quot; artifact. Strips it to get the clean numeric value." sap2010:WorkflowViewState.IdRef="Sequence_27">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -906,7 +906,7 @@
                   </Sequence>
                 </If.Then>
                 <If.Else>
-                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,90.66666666666667" sap2010:Annotation.AnnotationText="Co Insurance value does not contain "=" artifact. No further processing needed." sap2010:WorkflowViewState.IdRef="Sequence_28">
+                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,90.66666666666667" sap2010:Annotation.AnnotationText="Co Insurance value does not contain &quot;=&quot; artifact. No further processing needed." sap2010:WorkflowViewState.IdRef="Sequence_28">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -955,7 +955,7 @@
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
           <If.Then>
-            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,521.3333333333334" sap2010:Annotation.AnnotationText="EOB: Payer Responsibility field is missing. Sets out_ExtractedPayerResponsibility to default "0.00"." sap2010:WorkflowViewState.IdRef="Sequence_17">
+            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,521.3333333333334" sap2010:Annotation.AnnotationText="EOB: Payer Responsibility field is missing. Sets out_ExtractedPayerResponsibility to default &quot;0.00&quot;." sap2010:WorkflowViewState.IdRef="Sequence_17">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -974,7 +974,7 @@
             </Sequence>
           </If.Then>
           <If.Else>
-            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,402" sap2010:Annotation.AnnotationText="EOB: Payer Responsibility was extracted. Reads value, strips "=" artifact, and assigns to out_ExtractedPayerResponsibility." sap2010:WorkflowViewState.IdRef="Sequence_18">
+            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,402" sap2010:Annotation.AnnotationText="EOB: Payer Responsibility was extracted. Reads value, strips &quot;=&quot; artifact, and assigns to out_ExtractedPayerResponsibility." sap2010:WorkflowViewState.IdRef="Sequence_18">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -996,7 +996,7 @@
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
                 <If.Then>
-                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,168" sap2010:Annotation.AnnotationText="Payer Responsibility value contains "=" artifact. Strips it to get the clean numeric value." sap2010:WorkflowViewState.IdRef="Sequence_29">
+                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,168" sap2010:Annotation.AnnotationText="Payer Responsibility value contains &quot;=&quot; artifact. Strips it to get the clean numeric value." sap2010:WorkflowViewState.IdRef="Sequence_29">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1013,7 +1013,7 @@
                   </Sequence>
                 </If.Then>
                 <If.Else>
-                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,90.66666666666667" sap2010:Annotation.AnnotationText="Payer Responsibility value does not contain "=" artifact. No further processing needed." sap2010:WorkflowViewState.IdRef="Sequence_30">
+                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,90.66666666666667" sap2010:Annotation.AnnotationText="Payer Responsibility value does not contain &quot;=&quot; artifact. No further processing needed." sap2010:WorkflowViewState.IdRef="Sequence_30">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1034,7 +1034,7 @@
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
           <If.Then>
-            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,521.3333333333334" sap2010:Annotation.AnnotationText="EOB: Insurance Company field is missing. Sets out_ExtractedInsuranceCompany to "Failed To Extract" placeholder." sap2010:WorkflowViewState.IdRef="Sequence_31">
+            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,521.3333333333334" sap2010:Annotation.AnnotationText="EOB: Insurance Company field is missing. Sets out_ExtractedInsuranceCompany to &quot;Failed To Extract&quot; placeholder." sap2010:WorkflowViewState.IdRef="Sequence_31">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1133,7 +1133,7 @@
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
           <If.Then>
-            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,521.3333333333334" sap2010:Annotation.AnnotationText="EOB: Paid Amount field is missing. Sets out_ExtractedPaidAmount to default "0.00"." sap2010:WorkflowViewState.IdRef="Sequence_35">
+            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,521.3333333333334" sap2010:Annotation.AnnotationText="EOB: Paid Amount field is missing. Sets out_ExtractedPaidAmount to default &quot;0.00&quot;." sap2010:WorkflowViewState.IdRef="Sequence_35">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1152,7 +1152,7 @@
             </Sequence>
           </If.Then>
           <If.Else>
-            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,462" sap2010:Annotation.AnnotationText="EOB: Paid Amount was extracted. Reads value and strips any "=" suffix artifact before assigning to out_ExtractedPaidAmount." sap2010:WorkflowViewState.IdRef="Sequence_36">
+            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,462" sap2010:Annotation.AnnotationText="EOB: Paid Amount was extracted. Reads value and strips any &quot;=&quot; suffix artifact before assigning to out_ExtractedPaidAmount." sap2010:WorkflowViewState.IdRef="Sequence_36">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
