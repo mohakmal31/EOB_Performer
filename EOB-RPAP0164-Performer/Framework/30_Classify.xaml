@@ -178,7 +178,7 @@
               <x:Boolean x:Key="IsPinned">False</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Sequence x:Key="Claims" sap:VirtualizedContainerService.HintSize="546,910" sap2010:WorkflowViewState.IdRef="Sequence_8">
+          <Sequence sap2010:Annotation.AnnotationText="Classification path for Claims form documents (CMS 1500 and UB-04), using the DU App Classifier configured with the RPAP1064_ClaimsForm model version." x:Key="Claims" sap:VirtualizedContainerService.HintSize="546,910" sap2010:WorkflowViewState.IdRef="Sequence_8">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -293,7 +293,7 @@
               </sap:WorkflowViewStateService.ViewState>
             </ui:RetryScope>
           </Sequence>
-          <Sequence x:Key="EOB" sap:VirtualizedContainerService.HintSize="546,967.3333333333334" sap2010:WorkflowViewState.IdRef="Sequence_9">
+          <Sequence sap2010:Annotation.AnnotationText="Classification path for EOB (Explanation of Benefits) documents, using the DU App Classifier configured with the RPAP0164_EOB_Form model version." x:Key="EOB" sap:VirtualizedContainerService.HintSize="546,967.3333333333334" sap2010:WorkflowViewState.IdRef="Sequence_9">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -409,7 +409,7 @@
             </ui:RetryScope>
             <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="512,48" sap2010:WorkflowViewState.IdRef="CommentOut_3">
               <ui:CommentOut.Body>
-                <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,108" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                <Sequence sap2010:Annotation.AnnotationText="Inactive — legacy inner catch block with email send for classification failures in the EOB path. Currently commented out." DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,108" sap2010:WorkflowViewState.IdRef="Sequence_10">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -434,7 +434,7 @@
                           <ActivityAction.Argument>
                             <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
                           </ActivityAction.Argument>
-                          <Sequence sap:VirtualizedContainerService.HintSize="484,340.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                          <Sequence sap2010:Annotation.AnnotationText="Inactive catch handler — logs exception, retrieves job info, sends a classification failure email, and rethrows the exception. Currently inside a commented-out block." sap:VirtualizedContainerService.HintSize="484,340.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_2">
                             <Sequence.Variables>
                               <Variable x:TypeArguments="x:String" Name="subjectLine" />
                               <Variable x:TypeArguments="x:String" Name="toAddresses" />
@@ -452,7 +452,7 @@
                             </sap:WorkflowViewStateService.ViewState>
                             <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,175.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_3" Message="[exception.Message]" />
                             <ui:GetCurrentJobInfo DisplayName="Get Current Job Info" sap:VirtualizedContainerService.HintSize="450,57.333333333333336" sap2010:WorkflowViewState.IdRef="GetCurrentJobInfo_1" Result="[jobData]" />
-                            <Sequence DisplayName="Send Email" sap:VirtualizedContainerService.HintSize="450,48" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                            <Sequence sap2010:Annotation.AnnotationText="Inactive — builds and sends classification failure notification email via the Send Email workflow. Currently commented out." DisplayName="Send Email" sap:VirtualizedContainerService.HintSize="450,48" sap2010:WorkflowViewState.IdRef="Sequence_3">
                               <Sequence.Variables>
                                 <Variable x:TypeArguments="s:String[]" Name="test" />
                               </Sequence.Variables>
@@ -546,7 +546,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                               </ui:InvokeWorkflowFile>
                               <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="416,57.333333333333336" sap2010:WorkflowViewState.IdRef="CommentOut_1">
                                 <ui:CommentOut.Body>
-                                  <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,108" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                                  <Sequence sap2010:Annotation.AnnotationText="Inactive — alternative VA_COE_LIB_Notification library email send block for classification failures. Currently commented out." DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,108" sap2010:WorkflowViewState.IdRef="Sequence_4">
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -610,7 +610,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
             <ActivityAction.Argument>
               <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
             </ActivityAction.Argument>
-            <Sequence sap:VirtualizedContainerService.HintSize="495.3333333333333,398" sap2010:WorkflowViewState.IdRef="Sequence_7">
+            <Sequence sap2010:Annotation.AnnotationText="Active catch handler — logs the classification exception, retrieves current job info, sends a classification failure notification email, and rethrows the exception to the caller." sap:VirtualizedContainerService.HintSize="495.3333333333333,398" sap2010:WorkflowViewState.IdRef="Sequence_7">
               <Sequence.Variables>
                 <Variable x:TypeArguments="ui:CurrentJobInfo" Name="jobData" />
               </Sequence.Variables>
@@ -621,7 +621,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
               </sap:WorkflowViewStateService.ViewState>
               <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_11" Message="[exception.Message]" />
               <ui:GetCurrentJobInfo DisplayName="Get Current Job Info" sap:VirtualizedContainerService.HintSize="450,57.333333333333336" sap2010:WorkflowViewState.IdRef="GetCurrentJobInfo_2" Result="[jobData]" />
-              <Sequence DisplayName="Send Email" sap:VirtualizedContainerService.HintSize="450,57.333333333333336" sap2010:WorkflowViewState.IdRef="Sequence_5">
+              <Sequence sap2010:Annotation.AnnotationText="Builds the classification failure email body with process context details (process name, robot, folder, exception message) and sends it via the Send Email workflow." DisplayName="Send Email" sap:VirtualizedContainerService.HintSize="450,57.333333333333336" sap2010:WorkflowViewState.IdRef="Sequence_5">
                 <Sequence.Variables>
                   <Variable x:TypeArguments="s:String[]" Name="test" />
                   <Variable x:TypeArguments="x:String" Name="subjectLine" />
@@ -719,7 +719,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                 </ui:InvokeWorkflowFile>
                 <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="478.6666666666667,57.333333333333336" sap2010:WorkflowViewState.IdRef="CommentOut_2">
                   <ui:CommentOut.Body>
-                    <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,108" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                    <Sequence sap2010:Annotation.AnnotationText="Inactive — alternative VA_COE_LIB_Notification library email send block in the active catch handler. Currently commented out." DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,108" sap2010:WorkflowViewState.IdRef="Sequence_6">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>

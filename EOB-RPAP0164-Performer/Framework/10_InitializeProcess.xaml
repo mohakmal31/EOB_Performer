@@ -140,7 +140,7 @@
             <ui:ReadRange Range="{x:Null}" WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[configDT]" DisplayName="Read asset mappings from Settings" sap:VirtualizedContainerService.HintSize="574.6666666666666,120" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="Settings" WorkbookPath="[in_ConfigFile]" />
             <If Condition="[Not configDT.Columns.Contains(&quot;Asset&quot;)]" DisplayName="Use Legacy Assets Sheet When Needed" sap:VirtualizedContainerService.HintSize="574.6666666666666,210" sap2010:WorkflowViewState.IdRef="If_LegacyAssetsSheet">
               <If.Then>
-                <Sequence DisplayName="Read Legacy Asset Mappings" sap:VirtualizedContainerService.HintSize="416,160" sap2010:WorkflowViewState.IdRef="Sequence_LegacyAssetMappings">
+                <Sequence sap2010:Annotation.AnnotationText="Reads asset mappings from the legacy Assets sheet when the Settings sheet does not contain an 'Asset' column." DisplayName="Read Legacy Asset Mappings" sap:VirtualizedContainerService.HintSize="416,160" sap2010:WorkflowViewState.IdRef="Sequence_LegacyAssetMappings">
                   <ui:ReadRange Range="{x:Null}" WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[configDT]" DisplayName="Read range (Legacy Assets sheet)" sap:VirtualizedContainerService.HintSize="382,120" sap2010:WorkflowViewState.IdRef="ReadRange_LegacyAssets" SheetName="[in_AssetsSheet]" WorkbookPath="[in_ConfigFile]" />
                 </Sequence>
               </If.Then>
@@ -166,7 +166,7 @@
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
                         <TryCatch.Try>
-                          <Sequence DisplayName="Get asset value" sap:VirtualizedContainerService.HintSize="468,344.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                          <Sequence sap2010:Annotation.AnnotationText="Retrieves the configured asset value from Orchestrator and stores it in the Config dictionary under the row's Name key." DisplayName="Get asset value" sap:VirtualizedContainerService.HintSize="468,344.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_2">
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -204,7 +204,7 @@
                               </ActivityAction.Argument>
                               <If Condition="[Not io_Config.Keys.Contains(row(&quot;Name&quot;).ToString) OrElse String.IsNullOrWhiteSpace(io_Config(row(&quot;Name&quot;).ToString))]" DisplayName="If asset value is missing" sap:VirtualizedContainerService.HintSize="334,153.33333333333334" sap2010:WorkflowViewState.IdRef="If_3">
                                 <If.Then>
-                                  <Sequence DisplayName="Asset Failed to Load Sequence" sap:VirtualizedContainerService.HintSize="416,382.4" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                                  <Sequence sap2010:Annotation.AnnotationText="Logs an error message and throws an exception to halt initialization when a required Orchestrator asset cannot be loaded." DisplayName="Asset Failed to Load Sequence" sap:VirtualizedContainerService.HintSize="416,382.4" sap2010:WorkflowViewState.IdRef="Sequence_7">
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -215,7 +215,7 @@
                                   </Sequence>
                                 </If.Then>
                                 <If.Else>
-                                  <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_8" />
+                                  <Sequence sap2010:Annotation.AnnotationText="Empty else branch — no action required when the asset key already exists in the Config dictionary with a non-empty value." DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_8" />
                                 </If.Else>
                               </If>
                             </ActivityAction>
@@ -224,7 +224,7 @@
                       </TryCatch>
                     </If.Then>
                     <If.Else>
-                      <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_9" />
+                      <Sequence sap2010:Annotation.AnnotationText="Empty else branch — no action required when the row does not meet asset processing criteria (empty Name or Asset value, or AssetType is not 'Asset')." DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_9" />
                     </If.Else>
                   </If>
                 </ActivityAction>

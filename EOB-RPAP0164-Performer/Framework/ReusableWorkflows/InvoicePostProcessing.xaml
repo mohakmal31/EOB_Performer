@@ -154,7 +154,7 @@
             <ActivityAction.Argument>
               <DelegateInArgument x:TypeArguments="p:Field" Name="field" />
             </ActivityAction.Argument>
-            <Sequence DisplayName="Creating Taxonomy Dictionary" sap:VirtualizedContainerService.HintSize="496,193.6" sap2010:WorkflowViewState.IdRef="Sequence_5">
+            <Sequence sap2010:Annotation.AnnotationText="For each field in the taxonomy, retrieves the extracted raw value from io_ExtractionResults and stores it in the documentFields dictionary keyed by field name." DisplayName="Creating Taxonomy Dictionary" sap:VirtualizedContainerService.HintSize="496,193.6" sap2010:WorkflowViewState.IdRef="Sequence_5">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -278,7 +278,7 @@
               <ActivityAction.Argument>
                 <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
               </ActivityAction.Argument>
-              <Sequence DisplayName="Set Date Failure" sap:VirtualizedContainerService.HintSize="420,333.6" sap2010:WorkflowViewState.IdRef="Sequence_23">
+              <Sequence sap2010:Annotation.AnnotationText="Date parsing failed - logs the date failure message and sets out_AutoExtractionSuccess=False so the document is routed to manual HITL validation." DisplayName="Set Date Failure" sap:VirtualizedContainerService.HintSize="420,333.6" sap2010:WorkflowViewState.IdRef="Sequence_23">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -300,7 +300,7 @@
       </TryCatch>
       <If Condition="[mandatoryFields.Any(Function(field) documentFields(field) is Nothing) orElse itemTable.Rows.Count = 0]" DisplayName="Mandatory Field Check" sap:VirtualizedContainerService.HintSize="529.6,634.4" sap2010:WorkflowViewState.IdRef="If_7">
         <If.Then>
-          <Sequence DisplayName="Mandatory Field Check - Failure" sap:VirtualizedContainerService.HintSize="496,368" sap2010:WorkflowViewState.IdRef="Sequence_22">
+          <Sequence sap2010:Annotation.AnnotationText="One or more mandatory fields or mandatory line-item columns are missing from the extraction results - logs the failure and sets out_AutoExtractionSuccess=False to trigger manual HITL validation." DisplayName="Mandatory Field Check - Failure" sap:VirtualizedContainerService.HintSize="496,368" sap2010:WorkflowViewState.IdRef="Sequence_22">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -318,7 +318,7 @@
           </Sequence>
         </If.Then>
         <If.Else>
-          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,104.8" sap2010:WorkflowViewState.IdRef="Sequence_29">
+          <Sequence sap2010:Annotation.AnnotationText="All mandatory fields and columns are present - no action needed. Processing continues to the Value Cleanup step." DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,104.8" sap2010:WorkflowViewState.IdRef="Sequence_29">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -396,7 +396,7 @@
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Line Computation" sap:VirtualizedContainerService.HintSize="592,1688.8" sap2010:WorkflowViewState.IdRef="Sequence_14">
+          <Sequence sap2010:Annotation.AnnotationText="For each line item row: strips non-numeric characters from Unit Price, Quantity, and Line Amount; counts decimal places; then checks whether Quantity * Unit Price = Line Amount. Accumulates the subtotal if the math matches; otherwise sets out_AutoExtractionSuccess=False and breaks the loop." DisplayName="Line Computation" sap:VirtualizedContainerService.HintSize="592,1688.8" sap2010:WorkflowViewState.IdRef="Sequence_14">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -499,7 +499,7 @@
                 </Assign>
               </If.Then>
               <If.Else>
-                <Sequence DisplayName="Compute Line Failure" sap:VirtualizedContainerService.HintSize="496,424.8" sap2010:WorkflowViewState.IdRef="Sequence_25">
+                <Sequence sap2010:Annotation.AnnotationText="Quantity * Unit Price does not equal Line Amount (or values are empty) - logs the line amount failure, sets out_AutoExtractionSuccess=False, and breaks the loop to avoid unnecessary row checks." DisplayName="Compute Line Failure" sap:VirtualizedContainerService.HintSize="496,424.8" sap2010:WorkflowViewState.IdRef="Sequence_25">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>

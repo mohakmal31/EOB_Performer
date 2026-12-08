@@ -39,7 +39,7 @@
       <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Get Asset From Settings" sap:VirtualizedContainerService.HintSize="846,680" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Reads the Settings sheet from the config Excel file and locates the row matching in_AssetSettingName. Validates that the row is of AssetType=Asset, then retrieves the named Orchestrator asset from the specified folder path and returns its value." DisplayName="Get Asset From Settings" sap:VirtualizedContainerService.HintSize="846,680" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="sd:DataTable" Name="settingsTable" />
       <Variable x:TypeArguments="sd:DataRow[]" Name="matchingRows" />

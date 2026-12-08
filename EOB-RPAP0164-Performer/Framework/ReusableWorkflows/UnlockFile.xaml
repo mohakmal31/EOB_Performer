@@ -102,7 +102,7 @@
     <ui:LogMessage DisplayName="Log Message - UnlockFile" sap:VirtualizedContainerService.HintSize="450,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="{x:Null}" Message="[in_Config(&quot;LogMessage_UnLockFileStarted&quot;)  + in_KeywordLockName + Environment.NewLine + in_Config(&quot;logKey&quot;)]" />
     <ui:InterruptibleWhile sap2010:Annotation.AnnotationText="While the lock file name exists, rename it to the unlocked version. Then wait 1 second.&#xA;&#xA;If any errors occur, it will be repeated until no errors come up." Condition="[IO.File.Exists(in_KeywordLockName)]" CurrentIndex="{x:Null}" DisplayName="While Unlock" sap:VirtualizedContainerService.HintSize="450,628.6666666666666" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1" MaxIterations="{x:Null}">
       <ui:InterruptibleWhile.Body>
-        <Sequence DisplayName="Body of While" sap:VirtualizedContainerService.HintSize="416,402" sap2010:WorkflowViewState.IdRef="Sequence_2">
+        <Sequence sap2010:Annotation.AnnotationText="Moves (renames) the lock file back to the original classifier file path (overwrite=True), then waits 1 second. The while loop repeats until the lock file no longer exists, confirming the unlock succeeded." DisplayName="Body of While" sap:VirtualizedContainerService.HintSize="416,402" sap2010:WorkflowViewState.IdRef="Sequence_2">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>

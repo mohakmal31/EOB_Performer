@@ -137,7 +137,7 @@
             <ActivityAction.Argument>
               <DelegateInArgument x:TypeArguments="p:Field" Name="field" />
             </ActivityAction.Argument>
-            <Sequence DisplayName="Creating Taxonomy Dictionary" sap:VirtualizedContainerService.HintSize="496,193.6" sap2010:WorkflowViewState.IdRef="Sequence_24">
+            <Sequence DisplayName="Creating Taxonomy Dictionary" sap:VirtualizedContainerService.HintSize="496,193.6" sap2010:WorkflowViewState.IdRef="Sequence_24" sap2010:Annotation.AnnotationText="ForEach body — for each field defined in the document taxonomy, reads the raw extracted value and adds it to the documentFields dictionary with the taxonomy field name as the key.">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -261,7 +261,7 @@
               <ActivityAction.Argument>
                 <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
               </ActivityAction.Argument>
-              <Sequence DisplayName="Set Date Failure" sap:VirtualizedContainerService.HintSize="416,260" sap2010:WorkflowViewState.IdRef="Sequence_26">
+              <Sequence DisplayName="Set Date Failure" sap:VirtualizedContainerService.HintSize="416,260" sap2010:WorkflowViewState.IdRef="Sequence_26" sap2010:Annotation.AnnotationText="TryCatch catch body — receipt date parsing failed; logs the date failure message and sets out_AutoExtractionSuccess=False to route the document to manual HITL validation.">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -283,7 +283,7 @@
       </TryCatch>
       <If Condition="[mandatoryFields.Any(Function(field) documentFields(field) is Nothing) orElse itemTable.Rows.Count = 0]" DisplayName="Mandatory Field Check" sap:VirtualizedContainerService.HintSize="529.6,634.4" sap2010:WorkflowViewState.IdRef="If_5">
         <If.Then>
-          <Sequence DisplayName="Mandatory Field Check - Failure" sap:VirtualizedContainerService.HintSize="496,368" sap2010:WorkflowViewState.IdRef="Sequence_27">
+          <Sequence DisplayName="Mandatory Field Check - Failure" sap:VirtualizedContainerService.HintSize="496,368" sap2010:WorkflowViewState.IdRef="Sequence_27" sap2010:Annotation.AnnotationText="If.Then body — a mandatory field or mandatory table column is missing from extraction results; logs the mandatory fields failure message and sets out_AutoExtractionSuccess=False.">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -301,7 +301,7 @@
           </Sequence>
         </If.Then>
         <If.Else>
-          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,104.8" sap2010:WorkflowViewState.IdRef="Sequence_32">
+          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,104.8" sap2010:WorkflowViewState.IdRef="Sequence_32" sap2010:Annotation.AnnotationText="If.Else body — all mandatory fields and columns are present; no action needed, continues to line verification.">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -355,7 +355,7 @@
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Line Computation" sap:VirtualizedContainerService.HintSize="540.8,343.2" sap2010:WorkflowViewState.IdRef="Sequence_30">
+          <Sequence DisplayName="Line Computation" sap:VirtualizedContainerService.HintSize="540.8,343.2" sap2010:WorkflowViewState.IdRef="Sequence_30" sap2010:Annotation.AnnotationText="ForEachRow body — computes line item calculations and validates the extracted totals for each receipt line; sets out_AutoExtractionSuccess=False on mismatch.">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -633,7 +633,7 @@
           <x:Reference>__ReferenceID23</x:Reference>
         </Flowchart>
       </utam:MockActivity.MockedActivity>
-      <Sequence DisplayName="Mock sequence" sap:VirtualizedContainerService.HintSize="1131.2,1146.4" sap2010:WorkflowViewState.IdRef="">
+      <Sequence DisplayName="Mock sequence" sap:VirtualizedContainerService.HintSize="1131.2,1146.4" sap2010:WorkflowViewState.IdRef="" sap2010:Annotation.AnnotationText="MockActivity replacement sequence for the full post-processing flow variant 3 — provides a mock implementation of the receipt post-processing logic for testing.">
         <sap:WorkflowViewStateService.ViewState>
           <scg:Dictionary x:TypeArguments="x:String, x:Object">
             <x:Boolean x:Key="IsExpanded">True</x:Boolean>

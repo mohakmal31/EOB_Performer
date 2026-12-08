@@ -175,7 +175,7 @@
               <av:Size x:Key="ShapeSize">110,70</av:Size>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Sequence DisplayName="Required Extraction Result Check" sap:VirtualizedContainerService.HintSize="558,936" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence sap2010:Annotation.AnnotationText="Exports extraction results to a DataSet, builds an extracted-data dictionary, then runs per-document-type mandatory field validation using a Switch on the DocumentTypeId." DisplayName="Required Extraction Result Check" sap:VirtualizedContainerService.HintSize="558,936" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <Sequence.Variables>
               <Variable x:TypeArguments="sd:DataSet" Name="ExtractedData" />
               <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="ExtractedDataDic" />
@@ -209,7 +209,7 @@
                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <Sequence x:Key="VAPTEMS.ClaimForms.Claim1500" sap:VirtualizedContainerService.HintSize="484,165.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_22">
+              <Sequence sap2010:Annotation.AnnotationText="CMS 1500 mandatory field validation — loads required fields from RPAP0164_1500MandatoryFields config key, checks the extracted data for missing or empty values, and sets AutoExtractionSuccess accordingly." x:Key="VAPTEMS.ClaimForms.Claim1500" sap:VirtualizedContainerService.HintSize="484,165.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_22">
                 <Sequence.Variables>
                   <Variable x:TypeArguments="scg:List(x:String)" Name="missingFields" />
                   <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="normalizedDic" />
@@ -220,7 +220,7 @@
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <Sequence DisplayName="Initialzied Mandatory Fields" sap:VirtualizedContainerService.HintSize="450,57.333333333333336" sap2010:WorkflowViewState.IdRef="Sequence_21">
+                <Sequence sap2010:Annotation.AnnotationText="Initializes lists and dictionaries, loads CMS 1500 mandatory fields from config, normalizes extracted data keys to lowercase, and computes the list of missing or empty required fields." DisplayName="Initialzied Mandatory Fields" sap:VirtualizedContainerService.HintSize="450,57.333333333333336" sap2010:WorkflowViewState.IdRef="Sequence_21">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -296,7 +296,7 @@
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
                   <If.Then>
-                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,168" sap2010:WorkflowViewState.IdRef="Sequence_23">
+                    <Sequence sap2010:Annotation.AnnotationText="Missing fields detected for CMS 1500 — sets AutoExtractionSuccess to False so the document is routed to human validation." DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,168" sap2010:WorkflowViewState.IdRef="Sequence_23">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -313,7 +313,7 @@
                     </Sequence>
                   </If.Then>
                   <If.Else>
-                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,227.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_24">
+                    <Sequence sap2010:Annotation.AnnotationText="All CMS 1500 mandatory fields were extracted successfully — logs the extracted values and allows AutoExtractionSuccess to remain True." DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,227.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_24">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -324,7 +324,7 @@
                   </If.Else>
                 </If>
               </Sequence>
-              <Sequence x:Key="VAPTEMS.ClaimForms.Claim1450(UB-04)" sap:VirtualizedContainerService.HintSize="546.6666666666666,670" sap2010:WorkflowViewState.IdRef="Sequence_17">
+              <Sequence sap2010:Annotation.AnnotationText="UB-04 mandatory field validation — loads required fields from RPAP0164_1450MandatoryFields config key, checks extracted data for missing or empty values, and sets AutoExtractionSuccess accordingly." x:Key="VAPTEMS.ClaimForms.Claim1450(UB-04)" sap:VirtualizedContainerService.HintSize="546.6666666666666,670" sap2010:WorkflowViewState.IdRef="Sequence_17">
                 <Sequence.Variables>
                   <Variable x:TypeArguments="scg:List(x:String)" Name="missingFields" />
                 </Sequence.Variables>
@@ -334,7 +334,7 @@
                     <x:Boolean x:Key="IsPinned">False</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <Sequence DisplayName="Initialzied Mandatory Fields" sap:VirtualizedContainerService.HintSize="512.6666666666666,562" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                <Sequence DisplayName="Initialzied Mandatory Fields" sap:VirtualizedContainerService.HintSize="512.6666666666666,562" sap2010:Annotation.AnnotationText="Initializes mandatory field lists and normalized extraction dictionary for UB-04 form. Loads RPAP0164_1450MandatoryFields from config, normalizes keys to lowercase, and builds missingFields list of unextracted or empty required fields." sap2010:WorkflowViewState.IdRef="Sequence_18">
                   <Sequence.Variables>
                     <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="normalizedDic" />
                     <Variable x:TypeArguments="scg:List(x:String)" Name="ub04MandatoryFields" />
@@ -415,7 +415,7 @@
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
                   <If.Then>
-                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,168" sap2010:WorkflowViewState.IdRef="Sequence_25">
+                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,168" sap2010:Annotation.AnnotationText="One or more mandatory UB-04 fields are missing from the extraction results. Sets out_AutoExtractionSuccess to False, routing this document to human validation in Action Center." sap2010:WorkflowViewState.IdRef="Sequence_25">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -432,7 +432,7 @@
                     </Sequence>
                   </If.Then>
                   <If.Else>
-                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,227.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_26">
+                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,227.33333333333334" sap2010:Annotation.AnnotationText="All mandatory UB-04 fields were successfully extracted. Logs a summary of all extracted field key-value pairs for audit/diagnostic purposes." sap2010:WorkflowViewState.IdRef="Sequence_26">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -443,7 +443,7 @@
                   </If.Else>
                 </If>
               </Sequence>
-              <Sequence x:Key="VAPTEMS.EOBForms.EOBForm" sap:VirtualizedContainerService.HintSize="456.6666666666667,25.333333333333332" sap2010:WorkflowViewState.IdRef="Sequence_11">
+              <Sequence x:Key="VAPTEMS.EOBForms.EOBForm" sap:VirtualizedContainerService.HintSize="456.6666666666667,25.333333333333332" sap2010:Annotation.AnnotationText="Business rule validation container for EOB (Explanation of Benefits) form documents. Loads mandatory fields from RPAP0164_EOBMandatoryFields config key and checks whether all required fields were extracted." sap2010:WorkflowViewState.IdRef="Sequence_11">
                 <Sequence.Variables>
                   <Variable x:TypeArguments="scg:List(x:String)" Name="eobMandatoryFields" />
                   <Variable x:TypeArguments="scg:List(x:String)" Name="missingFields" />
@@ -455,7 +455,7 @@
                     <x:Boolean x:Key="IsPinned">False</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <Sequence DisplayName="Initialzied Mandatory Fields" sap:VirtualizedContainerService.HintSize="512.6666666666666,562" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                <Sequence DisplayName="Initialzied Mandatory Fields" sap:VirtualizedContainerService.HintSize="512.6666666666666,562" sap2010:Annotation.AnnotationText="Initializes mandatory field lists and normalized extraction dictionary for EOB form. Loads RPAP0164_EOBMandatoryFields from config, normalizes keys to lowercase, and builds missingFields list of unextracted or empty required fields." sap2010:WorkflowViewState.IdRef="Sequence_16">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -526,7 +526,7 @@
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
                   <If.Then>
-                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,168" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,168" sap2010:Annotation.AnnotationText="One or more mandatory EOB fields are missing from the extraction results. Sets out_AutoExtractionSuccess to False, routing this document to human validation in Action Center." sap2010:WorkflowViewState.IdRef="Sequence_14">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -543,7 +543,7 @@
                     </Sequence>
                   </If.Then>
                   <If.Else>
-                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,227.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,227.33333333333334" sap2010:Annotation.AnnotationText="All mandatory EOB fields were successfully extracted. Logs a summary of all extracted field key-value pairs for audit/diagnostic purposes." sap2010:WorkflowViewState.IdRef="Sequence_15">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -589,7 +589,7 @@
               </ui:InvokeWorkflowFile>
             </If.Then>
             <If.Else>
-              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,90.66666666666667" sap2010:WorkflowViewState.IdRef="Sequence_1">
+              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,90.66666666666667" sap2010:Annotation.AnnotationText="Autocorrection is disabled (AutocorrectionEnabled config flag is False). No pre-processing applied; extraction results proceed unchanged to mandatory field validation." sap2010:WorkflowViewState.IdRef="Sequence_1">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>

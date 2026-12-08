@@ -121,7 +121,7 @@
       <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="AutocorrectOcrMistakes" sap:VirtualizedContainerService.HintSize="944.8,7615.2" sap2010:WorkflowViewState.IdRef="Sequence_38">
+  <Sequence DisplayName="AutocorrectOcrMistakes" sap:VirtualizedContainerService.HintSize="944.8,7615.2" sap2010:WorkflowViewState.IdRef="Sequence_38" sap2010:Annotation.AnnotationText="Root sequence — wraps the full OCR autocorrection workflow in a TryCatch; reads correction data from storage, iterates configured field IDs, checks blacklists and minimum repetitions, applies corrections, then updates the storage bucket with new correction data.">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -172,7 +172,7 @@
                 </sap:WorkflowViewStateService.ViewState>
               </ui:RetryScope>
             </utam:MockActivity.MockedActivity>
-            <Sequence DisplayName="Mock Read Autocorrect File" sap:VirtualizedContainerService.HintSize="496,310" sap2010:WorkflowViewState.IdRef="">
+            <Sequence DisplayName="Mock Read Autocorrect File" sap:VirtualizedContainerService.HintSize="496,310" sap2010:WorkflowViewState.IdRef="" sap2010:Annotation.AnnotationText="MockActivity replacement for the Read Storage Text RetryScope — reads the correction data from Tests\Cache\AutocorrectMockFile.json and sets the AutocorrectionFieldIdList from in_FieldIdList for testing without a live storage bucket.">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -219,7 +219,7 @@
                   <ActivityAction.Argument>
                     <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
                   </ActivityAction.Argument>
-                  <Sequence DisplayName="Deserialize Json failed" sap:VirtualizedContainerService.HintSize="416,203.2" sap2010:WorkflowViewState.IdRef="Sequence_28">
+                  <Sequence DisplayName="Deserialize Json failed" sap:VirtualizedContainerService.HintSize="416,203.2" sap2010:WorkflowViewState.IdRef="Sequence_28" sap2010:Annotation.AnnotationText="TryCatch catch body — JSON deserialization of correction data from the storage bucket failed; throws a new Exception with a descriptive message including the original error details.">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -250,7 +250,7 @@
               </Assign>
             </If.Then>
             <If.Else>
-              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,104.8" sap2010:WorkflowViewState.IdRef="Sequence_39">
+              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,104.8" sap2010:WorkflowViewState.IdRef="Sequence_39" sap2010:Annotation.AnnotationText="If.Else body — io_ValidatedExtractionResults is not Nothing (called after HITL); continues using the already-set validated extraction results without reassignment.">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -265,7 +265,7 @@
                 <ActivityAction.Argument>
                   <DelegateInArgument x:TypeArguments="x:String" Name="currentFieldId" />
                 </ActivityAction.Argument>
-                <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="749.6,5092" sap2010:WorkflowViewState.IdRef="Sequence_43">
+                <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="749.6,5092" sap2010:WorkflowViewState.IdRef="Sequence_43" sap2010:Annotation.AnnotationText="ForEach body — for each field ID in the autocorrection config list: skips if the field is not in this document type or is missing after HITL; loads correction JSON; captures pre/post-HITL values; checks blacklist; looks up corrections and repetition threshold; updates correction data if value changed in HITL; applies correction to extraction result if threshold is met.">
                   <Sequence.Variables>
                     <Variable x:TypeArguments="njl:JObject" sap2010:Annotation.AnnotationText="JObject from the correctionDataJson containing all of the autocorrection information for the current taxonomy field." Name="currentFieldCorrectionDataJson" />
                   </Sequence.Variables>
@@ -277,7 +277,7 @@
                   </sap:WorkflowViewStateService.ViewState>
                   <ui:IfElseIfV2 sap2010:Annotation.AnnotationText="Skip autocorrection if the field is not relevant to the current document type or if it is missing after hitl" Condition="[io_ValidatedExtractionResults.GetFields(Function(field) field.FieldId.Equals(currentFieldId)).Count.Equals(0)]" DisplayName="Else If - skip autocorrection" sap:VirtualizedContainerService.HintSize="687.2,132.8" sap2010:WorkflowViewState.IdRef="IfElseIfV2_1">
                     <ui:IfElseIfV2.Else>
-                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,255.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_51">
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,255.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_51" sap2010:Annotation.AnnotationText="IfElseIfV2 Else branch — field is present and not missing after HITL; logs Correcting {fieldName} to signal that autocorrection will be evaluated for this field.">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -297,7 +297,7 @@
                       <sc:BindingList x:TypeArguments="ui:IfElseIfBlock" AllowEdit="True" AllowNew="True" AllowRemove="True" RaiseListChangedEvents="True">
                         <ui:IfElseIfBlock BlockType="ElseIf" Condition="[io_ValidatedExtractionResults.GetField(currentFieldId).IsMissing]" DisplayName="If else if block" sap2010:WorkflowViewState.IdRef="IfElseIfBlock_4">
                           <ui:IfElseIfBlock.Then>
-                            <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="416,312.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_50">
+                            <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="416,312.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_50" sap2010:Annotation.AnnotationText="IfElseIfV2 ElseIf body — field is marked as IsMissing after HITL; logs that the field is missing and calls Continue to skip to the next field ID.">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -325,7 +325,7 @@
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                     <ui:IfElseIfV2.Then>
-                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,255.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_49">
+                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,255.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_49" sap2010:Annotation.AnnotationText="IfElseIfV2 Then body — field ID is not found in the validated extraction results (not relevant to this document type); logs the skip message and continues to the next field.">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -350,7 +350,7 @@
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                     <If.Then>
-                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="496,193.6" sap2010:WorkflowViewState.IdRef="Sequence_46">
+                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="496,193.6" sap2010:WorkflowViewState.IdRef="Sequence_46" sap2010:Annotation.AnnotationText="If.Then body — current field ID is configured in correctionDataJson; extracts the matching entry as currentFieldCorrectionDataJson for use in subsequent blacklist and repetition checks.">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -367,7 +367,7 @@
                       </Sequence>
                     </If.Then>
                     <If.Else>
-                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="540.8,260" sap2010:WorkflowViewState.IdRef="Sequence_47">
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="540.8,260" sap2010:WorkflowViewState.IdRef="Sequence_47" sap2010:Annotation.AnnotationText="If.Else body — current field ID has no entry in correctionDataJson; initializes a new empty JObject for currentFieldCorrectionDataJson and adds the new field entry to correctionDataJson.">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -429,7 +429,7 @@
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                     <If.Then>
-                      <Sequence DisplayName="Value is blacklisted" sap:VirtualizedContainerService.HintSize="416,312.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_29">
+                      <Sequence DisplayName="Value is blacklisted" sap:VirtualizedContainerService.HintSize="416,312.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_29" sap2010:Annotation.AnnotationText="If.Then body — the field value after HITL is marked as blacklisted in the correction data (too ambiguous to auto-correct); logs the blacklist skip message and calls Continue to skip this field.">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -440,7 +440,7 @@
                       </Sequence>
                     </If.Then>
                     <If.Else>
-                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,25.333333333333332" sap2010:WorkflowViewState.IdRef="Sequence_41">
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,25.333333333333332" sap2010:WorkflowViewState.IdRef="Sequence_41" sap2010:Annotation.AnnotationText="If.Else body — the extracted value is not blacklisted; continues to check whether a matching correction exists in the data and whether the minimum repetition threshold is met.">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -459,7 +459,7 @@
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                     <If.Then>
-                      <Sequence DisplayName="Value found in correction data" sap:VirtualizedContainerService.HintSize="592,1298.4" sap2010:WorkflowViewState.IdRef="Sequence_31">
+                      <Sequence DisplayName="Value found in correction data" sap:VirtualizedContainerService.HintSize="592,1298.4" sap2010:WorkflowViewState.IdRef="Sequence_31" sap2010:Annotation.AnnotationText="If.Then body — valueAfterHitL matches an entry in the correction data; retrieves the matching correction JSON, picks the most-repeated corrected value, and checks whether MinimumNumberOfRepetitions is met.">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -502,7 +502,7 @@
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
                           <If.Then>
-                            <Sequence DisplayName="Minimum number of repetitions is met" sap:VirtualizedContainerService.HintSize="496,372.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_30">
+                            <Sequence DisplayName="Minimum number of repetitions is met" sap:VirtualizedContainerService.HintSize="496,372.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_30" sap2010:Annotation.AnnotationText="If.Then body — the most-repeated correction has been seen at least MinimumNumberOfRepetitions times; assigns the correction value to correctedValue and logs the upcoming change from valueAfterHitL to correctedValue.">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -538,7 +538,7 @@
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                     <If.Then>
-                      <Sequence DisplayName="Value changed in HitL" sap:VirtualizedContainerService.HintSize="653.6,2694.4" sap2010:WorkflowViewState.IdRef="Sequence_35">
+                      <Sequence DisplayName="Value changed in HitL" sap:VirtualizedContainerService.HintSize="653.6,2694.4" sap2010:WorkflowViewState.IdRef="Sequence_35" sap2010:Annotation.AnnotationText="If.Then body — the field value was changed in HITL (valueBeforeHitL ≠ valueAfterHitL); updates the correction learning file: adds a new mistake entry if absent, increments repetition count if the correction exists, or adds a new corrected-value entry for an existing mistake.">
                         <Sequence.Variables>
                           <Variable x:TypeArguments="njl:JObject" sap2010:Annotation.AnnotationText="The new item to be added to the &quot;Corrected Values&quot; JArray." Default="[new JObject]" Name="newCorrectedValueJson" />
                         </Sequence.Variables>
@@ -721,7 +721,7 @@
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                     <If.Then>
-                      <Sequence DisplayName="Correct ExtractionResult" sap:VirtualizedContainerService.HintSize="540.6666666666666,376" sap2010:WorkflowViewState.IdRef="Sequence_36">
+                      <Sequence DisplayName="Correct ExtractionResult" sap:VirtualizedContainerService.HintSize="540.6666666666666,376" sap2010:WorkflowViewState.IdRef="Sequence_36" sap2010:Annotation.AnnotationText="If.Then body — a correctedValue was determined; applies it to io_ValidatedExtractionResults by overwriting the field value and setting OcrConfidence and Confidence to 1 (maximum confidence).">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -760,7 +760,7 @@
                       </Sequence>
                     </If.Then>
                     <If.Else>
-                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,104.66666666666667" sap2010:WorkflowViewState.IdRef="Sequence_42">
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,104.66666666666667" sap2010:WorkflowViewState.IdRef="Sequence_42" sap2010:Annotation.AnnotationText="If.Else body — no correctedValue was determined (threshold not met or value not found in correction data); no changes made to the extraction result for this field.">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -792,7 +792,7 @@
                 </ui:RetryScope.Condition>
               </ui:RetryScope>
             </utam:MockActivity.MockedActivity>
-            <Sequence DisplayName="Mock Write Text" sap:VirtualizedContainerService.HintSize="416,255.33333333333334" sap2010:WorkflowViewState.IdRef="">
+            <Sequence DisplayName="Mock Write Text" sap:VirtualizedContainerService.HintSize="416,255.33333333333334" sap2010:WorkflowViewState.IdRef="" sap2010:Annotation.AnnotationText="MockActivity replacement for the Write Storage Text RetryScope — logs a mock write message instead of persisting the correction data to the storage bucket.">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
