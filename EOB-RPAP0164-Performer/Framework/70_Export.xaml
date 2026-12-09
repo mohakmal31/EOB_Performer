@@ -178,7 +178,7 @@
       </sap:WorkflowViewStateService.ViewState>
     </p1:ExportExtractionResults>
     <Switch x:TypeArguments="x:String" DisplayName="Switch" Expression="[out_DocumentTypeID]" sap:VirtualizedContainerService.HintSize="576,1998" sap2010:WorkflowViewState.IdRef="Switch`1_2">
-      <Flowchart x:Key="VAPTEMS.ClaimForms.Claim1500" sap:VirtualizedContainerService.HintSize="600.6666666666666,625.3333333333334" sap2010:WorkflowViewState.IdRef="Flowchart_1">
+      <Flowchart x:Key="VAPTEMS.ClaimForms.Claim1500" sap:VirtualizedContainerService.HintSize="600.6666666666666,625.3333333333334" sap2010:Annotation.AnnotationText="Claim 1500 (CMS-1500) form export flowchart. Checks each extracted field for missing values and strips OCR artifacts; routes through Deductible, Co Pay, Co Insurance, Payer Responsibility, Insurance Company, Date, and Paid Amount field-processing nodes." sap2010:WorkflowViewState.IdRef="Flowchart_1">
         <sap:WorkflowViewStateService.ViewState>
           <scg:Dictionary x:TypeArguments="x:String, x:Object">
             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -191,7 +191,7 @@
         <Flowchart.StartNode>
           <x:Reference>__ReferenceID3</x:Reference>
         </Flowchart.StartNode>
-        <FlowDecision x:Name="__ReferenceID3" Condition="[in_ExtractionResults.ResultsDocument.Fields(0).IsMissing]" DisplayName="1500 - Amount Paid Missing?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:WorkflowViewState.IdRef="FlowDecision_1">
+        <FlowDecision x:Name="__ReferenceID3" Condition="[in_ExtractionResults.ResultsDocument.Fields(0).IsMissing]" DisplayName="1500 - Amount Paid Missing?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:Annotation.AnnotationText="CMS-1500 form export entry decision — checks if the Amount Paid field (Fields(0)) is missing from extraction; True assigns Null placeholder, False assigns extracted value and confidence." sap2010:WorkflowViewState.IdRef="FlowDecision_1">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -202,7 +202,7 @@
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
           <FlowDecision.True>
-            <FlowStep x:Name="__ReferenceID1" sap2010:WorkflowViewState.IdRef="FlowStep_1">
+            <FlowStep x:Name="__ReferenceID1" sap2010:Annotation.AnnotationText="CMS-1500 Amount Paid null assignment FlowStep — sets out_extractedPayerAmount to Null and confidence to 0 when the Amount Paid field is missing from extraction results." sap2010:WorkflowViewState.IdRef="FlowStep_1">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <av:Point x:Key="ShapeLocation">95,155</av:Point>
@@ -234,7 +234,7 @@
                 </Assign>
               </Sequence>
               <FlowStep.Next>
-                <FlowStep x:Name="__ReferenceID0" sap2010:WorkflowViewState.IdRef="FlowStep_2">
+                <FlowStep x:Name="__ReferenceID0" sap2010:Annotation.AnnotationText="Post-Amount Paid FlowStep — logs the extracted payer amount value and its confidence score for diagnostic purposes after both Amount Paid branches merge." sap2010:WorkflowViewState.IdRef="FlowStep_2">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <av:Point x:Key="ShapeLocation">245,425</av:Point>
@@ -256,7 +256,7 @@
             </FlowStep>
           </FlowDecision.True>
           <FlowDecision.False>
-            <FlowStep x:Name="__ReferenceID2" sap2010:WorkflowViewState.IdRef="FlowStep_3">
+            <FlowStep x:Name="__ReferenceID2" sap2010:Annotation.AnnotationText="CMS-1500 Amount Paid assign FlowStep — assigns the successfully extracted payer amount value and confidence score to the out_extractedPayerAmount and confidence output arguments." sap2010:WorkflowViewState.IdRef="FlowStep_3">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <av:Point x:Key="ShapeLocation">245,305</av:Point>
@@ -297,7 +297,7 @@
         <x:Reference>__ReferenceID0</x:Reference>
         <x:Reference>__ReferenceID2</x:Reference>
       </Flowchart>
-      <Flowchart x:Key="VAPTEMS.ClaimForms.Claim1450(UB-04)" sap:VirtualizedContainerService.HintSize="600.6666666666666,25.333333333333332" sap2010:WorkflowViewState.IdRef="Flowchart_2">
+      <Flowchart x:Key="VAPTEMS.ClaimForms.Claim1450(UB-04)" sap:VirtualizedContainerService.HintSize="600.6666666666666,25.333333333333332" sap2010:Annotation.AnnotationText="UB-04 (Claim 1450) form export flowchart. Checks each extracted field for missing values; routes through Payer A, Payer B, Payer C, Date of Service, and other UB-04-specific field-processing nodes." sap2010:WorkflowViewState.IdRef="Flowchart_2">
         <sap:WorkflowViewStateService.ViewState>
           <scg:Dictionary x:TypeArguments="x:String, x:Object">
             <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -310,7 +310,7 @@
         <Flowchart.StartNode>
           <x:Reference>__ReferenceID15</x:Reference>
         </Flowchart.StartNode>
-        <FlowDecision x:Name="__ReferenceID15" Condition="[in_ExtractionResults.ResultsDocument.Fields(0).IsMissing]" DisplayName="Payer A Missing?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:WorkflowViewState.IdRef="FlowDecision_2">
+        <FlowDecision x:Name="__ReferenceID15" Condition="[in_ExtractionResults.ResultsDocument.Fields(0).IsMissing]" DisplayName="Payer A Missing?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:Annotation.AnnotationText="UB-04 form export entry decision — checks if the Payer Name A field (Fields(0)) is missing from extraction; True assigns Null, False assigns extracted Payer A value and confidence." sap2010:WorkflowViewState.IdRef="FlowDecision_2">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -321,7 +321,7 @@
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
           <FlowDecision.True>
-            <FlowStep x:Name="__ReferenceID7" sap2010:WorkflowViewState.IdRef="FlowStep_4">
+            <FlowStep x:Name="__ReferenceID7" sap2010:Annotation.AnnotationText="UB-04 Payer A null assignment FlowStep — sets out_extractedPayerA to Null and confidence to 0 when the Payer Name A field is missing from UB-04 extraction results." sap2010:WorkflowViewState.IdRef="FlowStep_4">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <av:Point x:Key="ShapeLocation">415,165</av:Point>
@@ -353,7 +353,7 @@
                 </Assign>
               </Sequence>
               <FlowStep.Next>
-                <FlowStep x:Name="__ReferenceID6" sap2010:WorkflowViewState.IdRef="FlowStep_5">
+                <FlowStep x:Name="__ReferenceID6" sap2010:Annotation.AnnotationText="UB-04 Payer A logging FlowStep — logs the extracted Payer A name and its confidence score for diagnostic purposes after both Payer A branches merge." sap2010:WorkflowViewState.IdRef="FlowStep_5">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <av:Point x:Key="ShapeLocation">415,325</av:Point>
@@ -371,7 +371,7 @@
                     <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_5" Message="[&quot;Extracted Payer A Confidence Check: &quot; + out_extractedPayerAConfidence]" />
                   </Sequence>
                   <FlowStep.Next>
-                    <FlowDecision x:Name="__ReferenceID11" Condition="[in_ExtractionResults.ResultsDocument.Fields(1).IsMissing]" DisplayName="Payer B Missing?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:WorkflowViewState.IdRef="FlowDecision_3">
+                    <FlowDecision x:Name="__ReferenceID11" Condition="[in_ExtractionResults.ResultsDocument.Fields(1).IsMissing]" DisplayName="Payer B Missing?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:Annotation.AnnotationText="UB-04 Payer B presence check — checks if the Payer Name B field (Fields(1)) is missing; True assigns SetNullMissing sentinel and 0 confidence, False assigns extracted Payer B values." sap2010:WorkflowViewState.IdRef="FlowDecision_3">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -382,7 +382,7 @@
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
                       <FlowDecision.True>
-                        <FlowStep x:Name="__ReferenceID10" sap2010:WorkflowViewState.IdRef="FlowStep_6">
+                        <FlowStep x:Name="__ReferenceID10" sap2010:Annotation.AnnotationText="UB-04 Payer B null assignment FlowStep — sets out_extractedPayerB to SetNullMissing sentinel and confidence to 0 when the Payer B field is missing from extraction results." sap2010:WorkflowViewState.IdRef="FlowStep_6">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <av:Point x:Key="ShapeLocation">245,465</av:Point>
@@ -414,7 +414,7 @@
                             </Assign>
                           </Sequence>
                           <FlowStep.Next>
-                            <FlowStep x:Name="__ReferenceID5" sap2010:WorkflowViewState.IdRef="FlowStep_7">
+                            <FlowStep x:Name="__ReferenceID5" sap2010:Annotation.AnnotationText="UB-04 Payer B logging FlowStep — logs the extracted Payer B name and its confidence score for diagnostic purposes after both Payer B branches merge." sap2010:WorkflowViewState.IdRef="FlowStep_7">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <av:Point x:Key="ShapeLocation">245,605</av:Point>
@@ -446,7 +446,7 @@
                                 </ui:LogMessage>
                               </Sequence>
                               <FlowStep.Next>
-                                <FlowDecision x:Name="__ReferenceID12" Condition="[in_ExtractionResults.ResultsDocument.Fields(2).IsMissing]" DisplayName="Payer C Missing?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:WorkflowViewState.IdRef="FlowDecision_4">
+                                <FlowDecision x:Name="__ReferenceID12" Condition="[in_ExtractionResults.ResultsDocument.Fields(2).IsMissing]" DisplayName="Payer C Missing?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:Annotation.AnnotationText="UB-04 Payer C presence check — checks if the Payer Name C field (Fields(2)) is missing; True assigns SetNullMissing sentinel and 0 confidence, False assigns extracted Payer C values." sap2010:WorkflowViewState.IdRef="FlowDecision_4">
                                   <sap:WorkflowViewStateService.ViewState>
                                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -457,7 +457,7 @@
                                     </scg:Dictionary>
                                   </sap:WorkflowViewStateService.ViewState>
                                   <FlowDecision.True>
-                                    <FlowStep x:Name="__ReferenceID14" sap2010:WorkflowViewState.IdRef="FlowStep_8">
+                                    <FlowStep x:Name="__ReferenceID14" sap2010:Annotation.AnnotationText="UB-04 Payer C null assignment FlowStep — sets out_extractedPayerC to SetNullMissing sentinel and confidence to 0 when the Payer C field is missing from extraction results." sap2010:WorkflowViewState.IdRef="FlowStep_8">
                                       <sap:WorkflowViewStateService.ViewState>
                                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                           <av:Point x:Key="ShapeLocation">415,745</av:Point>
@@ -489,7 +489,7 @@
                                         </Assign>
                                       </Sequence>
                                       <FlowStep.Next>
-                                        <FlowStep x:Name="__ReferenceID4" sap2010:WorkflowViewState.IdRef="FlowStep_9">
+                                        <FlowStep x:Name="__ReferenceID4" sap2010:Annotation.AnnotationText="UB-04 Payer C logging FlowStep — logs the extracted Payer C name and its confidence score for diagnostic purposes after the Payer C null/extract path merges." sap2010:WorkflowViewState.IdRef="FlowStep_9">
                                           <sap:WorkflowViewStateService.ViewState>
                                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                               <av:Point x:Key="ShapeLocation">415,885</av:Point>
@@ -525,7 +525,7 @@
                                     </FlowStep>
                                   </FlowDecision.True>
                                   <FlowDecision.False>
-                                    <FlowStep x:Name="__ReferenceID13" sap2010:WorkflowViewState.IdRef="FlowStep_10">
+                                    <FlowStep x:Name="__ReferenceID13" sap2010:Annotation.AnnotationText="UB-04 Payer C assign FlowStep — assigns the successfully extracted Payer C name and confidence to out_extractedPayerC and confidence output arguments." sap2010:WorkflowViewState.IdRef="FlowStep_10">
                                       <sap:WorkflowViewStateService.ViewState>
                                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                           <av:Point x:Key="ShapeLocation">245,885</av:Point>
@@ -568,7 +568,7 @@
                         </FlowStep>
                       </FlowDecision.True>
                       <FlowDecision.False>
-                        <FlowStep x:Name="__ReferenceID9" sap2010:WorkflowViewState.IdRef="FlowStep_11">
+                        <FlowStep x:Name="__ReferenceID9" sap2010:Annotation.AnnotationText="UB-04 Payer B assign FlowStep — assigns the successfully extracted Payer B name and confidence to out_extractedPayerB and confidence output arguments." sap2010:WorkflowViewState.IdRef="FlowStep_11">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <av:Point x:Key="ShapeLocation">415,605</av:Point>
@@ -611,7 +611,7 @@
             </FlowStep>
           </FlowDecision.True>
           <FlowDecision.False>
-            <FlowStep x:Name="__ReferenceID8" sap2010:WorkflowViewState.IdRef="FlowStep_12">
+            <FlowStep x:Name="__ReferenceID8" sap2010:Annotation.AnnotationText="UB-04 Payer A assign FlowStep — assigns the successfully extracted Payer A name and confidence to out_extractedPayerA and confidence output arguments." sap2010:WorkflowViewState.IdRef="FlowStep_12">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <av:Point x:Key="ShapeLocation">245,325</av:Point>

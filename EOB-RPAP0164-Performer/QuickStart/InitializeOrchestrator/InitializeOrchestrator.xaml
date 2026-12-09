@@ -446,7 +446,7 @@
               </Sequence>
             </Switch>
             <ui:LogMessage DisplayName="Log Message - Variable Data" sap:VirtualizedContainerService.HintSize="581,141" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Name: &quot; + row(nameColumnName).toString + &quot;, Value: &quot; + row(valueColumnName).toString + &quot;, Type: &quot; + row(typeColumnName).ToString + &quot;, Description: &quot; + row(descriptionColumnName).toString]" />
-            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="QuickStart\InitializeOrchestrator\OrchestratorRequest_POST.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="581,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_22" UnSafe="False" WorkflowFileName="QuickStart\InitializeOrchestrator\OrchestratorRequest_POST.xaml">
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="QuickStart\InitializeOrchestrator\OrchestratorRequest_POST.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="581,113" sap2010:Annotation.AnnotationText="Makes a POST API request to the Orchestrator REST endpoint to initialize Orchestrator-side resources." sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_22" UnSafe="False" WorkflowFileName="QuickStart\InitializeOrchestrator\OrchestratorRequest_POST.xaml">
               <ui:InvokeWorkflowFile.Arguments>
                 <InArgument x:TypeArguments="x:String" x:Key="in_Endpoint">[endpoint]</InArgument>
                 <InArgument x:TypeArguments="x:String" x:Key="in_Payload">[payload]</InArgument>

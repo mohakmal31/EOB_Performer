@@ -254,7 +254,7 @@
       </sap:WorkflowViewStateService.ViewState>
       <ui:GetCurrentJobInfo DisplayName="Get Current Job Info" sap:VirtualizedContainerService.HintSize="434,57.333333333333336" sap2010:WorkflowViewState.IdRef="GetCurrentJobInfo_1" Result="[jobData]" />
       <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_94" Message="[&quot;Started 'Copy Config Original'&quot;]" />
-      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Get Temp Folder Asset From Settings" sap:VirtualizedContainerService.HintSize="434,177.33333333333334" sap2010:WorkflowViewState.IdRef="Invoke_GetTempFolderFromSettings" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ReusableWorkflows\GetAssetFromSettings.xaml">
+      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Get Temp Folder Asset From Settings" sap:VirtualizedContainerService.HintSize="434,177.33333333333334" sap2010:Annotation.AnnotationText="Retrieves the RPAP0164_TempFolder Orchestrator asset value to determine the temp folder path used for staging processed files." sap2010:WorkflowViewState.IdRef="Invoke_GetTempFolderFromSettings" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ReusableWorkflows\GetAssetFromSettings.xaml">
         <ui:InvokeWorkflowFile.Arguments>
           <InArgument x:TypeArguments="x:String" x:Key="in_ConfigFile">[originalConfigFileLocation]</InArgument>
           <InArgument x:TypeArguments="x:String" x:Key="in_AssetSettingName">RPAP0164_TempFolderLocation</InArgument>
@@ -277,7 +277,7 @@
           <InArgument x:TypeArguments="x:String">[Environment.UserName+"_"+jobData.ProcessName+"_Config"+".xlsx"]</InArgument>
         </Assign.Value>
       </Assign>
-      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Copy File - Invoke Workflow File (Invoked Workflows\Copy File.xaml)" sap:VirtualizedContainerService.HintSize="434,177.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_94" UnSafe="False" WorkflowFileName="Invoked Workflows\Copy File.xaml">
+      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Copy File - Invoke Workflow File (Invoked Workflows\Copy File.xaml)" sap:VirtualizedContainerService.HintSize="434,177.33333333333334" sap2010:Annotation.AnnotationText="Copies the target document file to the process temp folder for local processing during the DU pipeline." sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_94" UnSafe="False" WorkflowFileName="Invoked Workflows\Copy File.xaml">
         <ui:InvokeWorkflowFile.Arguments>
           <InArgument x:TypeArguments="x:String" x:Key="in_OriginalFilePath">[originalConfigFileLocation]</InArgument>
           <InArgument x:TypeArguments="x:String" x:Key="in_NewFilePathOnly">[str_NewFilePathOnly]</InArgument>
@@ -303,7 +303,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:InvokeWorkflowFile>
-    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Ensure Performer Daily Report" sap:VirtualizedContainerService.HintSize="638.6666666666666,177.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_DailyReportEnsure" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ReusableWorkflows\WritePerformerDailyReport.xaml">
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Ensure Performer Daily Report" sap:VirtualizedContainerService.HintSize="638.6666666666666,177.33333333333334" sap2010:Annotation.AnnotationText="Ensures the performer daily report file exists and is initialized; creates it if missing before the first transaction is processed." sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_DailyReportEnsure" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ReusableWorkflows\WritePerformerDailyReport.xaml">
       <ui:InvokeWorkflowFile.Arguments>
         <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[config]</InArgument>
         <InArgument x:TypeArguments="x:String" x:Key="in_TCN">[String.Empty]</InArgument>
@@ -325,7 +325,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
       <TryCatch.Try>
-        <Flowchart DisplayName="File Processing Flowchart" sap:VirtualizedContainerService.HintSize="830,229.3733333333333" sap2010:WorkflowViewState.IdRef="Flowchart_10">
+        <Flowchart DisplayName="File Processing Flowchart" sap:VirtualizedContainerService.HintSize="830,229.3733333333333" sap2010:Annotation.AnnotationText="Top-level Document Understanding flowchart for a single file. Orchestrates the full DU pipeline: digitize, classify, classify BRV, train classifiers, then loops over each detected document to extract, validate, train extractors, and export results." sap2010:WorkflowViewState.IdRef="Flowchart_10">
           <Flowchart.Variables>
             <Variable x:TypeArguments="p:DocumentTaxonomy" sap2010:Annotation.AnnotationText="Stores the project taxonomy against which the documents can be processed." Name="docTaxonomy" />
             <Variable x:TypeArguments="x:String" sap2010:Annotation.AnnotationText="The text extracted from the target document." Name="docText" />
@@ -375,7 +375,7 @@
           <Flowchart.StartNode>
             <x:Reference>__ReferenceID46</x:Reference>
           </Flowchart.StartNode>
-          <FlowStep x:Name="__ReferenceID46" sap2010:WorkflowViewState.IdRef="FlowStep_1">
+          <FlowStep x:Name="__ReferenceID46" sap2010:Annotation.AnnotationText="Entry FlowStep for the DU pipeline — invokes 10_InitializeProcess to load configuration, Orchestrator assets, and initialize the Document Taxonomy used throughout the pipeline." sap2010:WorkflowViewState.IdRef="FlowStep_1">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <av:Point x:Key="ShapeLocation">285,765</av:Point>
@@ -400,7 +400,7 @@
               </sap:WorkflowViewStateService.ViewState>
             </ui:InvokeWorkflowFile>
             <FlowStep.Next>
-              <FlowDecision x:Name="__ReferenceID16" Condition="[in_UseQueue]" DisplayName="Using Queue?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:WorkflowViewState.IdRef="FlowDecision_19">
+              <FlowDecision x:Name="__ReferenceID16" Condition="[in_UseQueue]" DisplayName="Using Queue?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:Annotation.AnnotationText="Routes processing based on the in_UseQueue flag — True path invokes 15_GetTransactionItem to dequeue a work item from Orchestrator; False path proceeds directly with the in-argument file." sap2010:WorkflowViewState.IdRef="FlowDecision_19">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -413,7 +413,7 @@
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
                 <FlowDecision.True>
-                  <FlowStep x:Name="__ReferenceID17" sap2010:WorkflowViewState.IdRef="FlowStep_2">
+                  <FlowStep x:Name="__ReferenceID17" sap2010:Annotation.AnnotationText="Queue-mode FlowStep — invokes 15_GetTransactionItem to dequeue the next transaction item from Orchestrator and retrieve the target file path." sap2010:WorkflowViewState.IdRef="FlowStep_2">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <av:Point x:Key="ShapeLocation">505,645</av:Point>
@@ -437,7 +437,7 @@
                       </sap:WorkflowViewStateService.ViewState>
                     </ui:InvokeWorkflowFile>
                     <FlowStep.Next>
-                      <FlowDecision x:Name="__ReferenceID11" Condition="[TransactionItem IsNot Nothing]" DisplayName="Data Found?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:WorkflowViewState.IdRef="FlowDecision_20">
+                      <FlowDecision x:Name="__ReferenceID11" Condition="[TransactionItem IsNot Nothing]" DisplayName="Data Found?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:Annotation.AnnotationText="Checks whether the dequeued TransactionItem is not Nothing — True continues with the item; False (no pending queue items) routes to the end-of-queue processing path." sap2010:WorkflowViewState.IdRef="FlowDecision_20">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -450,7 +450,7 @@
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
                         <FlowDecision.True>
-                          <FlowStep x:Name="__ReferenceID19" sap2010:WorkflowViewState.IdRef="FlowStep_1">
+                          <FlowStep x:Name="__ReferenceID19" sap2010:Annotation.AnnotationText="Initializes per-transaction variables from the queue item SpecificContent — extracts TCN, Repo Key, currentEOBExists flag, and other metadata for the current transaction." sap2010:WorkflowViewState.IdRef="FlowStep_1">
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                 <av:Point x:Key="ShapeLocation">635,225</av:Point>
@@ -513,7 +513,7 @@
                               <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="478.6666666666667,166" sap2010:WorkflowViewState.IdRef="LogMessage_99" Message="[&quot;Processing TCN: &quot; + currentTCN]" />
                             </Sequence>
                             <FlowStep.Next>
-                              <FlowDecision x:Name="__ReferenceID38" Condition="[currentEOBExists.Equals(&quot;False&quot;, StringComparison.OrdinalIgnoreCase)]" DisplayName="Check EOB Value" sap:VirtualizedContainerService.HintSize="60,60" sap2010:WorkflowViewState.IdRef="FlowDecision_29">
+                              <FlowDecision x:Name="__ReferenceID38" Condition="[currentEOBExists.Equals(&quot;False&quot;, StringComparison.OrdinalIgnoreCase)]" DisplayName="Check EOB Value" sap:VirtualizedContainerService.HintSize="60,60" sap2010:Annotation.AnnotationText="Checks the currentEOBExists flag from the queue item — if False, the transaction has no EOB to process and is routed to the denial path; otherwise continues to file retrieval." sap2010:WorkflowViewState.IdRef="FlowDecision_29">
                                 <sap:WorkflowViewStateService.ViewState>
                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -524,7 +524,7 @@
                                   </scg:Dictionary>
                                 </sap:WorkflowViewStateService.ViewState>
                                 <FlowDecision.True>
-                                  <FlowStep x:Name="__ReferenceID8" sap2010:WorkflowViewState.IdRef="FlowStep_1">
+                                  <FlowStep x:Name="__ReferenceID8" sap2010:Annotation.AnnotationText="Assigns the denial error code for missing EOB — sets ArrayErrorCode from RPAP0164_DenyForNoEOB config and sets the deny flag to route this transaction to the eCams denial workflow." sap2010:WorkflowViewState.IdRef="FlowStep_1">
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                         <av:Point x:Key="ShapeLocation">2515,915</av:Point>
@@ -554,7 +554,7 @@
                                       </Assign>
                                     </Sequence>
                                     <FlowStep.Next>
-                                      <FlowStep x:Name="__ReferenceID0" sap2010:WorkflowViewState.IdRef="FlowStep_1">
+                                      <FlowStep x:Name="__ReferenceID0" sap2010:Annotation.AnnotationText="Executes the eCams denial workflow — logs into eCams, navigates to the claim, applies the configured denial error codes, and closes the claim as denied." sap2010:WorkflowViewState.IdRef="FlowStep_1">
                                         <sap:WorkflowViewStateService.ViewState>
                                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                             <av:Point x:Key="ShapeLocation">2655,1545</av:Point>
@@ -632,7 +632,7 @@ Replace("{{ExceptionModule}}", "Main-ActionCenter").
 Replace("{{ExceptionSource}}", "Deny In eCams")]</InArgument>
                                                   </Assign.Value>
                                                 </Assign>
-                                                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Send Manual Processing Email" sap:VirtualizedContainerService.HintSize="450,177.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_ManualProcess73120" UnSafe="False" WorkflowFileName="Invoked Workflows\Send Email.xaml">
+                                                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Send Manual Processing Email" sap:VirtualizedContainerService.HintSize="450,177.33333333333334" sap2010:Annotation.AnnotationText="Sends a manual processing required notification email for a transaction that could not be processed via the automated eCams OHI route." sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_ManualProcess73120" UnSafe="False" WorkflowFileName="Invoked Workflows\Send Email.xaml">
                                                   <ui:InvokeWorkflowFile.Arguments>
                                                     <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[config]</InArgument>
                                                     <InArgument x:TypeArguments="x:String" x:Key="in_EmailSubject">[manualProcessEmailSubject]</InArgument>
@@ -686,7 +686,7 @@ Replace("{{ExceptionSource}}", "Deny In eCams")]</InArgument>
                                           <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,167.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_107" Message="[&quot;Completed DENY IN ECAMS Process&quot;]" />
                                         </Sequence>
                                         <FlowStep.Next>
-                                          <FlowStep x:Name="__ReferenceID9" sap2010:WorkflowViewState.IdRef="FlowStep_19">
+                                          <FlowStep x:Name="__ReferenceID9" sap2010:Annotation.AnnotationText="Final success FlowStep — sets the transaction queue item status to Successful in Orchestrator, logs completion, and writes the daily success report entry." sap2010:WorkflowViewState.IdRef="FlowStep_19">
                                             <sap:WorkflowViewStateService.ViewState>
                                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                 <av:Point x:Key="ShapeLocation">845,1665</av:Point>
@@ -722,7 +722,7 @@ Replace("{{ExceptionSource}}", "Deny In eCams")]</InArgument>
                                                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                                         </scg:Dictionary>
                                                       </sap:WorkflowViewStateService.ViewState>
-                                                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Write Performer Success Report" sap:VirtualizedContainerService.HintSize="382,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_DailyReportSuccess" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ReusableWorkflows\WritePerformerDailyReport.xaml">
+                                                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Write Performer Success Report" sap:VirtualizedContainerService.HintSize="382,168" sap2010:Annotation.AnnotationText="Writes a successful transaction entry to the performer daily report log file." sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_DailyReportSuccess" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ReusableWorkflows\WritePerformerDailyReport.xaml">
                                                         <ui:InvokeWorkflowFile.Arguments>
                                                           <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[config]</InArgument>
                                                           <InArgument x:TypeArguments="x:String" x:Key="in_TCN">[currentTCN]</InArgument>
@@ -747,7 +747,7 @@ Replace("{{ExceptionSource}}", "Deny In eCams")]</InArgument>
                                   </FlowStep>
                                 </FlowDecision.True>
                                 <FlowDecision.False>
-                                  <FlowStep x:Name="__ReferenceID20" sap2010:WorkflowViewState.IdRef="FlowStep_4">
+                                  <FlowStep x:Name="__ReferenceID20" sap2010:Annotation.AnnotationText="Validates that records were returned for the given Repo Key from Datanet — if no files are found, throws a BusinessRuleException to flag for manual processing; otherwise continues." sap2010:WorkflowViewState.IdRef="FlowStep_4">
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                         <av:Point x:Key="ShapeLocation">775,365</av:Point>
@@ -785,7 +785,7 @@ Replace("{{ExceptionSource}}", "Deny In eCams")]</InArgument>
                                       </If.Else>
                                     </If>
                                     <FlowStep.Next>
-                                      <FlowStep x:Name="__ReferenceID21" sap2010:WorkflowViewState.IdRef="FlowStep_1">
+                                      <FlowStep x:Name="__ReferenceID21" sap2010:Annotation.AnnotationText="Creates the working temp directories for this transaction — builds the Repo Key-specific folder structure used to stage downloaded files for the DU pipeline." sap2010:WorkflowViewState.IdRef="FlowStep_1">
                                         <sap:WorkflowViewStateService.ViewState>
                                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                             <av:Point x:Key="ShapeLocation">935,365</av:Point>
@@ -813,7 +813,7 @@ Replace("{{ExceptionSource}}", "Deny In eCams")]</InArgument>
                                           </Assign>
                                         </Sequence>
                                         <FlowStep.Next>
-                                          <FlowStep x:Name="__ReferenceID22" sap2010:WorkflowViewState.IdRef="FlowStep_1">
+                                          <FlowStep x:Name="__ReferenceID22" sap2010:Annotation.AnnotationText="Executes the Datanet document retrieval process — logs into Datanet, queries by Repo Key, and downloads TIF and document files to the transaction temp folder." sap2010:WorkflowViewState.IdRef="FlowStep_1">
                                             <sap:WorkflowViewStateService.ViewState>
                                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                 <av:Point x:Key="ShapeLocation">1095,365</av:Point>
@@ -943,7 +943,7 @@ Replace("{{ExceptionSource}}", "Deny In eCams")]</InArgument>
                                               </If>
                                             </Sequence>
                                             <FlowStep.Next>
-                                              <FlowDecision x:Name="__ReferenceID40" Condition="[TifFileFound=True]" DisplayName="Tif File Found" sap:VirtualizedContainerService.HintSize="60,60" sap2010:WorkflowViewState.IdRef="FlowDecision_31">
+                                              <FlowDecision x:Name="__ReferenceID40" Condition="[TifFileFound=True]" DisplayName="Tif File Found" sap:VirtualizedContainerService.HintSize="60,60" sap2010:Annotation.AnnotationText="Checks if a TIF file was downloaded from Datanet for this Repo Key — True routes to Python Script Process to convert the TIF; False skips to the eCams classification comparison step." sap2010:WorkflowViewState.IdRef="FlowDecision_31">
                                                 <sap:WorkflowViewStateService.ViewState>
                                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -954,7 +954,7 @@ Replace("{{ExceptionSource}}", "Deny In eCams")]</InArgument>
                                                   </scg:Dictionary>
                                                 </sap:WorkflowViewStateService.ViewState>
                                                 <FlowDecision.True>
-                                                  <FlowStep x:Name="__ReferenceID23" sap2010:WorkflowViewState.IdRef="FlowStep_1">
+                                                  <FlowStep x:Name="__ReferenceID23" sap2010:Annotation.AnnotationText="Invokes the Python Script Process workflow to convert the downloaded TIF image into a processable format suitable for Document Understanding." sap2010:WorkflowViewState.IdRef="FlowStep_1">
                                                     <sap:WorkflowViewStateService.ViewState>
                                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                         <av:Point x:Key="ShapeLocation">1355,365</av:Point>
@@ -962,7 +962,7 @@ Replace("{{ExceptionSource}}", "Deny In eCams")]</InArgument>
                                                         <av:PointCollection x:Key="ConnectorLocation">1465,400 1515,400</av:PointCollection>
                                                       </scg:Dictionary>
                                                     </sap:WorkflowViewStateService.ViewState>
-                                                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Python Script Process" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_92" UnSafe="False" WorkflowFileName="Invoked Workflows\Python Script Process.xaml">
+                                                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Python Script Process" sap:VirtualizedContainerService.HintSize="110,70" sap2010:Annotation.AnnotationText="Invokes the Python Script Process workflow to execute a Python-based data preprocessing step on the target document." sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_92" UnSafe="False" WorkflowFileName="Invoked Workflows\Python Script Process.xaml">
                                                       <ui:InvokeWorkflowFile.Arguments>
                                                         <InArgument x:TypeArguments="x:String" x:Key="in_PythonPath">[Config("RPAP0164_PythonPath").ToString]</InArgument>
                                                         <InArgument x:TypeArguments="x:String" x:Key="in_claimKeyPhrases">[Config("RPAP0164_ClaimKeyPhrases").ToString]</InArgument>
@@ -982,7 +982,7 @@ Replace("{{ExceptionSource}}", "Deny In eCams")]</InArgument>
                                                       </sap:WorkflowViewStateService.ViewState>
                                                     </ui:InvokeWorkflowFile>
                                                     <FlowStep.Next>
-                                                      <FlowStep x:Name="__ReferenceID43" sap2010:WorkflowViewState.IdRef="FlowStep_1">
+                                                      <FlowStep x:Name="__ReferenceID43" sap2010:Annotation.AnnotationText="Compares the eCams-recorded EOB classification against the Python-processed result to determine if an EOB or Claim page is present, setting EobPageFound and ClaimsPageFound flags." sap2010:WorkflowViewState.IdRef="FlowStep_1">
                                                         <sap:WorkflowViewStateService.ViewState>
                                                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                             <av:Point x:Key="ShapeLocation">1515,365</av:Point>
@@ -1112,7 +1112,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                                                                                 </scg:Dictionary>
                                                                               </sap:WorkflowViewStateService.ViewState>
                                                                             </ui:MultipleAssign>
-                                                                            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Send Email - Invoke Workflow File (Invoked Workflows\Send Email.xaml)" sap:VirtualizedContainerService.HintSize="478.6666666666667,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_97" UnSafe="False" WorkflowFileName="Invoked Workflows\Send Email.xaml">
+                                                                            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Send Email - Invoke Workflow File (Invoked Workflows\Send Email.xaml)" sap:VirtualizedContainerService.HintSize="478.6666666666667,168" sap2010:Annotation.AnnotationText="Sends a business exception notification email for a failed Python classification result — alerts the manual processing team for intervention." sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_97" UnSafe="False" WorkflowFileName="Invoked Workflows\Send Email.xaml">
                                                                               <ui:InvokeWorkflowFile.Arguments>
                                                                                 <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[Config]</InArgument>
                                                                                 <InArgument x:TypeArguments="x:String" x:Key="in_EmailSubject">[subjectLine]</InArgument>
@@ -1260,7 +1260,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                                                                                 </scg:Dictionary>
                                                                               </sap:WorkflowViewStateService.ViewState>
                                                                             </ui:MultipleAssign>
-                                                                            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Send Email - Invoke Workflow File (Invoked Workflows\Send Email.xaml)" sap:VirtualizedContainerService.HintSize="478.6666666666667,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_99" UnSafe="False" WorkflowFileName="Invoked Workflows\Send Email.xaml">
+                                                                            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Send Email - Invoke Workflow File (Invoked Workflows\Send Email.xaml)" sap:VirtualizedContainerService.HintSize="478.6666666666667,168" sap2010:Annotation.AnnotationText="Sends a business exception notification email for another eCams routing failure scenario that requires manual processing." sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_99" UnSafe="False" WorkflowFileName="Invoked Workflows\Send Email.xaml">
                                                                               <ui:InvokeWorkflowFile.Arguments>
                                                                                 <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[Config]</InArgument>
                                                                                 <InArgument x:TypeArguments="x:String" x:Key="in_EmailSubject">[subjectLine]</InArgument>
@@ -1294,7 +1294,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                                                           </If>
                                                         </Sequence>
                                                         <FlowStep.Next>
-                                                          <FlowDecision x:Name="__ReferenceID41" Condition="[EobPageFound=True]" DisplayName="EOB File Exists" sap:VirtualizedContainerService.HintSize="60,60" sap2010:WorkflowViewState.IdRef="FlowDecision_32">
+                                                          <FlowDecision x:Name="__ReferenceID41" Condition="[EobPageFound=True]" DisplayName="EOB File Exists" sap:VirtualizedContainerService.HintSize="60,60" sap2010:Annotation.AnnotationText="Routes based on whether an EOB document page was identified during classification comparison — True proceeds to retrieve and count EOB files; False skips to the claims file check." sap2010:WorkflowViewState.IdRef="FlowDecision_32">
                                                             <sap:WorkflowViewStateService.ViewState>
                                                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1305,7 +1305,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                                                               </scg:Dictionary>
                                                             </sap:WorkflowViewStateService.ViewState>
                                                             <FlowDecision.True>
-                                                              <FlowStep x:Name="__ReferenceID42" sap2010:WorkflowViewState.IdRef="FlowStep_1">
+                                                              <FlowStep x:Name="__ReferenceID42" sap2010:Annotation.AnnotationText="Retrieves and counts EOB files in the transaction temp folder — iterates the Repo Key directory to find files containing EOB and validates that exactly one EOB file exists." sap2010:WorkflowViewState.IdRef="FlowStep_1">
                                                                 <sap:WorkflowViewStateService.ViewState>
                                                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                     <av:Point x:Key="ShapeLocation">1795,365</av:Point>
@@ -1481,7 +1481,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                                                                                       </scg:Dictionary>
                                                                                     </sap:WorkflowViewStateService.ViewState>
                                                                                   </ui:MultipleAssign>
-                                                                                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Send Email - Invoke Workflow File (Invoked Workflows\Send Email.xaml)" sap:VirtualizedContainerService.HintSize="478.6666666666667,177.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_95" UnSafe="False" WorkflowFileName="Invoked Workflows\Send Email.xaml">
+                                                                                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Send Email - Invoke Workflow File (Invoked Workflows\Send Email.xaml)" sap:VirtualizedContainerService.HintSize="478.6666666666667,177.33333333333334" sap2010:Annotation.AnnotationText="Sends a notification email for a Multiple EOB document scenario that requires manual review due to an unsupported multi-document structure." sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_95" UnSafe="False" WorkflowFileName="Invoked Workflows\Send Email.xaml">
                                                                                     <ui:InvokeWorkflowFile.Arguments>
                                                                                       <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[config]</InArgument>
                                                                                       <InArgument x:TypeArguments="x:String" x:Key="in_EmailSubject">[config("RPAP0164_EmailSubject_MultipleEOB")]</InArgument>
@@ -1514,7 +1514,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                                                                   </If>
                                                                 </Sequence>
                                                                 <FlowStep.Next>
-                                                                  <FlowDecision x:Name="__ReferenceID24" Condition="[ClaimsPageFound=True]" DisplayName="Claim File Exists?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:WorkflowViewState.IdRef="FlowDecision_21">
+                                                                  <FlowDecision x:Name="__ReferenceID24" Condition="[ClaimsPageFound=True]" DisplayName="Claim File Exists?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:Annotation.AnnotationText="Routes based on whether a claims form page was found during classification — True retrieves the claim file; False routes to the denial path for missing claim form." sap2010:WorkflowViewState.IdRef="FlowDecision_21">
                                                                     <sap:WorkflowViewStateService.ViewState>
                                                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1525,7 +1525,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                                                                       </scg:Dictionary>
                                                                     </sap:WorkflowViewStateService.ViewState>
                                                                     <FlowDecision.True>
-                                                                      <FlowStep x:Name="__ReferenceID25" sap2010:WorkflowViewState.IdRef="FlowStep_5">
+                                                                      <FlowStep x:Name="__ReferenceID25" sap2010:Annotation.AnnotationText="Iterates the Repo Key temp folder to locate the claim form file — sets claimFile path and claimFileFound flag for use in subsequent DU pipeline steps." sap2010:WorkflowViewState.IdRef="FlowStep_5">
                                                                         <sap:WorkflowViewStateService.ViewState>
                                                                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                             <av:Point x:Key="ShapeLocation">2085,365</av:Point>
@@ -1632,7 +1632,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                                                                           </ui:ForEachFileX>
                                                                         </Sequence>
                                                                         <FlowStep.Next>
-                                                                          <FlowDecision x:Name="__ReferenceID26" Condition="[claimFileFound=False]" DisplayName="Claim Page Found" sap:VirtualizedContainerService.HintSize="60,60" sap2010:WorkflowViewState.IdRef="FlowDecision_22">
+                                                                          <FlowDecision x:Name="__ReferenceID26" Condition="[claimFileFound=False]" DisplayName="Claim Page Found" sap:VirtualizedContainerService.HintSize="60,60" sap2010:Annotation.AnnotationText="Validates that the claim file was successfully located — if claimFileFound is False, routes to the OHI denial path; otherwise continues to EOB page existence check." sap2010:WorkflowViewState.IdRef="FlowDecision_22">
                                                                             <sap:WorkflowViewStateService.ViewState>
                                                                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1643,7 +1643,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                                                                               </scg:Dictionary>
                                                                             </sap:WorkflowViewStateService.ViewState>
                                                                             <FlowDecision.True>
-                                                                              <FlowStep x:Name="__ReferenceID6" sap2010:WorkflowViewState.IdRef="FlowStep_1">
+                                                                              <FlowStep x:Name="__ReferenceID6" sap2010:Annotation.AnnotationText="Assigns the OHI denial error code — sets ArrayErrorCode from RPAP0164_DenyForOHI config when no claim form file was found in the transaction folder." sap2010:WorkflowViewState.IdRef="FlowStep_1">
                                                                                 <sap:WorkflowViewStateService.ViewState>
                                                                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                     <av:Point x:Key="ShapeLocation">2385,365</av:Point>
@@ -1678,7 +1678,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                                                                               </FlowStep>
                                                                             </FlowDecision.True>
                                                                             <FlowDecision.False>
-                                                                              <FlowDecision x:Name="__ReferenceID39" Condition="[EobPageFound=True]" DisplayName="EOB Page Exists" sap:VirtualizedContainerService.HintSize="60,60" sap2010:WorkflowViewState.IdRef="FlowDecision_30">
+                                                                              <FlowDecision x:Name="__ReferenceID39" Condition="[EobPageFound=True]" DisplayName="EOB Page Exists" sap:VirtualizedContainerService.HintSize="60,60" sap2010:Annotation.AnnotationText="Confirms an EOB page was found before invoking the Document Understanding pipeline — if not found, skips digitize/classify/extract and routes to end process." sap2010:WorkflowViewState.IdRef="FlowDecision_30">
                                                                                 <sap:WorkflowViewStateService.ViewState>
                                                                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1689,7 +1689,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                                                                                   </scg:Dictionary>
                                                                                 </sap:WorkflowViewStateService.ViewState>
                                                                                 <FlowDecision.True>
-                                                                                  <FlowStep x:Name="__ReferenceID7" sap2010:WorkflowViewState.IdRef="FlowStep_2">
+                                                                                  <FlowStep x:Name="__ReferenceID7" sap2010:Annotation.AnnotationText="Loads the Document Taxonomy from the configured taxonomy file path — the taxonomy defines document types and fields used by the classifier and extractor throughout the DU pipeline." sap2010:WorkflowViewState.IdRef="FlowStep_2">
                                                                                     <sap:WorkflowViewStateService.ViewState>
                                                                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                         <av:Point x:Key="ShapeLocation">995,765</av:Point>
@@ -1705,7 +1705,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                                                                                       </sap:WorkflowViewStateService.ViewState>
                                                                                     </p1:LoadTaxonomy>
                                                                                     <FlowStep.Next>
-                                                                                      <FlowStep x:Name="__ReferenceID12" sap2010:WorkflowViewState.IdRef="FlowStep_6">
+                                                                                      <FlowStep x:Name="__ReferenceID12" sap2010:Annotation.AnnotationText="Invokes 20_Digitize to convert the target document into a DOM (Document Object Model) and extract raw text — the foundation step for all subsequent DU classification and extraction." sap2010:WorkflowViewState.IdRef="FlowStep_6">
                                                                                         <sap:WorkflowViewStateService.ViewState>
                                                                                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                             <av:Point x:Key="ShapeLocation">1175,765</av:Point>
@@ -1730,7 +1730,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                                                                                           </sap:WorkflowViewStateService.ViewState>
                                                                                         </ui:InvokeWorkflowFile>
                                                                                         <FlowStep.Next>
-                                                                                          <FlowStep x:Name="__ReferenceID13" sap2010:WorkflowViewState.IdRef="FlowStep_7">
+                                                                                          <FlowStep x:Name="__ReferenceID13" sap2010:Annotation.AnnotationText="Invokes 30_Classify to run the configured ML or keyword classifier against the digitized document DOM — produces classification results and sets DocumentTypeID for routing." sap2010:WorkflowViewState.IdRef="FlowStep_7">
                                                                                             <sap:WorkflowViewStateService.ViewState>
                                                                                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                                 <av:Point x:Key="ShapeLocation">1335,765</av:Point>
@@ -1758,7 +1758,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                                                                                               </sap:WorkflowViewStateService.ViewState>
                                                                                             </ui:InvokeWorkflowFile>
                                                                                             <FlowStep.Next>
-                                                                                              <FlowStep x:Name="__ReferenceID18" sap2010:WorkflowViewState.IdRef="FlowStep_8">
+                                                                                              <FlowStep x:Name="__ReferenceID18" sap2010:Annotation.AnnotationText="Invokes 35_ClassificationBusinessRuleValidation to apply business rules against classification results — sets classificationSuccessFlag; routes to HITL validation if confidence is below threshold." sap2010:WorkflowViewState.IdRef="FlowStep_8">
                                                                                                 <sap:WorkflowViewStateService.ViewState>
                                                                                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                                     <av:Point x:Key="ShapeLocation">1495,765</av:Point>
@@ -1783,7 +1783,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                                                                                                   </sap:WorkflowViewStateService.ViewState>
                                                                                                 </ui:InvokeWorkflowFile>
                                                                                                 <FlowStep.Next>
-                                                                                                  <FlowDecision x:Name="__ReferenceID14" Condition="[not classificationSuccessFlag]" DisplayName="Successful?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:WorkflowViewState.IdRef="FlowDecision_16">
+                                                                                                  <FlowDecision x:Name="__ReferenceID14" Condition="[not classificationSuccessFlag]" DisplayName="Successful?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:Annotation.AnnotationText="Routes based on classificationSuccessFlag — if False (classification below confidence threshold), routes to the HITL classification validation path; if True, continues directly to extraction." sap2010:WorkflowViewState.IdRef="FlowDecision_16">
                                                                                                     <sap:WorkflowViewStateService.ViewState>
                                                                                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1796,7 +1796,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                                                                                                       </scg:Dictionary>
                                                                                                     </sap:WorkflowViewStateService.ViewState>
                                                                                                     <FlowDecision.True>
-                                                                                                      <FlowStep x:Name="__ReferenceID15" sap2010:WorkflowViewState.IdRef="FlowStep_9">
+                                                                                                      <FlowStep x:Name="__ReferenceID15" sap2010:Annotation.AnnotationText="HITL classification FlowStep — creates an Action Center task for human validation of low-confidence classification results, waits for human input, then optionally retrains the classifier." sap2010:WorkflowViewState.IdRef="FlowStep_9">
                                                                                                         <sap:WorkflowViewStateService.ViewState>
                                                                                                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                                             <av:Point x:Key="ShapeLocation">1715,645</av:Point>
@@ -1835,7 +1835,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                                                                                                               </scg:Dictionary>
                                                                                                             </sap:WorkflowViewStateService.ViewState>
                                                                                                             <If.Then>
-                                                                                                              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="SetTransactionProgress - Classification Validation" sap:VirtualizedContainerService.HintSize="416,145.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_83" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ReusableWorkflows\SetTransactionProgress.xaml">
+                                                                                                              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="SetTransactionProgress - Classification Validation" sap:VirtualizedContainerService.HintSize="416,145.33333333333334" sap2010:Annotation.AnnotationText="Updates the Orchestrator queue item progress status to indicate this document is pending human classification validation in Action Center." sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_83" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ReusableWorkflows\SetTransactionProgress.xaml">
                                                                                                                 <ui:InvokeWorkflowFile.Arguments>
                                                                                                                   <InArgument x:TypeArguments="x:String" x:Key="in_Progress">[config("TransactionProgress_ClassificationValidation")]</InArgument>
                                                                                                                   <InArgument x:TypeArguments="ui:QueueItem" x:Key="in_TransactionItem">[TransactionItem]</InArgument>
@@ -1858,7 +1858,8 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                                                                                                           <ui:LogMessage DisplayName="Log Message - Wait On Classification Validation Action" sap:VirtualizedContainerService.HintSize="478,175.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_85" Message="[config(&quot;LogMessage_WaitOnClassificationAction&quot;) + classificationAction.Id.Value.ToString + Environment.NewLine + config(&quot;logKey&quot;)]" />
  <TryCatch DisplayName="Try Catch - HITL Classification Rejection" sap2010:WorkflowViewState.IdRef="TryCatch_HITLClassification">
  <TryCatch.Try>
- <p1:WaitForDocumentClassificationActionAndResume AutomaticClassificationResults="{x:Null}" DocumentObjectModel="{x:Null}" DocumentPath="{x:Null}" DocumentText="{x:Null}" DownloadFolderPath="{x:Null}" StatusMessage="{x:Null}" Taxonomy="{x:Null}" TimeoutMs="{x:Null}" WaitItemDataObject="{x:Null}" ActionInput="[classificationAction]" ActionOutput="[classificationAction]" sap2010:Annotation.AnnotationText="Take note that, by default, the activity does NOT download the file from the storage bucket. &#xA;&#xA;If downloading the file is required after the job resumes, make sure to fill in the arguments as follows:&#xA;Download Directory Path = config(&quot;TemporaryLocalFolder&quot;)&#xA;Document Path arguments = in_TargetFile&#xA;&#xA;Note that, when going into production, you might want to disable the &quot;Remove Data from Storage&quot;, for auditing reasons. Should this be the case, a separate cleanup of storage bucket data should be considered.&#xA;&#xA;Note that, in case of user rejection, a DocumentRejectedByUserException is thrown here." DisplayName="Wait For Document Classification Action And Resume - Main" sap:VirtualizedContainerService.HintSize="478,636" sap2010:WorkflowViewState.IdRef="WaitForDocumentClassificationActionAndResume_2" RemoveDataFromStorage="False" RetryOnFailure="False" ValidatedClassificationResults="[validatedClassificationResults]">
+ <p1:WaitForDocumentClassificationActionAndResume AutomaticClassificationResults="{x:Null}" DocumentObjectModel="{x:Null}" DocumentPath="{x:Null}" DocumentText="{x:Null}" DownloadFolderPath="{x:Null}" StatusMessage="{x:Null}" Taxonomy="{x:Null}" TimeoutMs="{x:Null}" WaitItemDataObject="{x:Null}" ActionInput="[classificationAction]" ActionOutput="[classificationAction]" sap2010:Annotation.AnnotationText="Take note that, by default, the activity does NOT download the file from the storage bucket. &#xA;&#xA;If downloading the file is required after the job resumes, make sure to fill in the arguments as follows:&#xA;Download Directory Path = config(&quot;TemporaryLocalFolder&quot;)&#xA;Document Path arguments = in_TargetFile&#xA;&#xA;Note that, when going into production, you might want to disable the &quot;Remove Data from Storage&quot;, for auditing reasons. Should this be the case, a separate cleanup of storage bucket data should be considered.&#xA;&#xA;Note that, in case of user rejection, a DocumentRejectedByUserException is thrown here." DisplayName="Wait For Document Classification Action And Resume - Main" sap:VirtualizedContainerService.HintSize="478,636" sap2010:WorkflowViewState.IdRef="WaitForDocumentClassificationActionAndResume_2" RemoveDataFromStorage="False" RetryOnFailure="False" ValidatedClassificationResults="[validatedClassificationResults]">
+
  <sap:WorkflowViewStateService.ViewState><scg:Dictionary x:TypeArguments="x:String, x:Object"><x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean><x:Boolean x:Key="IsExpanded">True</x:Boolean><x:Boolean x:Key="IsPinned">False</x:Boolean></scg:Dictionary></sap:WorkflowViewStateService.ViewState>
  </p1:WaitForDocumentClassificationActionAndResume>
  </TryCatch.Try>
@@ -1882,8 +1883,8 @@ Replace("{{ExceptionMessage}}", hitlClassException.Message).
 Replace("{{ExceptionType}}", "BusinessRuleException").
 Replace("{{ExceptionModule}}", "Main-ActionCenter").
 Replace("{{ExceptionSource}}", "HITL Classification Rejection")]</InArgument></Assign.Value></Assign>
- <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Send Manual Processing Email - HITL Classification" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_HITLClassEmail" UnSafe="False" WorkflowFileName="Invoked Workflows\Send Email.xaml"><ui:InvokeWorkflowFile.Arguments><InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[config]</InArgument><InArgument x:TypeArguments="x:String" x:Key="in_EmailSubject">[hitlClassEmailSubject]</InArgument><InArgument x:TypeArguments="x:String" x:Key="in_EmailBody">[hitlClassEmailBody]</InArgument><OutArgument x:TypeArguments="x:String" x:Key="out_Status">[hitlClassEmailStatus]</OutArgument><OutArgument x:TypeArguments="x:String" x:Key="out_StatusMessage">[hitlClassEmailStatusMessage]</OutArgument><InArgument x:TypeArguments="x:String" x:Key="in_EmailTo">[hitlClassEmailRecipients]</InArgument><InArgument x:TypeArguments="s:String[]" x:Key="in_Attachments" /><InArgument x:TypeArguments="x:Boolean" x:Key="in_AttachmentsExist">False</InArgument></ui:InvokeWorkflowFile.Arguments></ui:InvokeWorkflowFile>
- <ui:LogMessage DisplayName="Log Manual Processing Email Status - HITL Class" sap2010:WorkflowViewState.IdRef="LogMessage_HITLClassEmailStatus" Level="Warn" Message="[&quot;HITL Classification Manual Processing Email Status: &quot; + hitlClassEmailStatus + &quot; | &quot; + hitlClassEmailStatusMessage]" />
+ <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Send Manual Processing Email - HITL Classification" sap2010:Annotation.AnnotationText="Sends a manual processing required notification email after a human rejects a classification validation task from Action Center." sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_HITLClassEmail" UnSafe="False" WorkflowFileName="Invoked Workflows\Send Email.xaml"><ui:InvokeWorkflowFile.Arguments><InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[config]</InArgument><InArgument x:TypeArguments="x:String" x:Key="in_EmailSubject">[hitlClassEmailSubject]</InArgument><InArgument x:TypeArguments="x:String" x:Key="in_EmailBody">[hitlClassEmailBody]</InArgument><OutArgument x:TypeArguments="x:String" x:Key="out_Status">[hitlClassEmailStatus]</OutArgument><OutArgument x:TypeArguments="x:String" x:Key="out_StatusMessage">[hitlClassEmailStatusMessage]</OutArgument><InArgument x:TypeArguments="x:String" x:Key="in_EmailTo">[hitlClassEmailRecipients]</InArgument><InArgument x:TypeArguments="s:String[]" x:Key="in_Attachments" /><InArgument x:TypeArguments="x:Boolean" x:Key="in_AttachmentsExist">False</InArgument></ui:InvokeWorkflowFile.Arguments></ui:InvokeWorkflowFile>
+ <ui:LogMessage DisplayName="Log Manual Processing Email Status - HITL Class" sap2010:Annotation.AnnotationText="Sends a manual processing required notification email after a human rejects a classification validation task from Action Center." sap2010:WorkflowViewState.IdRef="LogMessage_HITLClassEmailStatus" Level="Warn" Message="[&quot;HITL Classification Manual Processing Email Status: &quot; + hitlClassEmailStatus + &quot; | &quot; + hitlClassEmailStatusMessage]" />
  <Throw Exception="[New BusinessRuleException(&quot;Manual Processing Required: Human rejected classification validation in Action Center. TCN: &quot; + If(currentTCN, String.Empty) + &quot; | &quot; + hitlClassException.Message)]" sap2010:WorkflowViewState.IdRef="Throw_HITLClassBRE" />
  </Sequence>
  </ActivityAction>
@@ -1907,7 +1908,7 @@ Replace("{{ExceptionSource}}", "HITL Classification Rejection")]</InArgument></A
                                                                                                                     </scg:Dictionary>
                                                                                                                   </sap:WorkflowViewStateService.ViewState>
                                                                                                                   <If.Then>
-                                                                                                                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="TrainClassifiers" sap:VirtualizedContainerService.HintSize="334,145.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_66" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\40_TrainClassifiers.xaml">
+                                                                                                                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="TrainClassifiers" sap:VirtualizedContainerService.HintSize="334,145.33333333333334" sap2010:Annotation.AnnotationText="Trains the Document Understanding classifiers using the human-validated classification results returned from Action Center." sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_66" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\40_TrainClassifiers.xaml">
                                                                                                                       <ui:InvokeWorkflowFile.Arguments>
                                                                                                                         <InArgument x:TypeArguments="x:String" x:Key="in_TargetDocument">[in_TargetFile]</InArgument>
                                                                                                                         <InArgument x:TypeArguments="p:DocumentTaxonomy" x:Key="in_DocTaxonomy">[docTaxonomy]</InArgument>
@@ -1949,7 +1950,7 @@ Replace("{{ExceptionSource}}", "HITL Classification Rejection")]</InArgument></A
                                                                                                           </Assign>
                                                                                                         </Sequence>
                                                                                                         <FlowStep.Next>
-                                                                                                          <FlowStep x:Name="__ReferenceID10" sap2010:WorkflowViewState.IdRef="FlowStep_2">
+                                                                                                          <FlowStep x:Name="__ReferenceID10" sap2010:Annotation.AnnotationText="Iterates over each classified document result in a parallel ForEach — for each document, invokes the per-document DU flowchart to extract, validate, train extractors, and export." sap2010:WorkflowViewState.IdRef="FlowStep_2">
                                                                                                             <sap:WorkflowViewStateService.ViewState>
                                                                                                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                                                 <av:Point x:Key="ShapeLocation">1805,765</av:Point>
@@ -1979,7 +1980,7 @@ Replace("{{ExceptionSource}}", "HITL Classification Rejection")]</InArgument></A
                                                                                                                     </scg:Dictionary>
                                                                                                                   </sap:WorkflowViewStateService.ViewState>
                                                                                                                   <TryCatch.Try>
-                                                                                                                    <Flowchart DisplayName="Process Each Document - Flowchart" sap:VirtualizedContainerService.HintSize="600,625.3333333333334" sap2010:WorkflowViewState.IdRef="Flowchart_11">
+                                                                                                                    <Flowchart DisplayName="Process Each Document - Flowchart" sap:VirtualizedContainerService.HintSize="600,625.3333333333334" sap2010:Annotation.AnnotationText="Per-document DU flowchart. Routes through extraction BRV (business rule validation), human-in-the-loop extraction validation if required, train extractors, then export — running inside a TryCatch so document-level errors are handled without stopping the whole file." sap2010:WorkflowViewState.IdRef="Flowchart_11">
                                                                                                                       <Flowchart.Variables>
                                                                                                                         <Variable x:TypeArguments="x:Boolean" sap2010:Annotation.AnnotationText="Flag used for deciding if human validation is required in the extraction process." Name="extractionSuccessFlag" />
                                                                                                                       </Flowchart.Variables>
@@ -1996,7 +1997,7 @@ Replace("{{ExceptionSource}}", "HITL Classification Rejection")]</InArgument></A
                                                                                                                       <Flowchart.StartNode>
                                                                                                                         <x:Reference>__ReferenceID5</x:Reference>
                                                                                                                       </Flowchart.StartNode>
-                                                                                                                      <FlowStep x:Name="__ReferenceID5" sap2010:WorkflowViewState.IdRef="FlowStep_10">
+                                                                                                                      <FlowStep x:Name="__ReferenceID5" sap2010:Annotation.AnnotationText="Invokes 50_Extract to run the configured ML extractor against the classified document — extracts field values (amounts, dates, payer info) and stores results for downstream export." sap2010:WorkflowViewState.IdRef="FlowStep_10">
                                                                                                                         <sap:WorkflowViewStateService.ViewState>
                                                                                                                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                                                             <av:Point x:Key="ShapeLocation">125,225</av:Point>
@@ -2025,7 +2026,7 @@ Replace("{{ExceptionSource}}", "HITL Classification Rejection")]</InArgument></A
                                                                                                                           </sap:WorkflowViewStateService.ViewState>
                                                                                                                         </ui:InvokeWorkflowFile>
                                                                                                                         <FlowStep.Next>
-                                                                                                                          <FlowStep x:Name="__ReferenceID4" sap2010:WorkflowViewState.IdRef="FlowStep_11">
+                                                                                                                          <FlowStep x:Name="__ReferenceID4" sap2010:Annotation.AnnotationText="Invokes 55_ExtractionBusinessRuleValidation to validate extracted field values against business rules — sets extractionSuccessFlag; routes to HITL extraction validation if below threshold." sap2010:WorkflowViewState.IdRef="FlowStep_11">
                                                                                                                             <sap:WorkflowViewStateService.ViewState>
                                                                                                                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                                                                 <av:Point x:Key="ShapeLocation">285,225</av:Point>
@@ -2048,7 +2049,7 @@ Replace("{{ExceptionSource}}", "HITL Classification Rejection")]</InArgument></A
                                                                                                                               </sap:WorkflowViewStateService.ViewState>
                                                                                                                             </ui:InvokeWorkflowFile>
                                                                                                                             <FlowStep.Next>
-                                                                                                                              <FlowDecision x:Name="__ReferenceID2" Condition="[not extractionSuccessFlag]" DisplayName="Successul?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:WorkflowViewState.IdRef="FlowDecision_18">
+                                                                                                                              <FlowDecision x:Name="__ReferenceID2" Condition="[not extractionSuccessFlag]" DisplayName="Successul?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:Annotation.AnnotationText="Routes based on extractionSuccessFlag — if False (extraction below confidence threshold), routes to HITL extraction validation; if True, continues directly to Export." sap2010:WorkflowViewState.IdRef="FlowDecision_18">
                                                                                                                                 <sap:WorkflowViewStateService.ViewState>
                                                                                                                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                                                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -2061,7 +2062,7 @@ Replace("{{ExceptionSource}}", "HITL Classification Rejection")]</InArgument></A
                                                                                                                                   </scg:Dictionary>
                                                                                                                                 </sap:WorkflowViewStateService.ViewState>
                                                                                                                                 <FlowDecision.True>
-                                                                                                                                  <FlowStep x:Name="__ReferenceID3" sap2010:WorkflowViewState.IdRef="FlowStep_12">
+                                                                                                                                  <FlowStep x:Name="__ReferenceID3" sap2010:Annotation.AnnotationText="HITL extraction FlowStep — creates an Action Center task for human validation of low-confidence extraction results, waits for human input, then optionally retrains the extractor." sap2010:WorkflowViewState.IdRef="FlowStep_12">
                                                                                                                                     <sap:WorkflowViewStateService.ViewState>
                                                                                                                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                                                                         <av:Point x:Key="ShapeLocation">505,125</av:Point>
@@ -2107,7 +2108,7 @@ Replace("{{ExceptionSource}}", "HITL Classification Rejection")]</InArgument></A
                                                                                                                                           </scg:Dictionary>
                                                                                                                                         </sap:WorkflowViewStateService.ViewState>
                                                                                                                                         <If.Then>
-                                                                                                                                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="SetTransactionProgress - Extraction Validation" sap:VirtualizedContainerService.HintSize="416,145.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_85" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ReusableWorkflows\SetTransactionProgress.xaml">
+                                                                                                                                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="SetTransactionProgress - Extraction Validation" sap:VirtualizedContainerService.HintSize="416,145.33333333333334" sap2010:Annotation.AnnotationText="Updates the Orchestrator queue item progress status to indicate this document is pending human extraction validation in Action Center." sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_85" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ReusableWorkflows\SetTransactionProgress.xaml">
                                                                                                                                             <ui:InvokeWorkflowFile.Arguments>
                                                                                                                                               <InArgument x:TypeArguments="x:String" x:Key="in_Progress">[config("TransactionProgress_ExtractionValidation")]</InArgument>
                                                                                                                                               <InArgument x:TypeArguments="ui:QueueItem" x:Key="in_TransactionItem">[TransactionItem]</InArgument>
@@ -2140,7 +2141,7 @@ Replace("{{ExceptionSource}}", "HITL Classification Rejection")]</InArgument></A
                                                                                                                                       <ui:LogMessage DisplayName="Log Message - DataValidation Resume" sap:VirtualizedContainerService.HintSize="478,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_83" Message="[String.Format(config(&quot;LogMessage_ResumeAfterDataValidation&quot;), &quot; &quot; + &quot;action #&quot; + validationAction.Id.Value.ToString, validatedExtractionResults.ResultsDocument.DocumentTypeId + &quot; (pag &quot; +  currentPageRange +&quot;)&quot;+ Environment.NewLine + config(&quot;logKey&quot;))]" />
                                                                                                                                       <If Condition="[CBool(config(&quot;AutocorrectionEnabled&quot;))]" DisplayName="If - Autocorrection is enabled" sap:VirtualizedContainerService.HintSize="478,429.3333333333333" sap2010:WorkflowViewState.IdRef="If_6">
                                                                                                                                         <If.Then>
-                                                                                                                                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Framework\ReusableWorkflows\AutocorrectOcrMistakes.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="416,145.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_91" UnSafe="False" WorkflowFileName="Framework\ReusableWorkflows\AutocorrectOcrMistakes.xaml">
+                                                                                                                                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Framework\ReusableWorkflows\AutocorrectOcrMistakes.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="416,145.33333333333334" sap2010:Annotation.AnnotationText="Applies configured OCR autocorrection rules to normalize extraction field values before the extraction is presented in Action Center." sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_91" UnSafe="False" WorkflowFileName="Framework\ReusableWorkflows\AutocorrectOcrMistakes.xaml">
                                                                                                                                             <ui:InvokeWorkflowFile.Arguments>
                                                                                                                                               <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[config]</InArgument>
                                                                                                                                               <InOutArgument x:TypeArguments="p3:ExtractionResult" x:Key="io_ExtractionResults">[extractionResults]</InOutArgument>
@@ -2160,7 +2161,7 @@ Replace("{{ExceptionSource}}", "HITL Classification Rejection")]</InArgument></A
                                                                                                                                       </If>
                                                                                                                                       <If Condition="[not CBool(config(&quot;SkipExtractorTraining&quot;))]" DisplayName="If - Train Extractors?" sap:VirtualizedContainerService.HintSize="478,430" sap2010:WorkflowViewState.IdRef="If_5">
                                                                                                                                         <If.Then>
-                                                                                                                                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="TrainExtractors" sap:VirtualizedContainerService.HintSize="334,145.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_75" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\60_TrainExtractors.xaml">
+                                                                                                                                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="TrainExtractors" sap:VirtualizedContainerService.HintSize="334,145.33333333333334" sap2010:Annotation.AnnotationText="Trains the Document Understanding extractors using the human-validated extraction results returned from Action Center." sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_75" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\60_TrainExtractors.xaml">
                                                                                                                                             <ui:InvokeWorkflowFile.Arguments>
                                                                                                                                               <InArgument x:TypeArguments="x:String" x:Key="in_TargetDocument">[in_TargetFile]</InArgument>
                                                                                                                                               <InArgument x:TypeArguments="p:DocumentTaxonomy" x:Key="in_DocTaxonomy">[docTaxonomy]</InArgument>
@@ -2198,7 +2199,7 @@ Replace("{{ExceptionSource}}", "HITL Classification Rejection")]</InArgument></A
                                                                                                                                       </Assign>
                                                                                                                                     </Sequence>
                                                                                                                                     <FlowStep.Next>
-                                                                                                                                      <FlowStep x:Name="__ReferenceID1" sap2010:WorkflowViewState.IdRef="FlowStep_13">
+                                                                                                                                      <FlowStep x:Name="__ReferenceID1" sap2010:Annotation.AnnotationText="Invokes 70_Export to persist the validated extraction results — formats and writes the extracted financial data, payer information, and document metadata to the configured output destination." sap2010:WorkflowViewState.IdRef="FlowStep_13">
                                                                                                                                         <sap:WorkflowViewStateService.ViewState>
                                                                                                                                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                                                                             <av:Point x:Key="ShapeLocation">595,225</av:Point>
@@ -2274,7 +2275,7 @@ Replace("{{ExceptionSource}}", "HITL Classification Rejection")]</InArgument></A
                                                                                                                             </scg:Dictionary>
                                                                                                                           </sap:WorkflowViewStateService.ViewState>
                                                                                                                           <ui:Comment DisplayName="Comment - Do NOT Rethrow" sap:VirtualizedContainerService.HintSize="382,244" sap2010:WorkflowViewState.IdRef="Comment_1" Text="Exceptions here are to be expected - generated by documents rejected by HitL&#xA;&#xA;Exceptions should NEVER be rethrown here!&#xA;&#xA;A rethrown exception would stop the processing flow of ALL documents within the input file and would orphan any pending Validation Actions!" />
-                                                                                                                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke ERR_HandleDocumentError workflow" sap:VirtualizedContainerService.HintSize="382,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_87" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ERR_HandleDocumentError.xaml">
+                                                                                                                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke ERR_HandleDocumentError workflow" sap:VirtualizedContainerService.HintSize="382,168" sap2010:Annotation.AnnotationText="Handles a document-level processing error — logs the error details, copies the failed file to the error archive folder." sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_87" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ERR_HandleDocumentError.xaml">
                                                                                                                             <ui:InvokeWorkflowFile.Arguments>
                                                                                                                               <InArgument x:TypeArguments="x:String" x:Key="in_TargetFile">[in_TargetFile]</InArgument>
                                                                                                                               <InArgument x:TypeArguments="x:String" x:Key="in_PageRange">[currentPageRange]</InArgument>
@@ -2297,8 +2298,8 @@ Replace("{{ExceptionMessage}}", exception.Message).
 Replace("{{ExceptionType}}", "BusinessRuleException").
 Replace("{{ExceptionModule}}", "Main-ActionCenter").
 Replace("{{ExceptionSource}}", "HITL Extraction Rejection")]</InArgument></Assign.Value></Assign>
- <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Send Manual Processing Email - HITL Extraction" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_HITLExtEmail" UnSafe="False" WorkflowFileName="Invoked Workflows\Send Email.xaml"><ui:InvokeWorkflowFile.Arguments><InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[config]</InArgument><InArgument x:TypeArguments="x:String" x:Key="in_EmailSubject">[hitlExtEmailSubject]</InArgument><InArgument x:TypeArguments="x:String" x:Key="in_EmailBody">[hitlExtEmailBody]</InArgument><OutArgument x:TypeArguments="x:String" x:Key="out_Status">[hitlExtEmailStatus]</OutArgument><OutArgument x:TypeArguments="x:String" x:Key="out_StatusMessage">[hitlExtEmailStatusMessage]</OutArgument><InArgument x:TypeArguments="x:String" x:Key="in_EmailTo">[hitlExtEmailRecipients]</InArgument><InArgument x:TypeArguments="s:String[]" x:Key="in_Attachments" /><InArgument x:TypeArguments="x:Boolean" x:Key="in_AttachmentsExist">False</InArgument></ui:InvokeWorkflowFile.Arguments></ui:InvokeWorkflowFile>
- <ui:LogMessage DisplayName="Log Manual Processing Email Status - HITL Extraction" sap2010:WorkflowViewState.IdRef="LogMessage_HITLExtEmailStatus" Level="Warn" Message="[&quot;HITL Extraction Manual Processing Email Status: &quot; + hitlExtEmailStatus + &quot; | &quot; + hitlExtEmailStatusMessage]" />
+ <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Send Manual Processing Email - HITL Extraction" sap2010:Annotation.AnnotationText="Sends a manual processing required email after a human rejects an extraction validation task from Action Center." sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_HITLExtEmail" UnSafe="False" WorkflowFileName="Invoked Workflows\Send Email.xaml"><ui:InvokeWorkflowFile.Arguments><InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[config]</InArgument><InArgument x:TypeArguments="x:String" x:Key="in_EmailSubject">[hitlExtEmailSubject]</InArgument><InArgument x:TypeArguments="x:String" x:Key="in_EmailBody">[hitlExtEmailBody]</InArgument><OutArgument x:TypeArguments="x:String" x:Key="out_Status">[hitlExtEmailStatus]</OutArgument><OutArgument x:TypeArguments="x:String" x:Key="out_StatusMessage">[hitlExtEmailStatusMessage]</OutArgument><InArgument x:TypeArguments="x:String" x:Key="in_EmailTo">[hitlExtEmailRecipients]</InArgument><InArgument x:TypeArguments="s:String[]" x:Key="in_Attachments" /><InArgument x:TypeArguments="x:Boolean" x:Key="in_AttachmentsExist">False</InArgument></ui:InvokeWorkflowFile.Arguments></ui:InvokeWorkflowFile>
+ <ui:LogMessage DisplayName="Log Manual Processing Email Status - HITL Extraction" sap2010:Annotation.AnnotationText="Sends a manual processing required email after a human rejects an extraction validation task from Action Center." sap2010:WorkflowViewState.IdRef="LogMessage_HITLExtEmailStatus" Level="Warn" Message="[&quot;HITL Extraction Manual Processing Email Status: &quot; + hitlExtEmailStatus + &quot; | &quot; + hitlExtEmailStatusMessage]" />
  <Throw Exception="[New BusinessRuleException(&quot;Manual Processing Required: Human rejected extraction validation in Action Center. TCN: &quot; + If(currentTCN, String.Empty) + &quot; | &quot; + exception.Message)]" sap2010:WorkflowViewState.IdRef="Throw_HITLExtBRE" />
  </Sequence>
                                                                                                                       </ActivityAction>
@@ -2308,7 +2309,7 @@ Replace("{{ExceptionSource}}", "HITL Extraction Rejection")]</InArgument></Assig
                                                                                                               </ActivityAction>
                                                                                                             </ParallelForEach>
                                                                                                             <FlowStep.Next>
-                                                                                                              <FlowDecision x:Name="__ReferenceID28" Condition="[DocumentTypeID.Equals(&quot;VAPTEMS.ClaimForms.Claim1500&quot;) Or DocumentTypeID.Equals(&quot;VAPTEMS.ClaimForms.Claim1450(UB-04)&quot;)]" DisplayName="Claim Form?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:WorkflowViewState.IdRef="FlowDecision_23">
+                                                                                                              <FlowDecision x:Name="__ReferenceID28" Condition="[DocumentTypeID.Equals(&quot;VAPTEMS.ClaimForms.Claim1500&quot;) Or DocumentTypeID.Equals(&quot;VAPTEMS.ClaimForms.Claim1450(UB-04)&quot;)]" DisplayName="Claim Form?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:Annotation.AnnotationText="Routes based on DocumentTypeID — if the document is a CMS-1500 or UB-04 claim form, routes to the claims-specific post-processing path; otherwise proceeds to the EOB processing path." sap2010:WorkflowViewState.IdRef="FlowDecision_23">
                                                                                                                 <sap:WorkflowViewStateService.ViewState>
                                                                                                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -2319,7 +2320,7 @@ Replace("{{ExceptionSource}}", "HITL Extraction Rejection")]</InArgument></Assig
                                                                                                                   </scg:Dictionary>
                                                                                                                 </sap:WorkflowViewStateService.ViewState>
                                                                                                                 <FlowDecision.True>
-                                                                                                                  <FlowStep x:Name="__ReferenceID27" sap2010:WorkflowViewState.IdRef="FlowStep_14">
+                                                                                                                  <FlowStep x:Name="__ReferenceID27" sap2010:Annotation.AnnotationText="Claims-form FlowStep — invokes Determine Primary Status to assess whether VA is the primary payer based on extracted payer data, then routes to the VA Primary? decision." sap2010:WorkflowViewState.IdRef="FlowStep_14">
                                                                                                                     <sap:WorkflowViewStateService.ViewState>
                                                                                                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                                                         <av:Point x:Key="ShapeLocation">2165,765</av:Point>
@@ -2327,7 +2328,7 @@ Replace("{{ExceptionSource}}", "HITL Extraction Rejection")]</InArgument></Assig
                                                                                                                         <av:PointCollection x:Key="ConnectorLocation">2275,800 2360,800</av:PointCollection>
                                                                                                                       </scg:Dictionary>
                                                                                                                     </sap:WorkflowViewStateService.ViewState>
-                                                                                                                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Determine Primary Status - Invoke Workflow File (Invoked Workflows\Determine Primary Status.xaml)" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_93" UnSafe="False" WorkflowFileName="Invoked Workflows\Determine Primary Status.xaml">
+                                                                                                                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Determine Primary Status - Invoke Workflow File (Invoked Workflows\Determine Primary Status.xaml)" sap:VirtualizedContainerService.HintSize="110,70" sap2010:Annotation.AnnotationText="Determines the overall transaction outcome (Success, Business Exception, or System Exception) across all document results for final status reporting." sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_93" UnSafe="False" WorkflowFileName="Invoked Workflows\Determine Primary Status.xaml">
                                                                                                                       <ui:InvokeWorkflowFile.Arguments>
                                                                                                                         <InArgument x:TypeArguments="x:String" x:Key="in_DocumentType">[DocumentTypeID]</InArgument>
                                                                                                                         <InArgument x:TypeArguments="x:String" x:Key="in_extractedPayerA">[extractedPayerA]</InArgument>
@@ -2345,7 +2346,7 @@ Replace("{{ExceptionSource}}", "HITL Extraction Rejection")]</InArgument></Assig
                                                                                                                       </sap:WorkflowViewStateService.ViewState>
                                                                                                                     </ui:InvokeWorkflowFile>
                                                                                                                     <FlowStep.Next>
-                                                                                                                      <FlowDecision x:Name="__ReferenceID29" Condition="[vaPrimary=True]" DisplayName="VA Primary?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:WorkflowViewState.IdRef="FlowDecision_24" True="{x:Reference __ReferenceID6}">
+                                                                                                                      <FlowDecision x:Name="__ReferenceID29" Condition="[vaPrimary=True]" DisplayName="VA Primary?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:Annotation.AnnotationText="Routes based on VA primary payer determination — if vaPrimary is True, skips to end process (VA is primary, no other payer data to enter); otherwise continues to EOB existence check." sap2010:WorkflowViewState.IdRef="FlowDecision_24" True="{x:Reference __ReferenceID6}">
                                                                                                                         <sap:WorkflowViewStateService.ViewState>
                                                                                                                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                                                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -2356,7 +2357,7 @@ Replace("{{ExceptionSource}}", "HITL Extraction Rejection")]</InArgument></Assig
                                                                                                                           </scg:Dictionary>
                                                                                                                         </sap:WorkflowViewStateService.ViewState>
                                                                                                                         <FlowDecision.False>
-                                                                                                                          <FlowDecision x:Name="__ReferenceID30" Condition="[EobPageFound=True]" DisplayName="EOB Exists?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:WorkflowViewState.IdRef="FlowDecision_25">
+                                                                                                                          <FlowDecision x:Name="__ReferenceID30" Condition="[EobPageFound=True]" DisplayName="EOB Exists?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:Annotation.AnnotationText="Within claims post-processing — checks if an EOB document page was found; True routes to retrieve the EOB file for DU processing; False routes to EOB Document? type check." sap2010:WorkflowViewState.IdRef="FlowDecision_25">
                                                                                                                             <sap:WorkflowViewStateService.ViewState>
                                                                                                                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                                                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -2367,7 +2368,7 @@ Replace("{{ExceptionSource}}", "HITL Extraction Rejection")]</InArgument></Assig
                                                                                                                               </scg:Dictionary>
                                                                                                                             </sap:WorkflowViewStateService.ViewState>
                                                                                                                             <FlowDecision.True>
-                                                                                                                              <FlowStep x:Name="__ReferenceID31" sap2010:WorkflowViewState.IdRef="FlowStep_15">
+                                                                                                                              <FlowStep x:Name="__ReferenceID31" sap2010:Annotation.AnnotationText="Retrieves the EOB file from the Repo Key temp folder — iterates files to find the one containing EOB in the name, then sets eobFile path and eobFileFound flag." sap2010:WorkflowViewState.IdRef="FlowStep_15">
                                                                                                                                 <sap:WorkflowViewStateService.ViewState>
                                                                                                                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                                                                     <av:Point x:Key="ShapeLocation">2335,1025</av:Point>
@@ -2470,7 +2471,7 @@ Replace("{{ExceptionSource}}", "HITL Extraction Rejection")]</InArgument></Assig
                                                                                                                                   </ui:ForEachFileX>
                                                                                                                                 </Sequence>
                                                                                                                                 <FlowStep.Next>
-                                                                                                                                  <FlowDecision x:Name="__ReferenceID32" Condition="[eobFileFound=True]" DisplayName="EOB File Found" sap:VirtualizedContainerService.HintSize="60,60" sap2010:WorkflowViewState.IdRef="FlowDecision_26">
+                                                                                                                                  <FlowDecision x:Name="__ReferenceID32" Condition="[eobFileFound=True]" DisplayName="EOB File Found" sap:VirtualizedContainerService.HintSize="60,60" sap2010:Annotation.AnnotationText="Routes based on whether the EOB file was successfully located — True sets the DU process type to EOB and loops back to Load Taxonomy; False routes to EOB Document? type check." sap2010:WorkflowViewState.IdRef="FlowDecision_26">
                                                                                                                                     <sap:WorkflowViewStateService.ViewState>
                                                                                                                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                                                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -2481,7 +2482,7 @@ Replace("{{ExceptionSource}}", "HITL Extraction Rejection")]</InArgument></Assig
                                                                                                                                       </scg:Dictionary>
                                                                                                                                     </sap:WorkflowViewStateService.ViewState>
                                                                                                                                     <FlowDecision.True>
-                                                                                                                                      <FlowStep x:Name="__ReferenceID44" sap2010:WorkflowViewState.IdRef="FlowStep_2">
+                                                                                                                                      <FlowStep x:Name="__ReferenceID44" sap2010:Annotation.AnnotationText="Sets duProcessType to EOB — signals downstream DU pipeline steps to use EOB-specific extractors and taxonomy configuration before looping back to process the EOB document." sap2010:WorkflowViewState.IdRef="FlowStep_2">
                                                                                                                                         <sap:WorkflowViewStateService.ViewState>
                                                                                                                                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                                                                             <av:Point x:Key="ShapeLocation">2085,1145</av:Point>
@@ -2532,7 +2533,7 @@ Replace("{{ExceptionSource}}", "HITL Extraction Rejection")]</InArgument></Assig
                                                                                                                   </FlowStep>
                                                                                                                 </FlowDecision.True>
                                                                                                                 <FlowDecision.False>
-                                                                                                                  <FlowDecision x:Name="__ReferenceID33" Condition="[DocumentTypeID.Equals(&quot;VAPTEMS.EOBForms.EOBForm&quot;)]" DisplayName="EOB Document?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:WorkflowViewState.IdRef="FlowDecision_27">
+                                                                                                                  <FlowDecision x:Name="__ReferenceID33" Condition="[DocumentTypeID.Equals(&quot;VAPTEMS.EOBForms.EOBForm&quot;)]" DisplayName="EOB Document?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:Annotation.AnnotationText="Checks whether the extracted document type is an EOB form (VAPTEMS.EOBForms.EOBForm) — True continues to CoInsurance Missing? check; False routes to the unknown document type throw." sap2010:WorkflowViewState.IdRef="FlowDecision_27">
                                                                                                                     <sap:WorkflowViewStateService.ViewState>
                                                                                                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -2543,7 +2544,7 @@ Replace("{{ExceptionSource}}", "HITL Extraction Rejection")]</InArgument></Assig
                                                                                                                       </scg:Dictionary>
                                                                                                                     </sap:WorkflowViewStateService.ViewState>
                                                                                                                     <FlowDecision.True>
-                                                                                                                      <FlowDecision x:Name="__ReferenceID35" Condition="[CoInsuranceMissing=True]" DisplayName="CoInsurance Missing?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:WorkflowViewState.IdRef="FlowDecision_28">
+                                                                                                                      <FlowDecision x:Name="__ReferenceID35" Condition="[CoInsuranceMissing=True]" DisplayName="CoInsurance Missing?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:Annotation.AnnotationText="Checks the CoInsuranceMissing flag from extraction — if True, routes to determine the appropriate PR denial code (PR1/PR3/both); if False, routes directly to Input To eCams." sap2010:WorkflowViewState.IdRef="FlowDecision_28">
                                                                                                                         <sap:WorkflowViewStateService.ViewState>
                                                                                                                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                                                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -2554,7 +2555,7 @@ Replace("{{ExceptionSource}}", "HITL Extraction Rejection")]</InArgument></Assig
                                                                                                                           </scg:Dictionary>
                                                                                                                         </sap:WorkflowViewStateService.ViewState>
                                                                                                                         <FlowDecision.True>
-                                                                                                                          <FlowStep x:Name="__ReferenceID45" sap2010:WorkflowViewState.IdRef="FlowStep_3">
+                                                                                                                          <FlowStep x:Name="__ReferenceID45" sap2010:Annotation.AnnotationText="Logs that co-insurance was identified as missing from the extracted EOB data — entry point before routing to the Determine Deny Reason sequence to set the PR denial code." sap2010:WorkflowViewState.IdRef="FlowStep_3">
                                                                                                                             <sap:WorkflowViewStateService.ViewState>
                                                                                                                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                                                                 <av:Point x:Key="ShapeLocation">2195,1545</av:Point>
@@ -2570,7 +2571,7 @@ Replace("{{ExceptionSource}}", "HITL Extraction Rejection")]</InArgument></Assig
                                                                                                                               </sap:WorkflowViewStateService.ViewState>
                                                                                                                             </ui:LogMessage>
                                                                                                                             <FlowStep.Next>
-                                                                                                                              <FlowStep x:Name="__ReferenceID37" sap2010:WorkflowViewState.IdRef="FlowStep_2">
+                                                                                                                              <FlowStep x:Name="__ReferenceID37" sap2010:Annotation.AnnotationText="Evaluates extracted EOB financial amounts (deductible, co-pay, co-insurance) to determine the correct PR denial code — sets denyForPR1, denyForPR3, or denyForBoth flags and ArrayErrorCode." sap2010:WorkflowViewState.IdRef="FlowStep_2">
                                                                                                                                 <sap:WorkflowViewStateService.ViewState>
                                                                                                                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                                                                     <av:Point x:Key="ShapeLocation">2395,1545</av:Point>
@@ -2757,7 +2758,7 @@ Replace("{{ExceptionSource}}", "HITL Extraction Rejection")]</InArgument></Assig
                                                                                                                           </FlowStep>
                                                                                                                         </FlowDecision.True>
                                                                                                                         <FlowDecision.False>
-                                                                                                                          <FlowStep x:Name="__ReferenceID36" sap2010:WorkflowViewState.IdRef="FlowStep_16">
+                                                                                                                          <FlowStep x:Name="__ReferenceID36" sap2010:Annotation.AnnotationText="Enters extracted EOB financial data into eCams — cleans extracted amounts, navigates to the claim, adds other payer payment information, changes payer responsibility position, and resolves errors." sap2010:WorkflowViewState.IdRef="FlowStep_16">
                                                                                                                             <sap:WorkflowViewStateService.ViewState>
                                                                                                                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                                                                 <av:Point x:Key="ShapeLocation">1975,1665</av:Point>
@@ -2947,7 +2948,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                                                                                                                                               </scg:Dictionary>
                                                                                                                                             </sap:WorkflowViewStateService.ViewState>
                                                                                                                                           </ui:MultipleAssign>
-                                                                                                                                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Send Email - Invoke Workflow File (Invoked Workflows\Send Email.xaml)" sap:VirtualizedContainerService.HintSize="478.6666666666667,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_100" UnSafe="False" WorkflowFileName="Invoked Workflows\Send Email.xaml">
+                                                                                                                                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Send Email - Invoke Workflow File (Invoked Workflows\Send Email.xaml)" sap:VirtualizedContainerService.HintSize="478.6666666666667,168" sap2010:Annotation.AnnotationText="Sends a business exception notification email for a transaction that completed processing but resulted in a business rule exception requiring manual review." sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_100" UnSafe="False" WorkflowFileName="Invoked Workflows\Send Email.xaml">
                                                                                                                                             <ui:InvokeWorkflowFile.Arguments>
                                                                                                                                               <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[Config]</InArgument>
                                                                                                                                               <InArgument x:TypeArguments="x:String" x:Key="in_EmailSubject">[subjectLine]</InArgument>
@@ -3005,7 +3006,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                                                                                                                       </FlowDecision>
                                                                                                                     </FlowDecision.True>
                                                                                                                     <FlowDecision.False>
-                                                                                                                      <FlowStep x:Name="__ReferenceID34" sap2010:WorkflowViewState.IdRef="FlowStep_17">
+                                                                                                                      <FlowStep x:Name="__ReferenceID34" sap2010:Annotation.AnnotationText="Unknown document type FlowStep — throws a SystemException when DocumentTypeID does not match any known form type (Claim1500, UB-04, or EOBForm), signaling a processing failure." sap2010:WorkflowViewState.IdRef="FlowStep_17">
                                                                                                                         <sap:WorkflowViewStateService.ViewState>
                                                                                                                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                                                             <av:Point x:Key="ShapeLocation">1725,1295</av:Point>
@@ -3183,13 +3184,13 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                 <uix:NTakeScreenshot DisplayName="Take Screenshot" FileName="[screenshotPath]" FileNameMode="None" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="434,278" sap2010:WorkflowViewState.IdRef="NTakeScreenshot_1" OutFile="[screenshotFile]" Version="V5" />
                 <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,166" sap2010:WorkflowViewState.IdRef="LogMessage_100" Message="[&quot;Screenshot Saved At: &quot; + screenshotPath]" />
               </Sequence>
-              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke ERR_AbortProcess workflow" sap:VirtualizedContainerService.HintSize="450,177.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_79" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ERR_AbortProcess.xaml">
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke ERR_AbortProcess workflow" sap:VirtualizedContainerService.HintSize="450,177.33333333333334" sap2010:Annotation.AnnotationText="Handles a fatal unrecoverable process error — logs the exception and aborts the robot job." sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_79" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ERR_AbortProcess.xaml">
                 <ui:InvokeWorkflowFile.Arguments>
                   <InArgument x:TypeArguments="s:Exception" x:Key="in_Exception">[exception]</InArgument>
                   <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[config]</InArgument>
                 </ui:InvokeWorkflowFile.Arguments>
               </ui:InvokeWorkflowFile>
-              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="SetTransactionStatus - Failure" sap:VirtualizedContainerService.HintSize="450,177.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_86" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ReusableWorkflows\SetTransactionStatus.xaml">
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="SetTransactionStatus - Failure" sap:VirtualizedContainerService.HintSize="450,177.33333333333334" sap2010:Annotation.AnnotationText="Marks the queue transaction as System Exception in Orchestrator and writes the system exception entry to the performer daily log." sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_86" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ReusableWorkflows\SetTransactionStatus.xaml">
                 <ui:InvokeWorkflowFile.Arguments>
                   <InArgument x:TypeArguments="ui:QueueItem" x:Key="in_TransactionItem">[TransactionItem]</InArgument>
                   <InArgument x:TypeArguments="s:Exception" x:Key="in_Exception">[exception]</InArgument>
@@ -3198,7 +3199,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                   <InArgument x:TypeArguments="x:TimeSpan" x:Key="in_RetryInterval">[retryInterval]</InArgument>
                 </ui:InvokeWorkflowFile.Arguments>
               </ui:InvokeWorkflowFile>
-              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Write Performer System Exception Report" sap:VirtualizedContainerService.HintSize="450,177.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_DailyReportSystemException" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ReusableWorkflows\WritePerformerDailyReport.xaml">
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Write Performer System Exception Report" sap:VirtualizedContainerService.HintSize="450,177.33333333333334" sap2010:Annotation.AnnotationText="Writes a system exception entry to the performer daily report log for the failed transaction." sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_DailyReportSystemException" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ReusableWorkflows\WritePerformerDailyReport.xaml">
                 <ui:InvokeWorkflowFile.Arguments>
                   <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[config]</InArgument>
                   <InArgument x:TypeArguments="x:String" x:Key="in_TCN">[If(currentTCN, String.Empty)]</InArgument>
@@ -3276,7 +3277,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                 </uix:NTakeScreenshot>
                 <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,167.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_132" Message="[&quot;Screenshot Saved At: &quot; + screenshotPath]" />
               </Sequence>
-              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="SetTransactionStatus - Failure" sap:VirtualizedContainerService.HintSize="450,177.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_98" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ReusableWorkflows\SetTransactionStatus.xaml">
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="SetTransactionStatus - Failure" sap:VirtualizedContainerService.HintSize="450,177.33333333333334" sap2010:Annotation.AnnotationText="Marks the queue transaction as Business Exception in Orchestrator and writes the business exception entry to the performer daily log." sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_98" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ReusableWorkflows\SetTransactionStatus.xaml">
                 <ui:InvokeWorkflowFile.Arguments>
                   <InArgument x:TypeArguments="ui:QueueItem" x:Key="in_TransactionItem">[TransactionItem]</InArgument>
                   <InArgument x:TypeArguments="s:Exception" x:Key="in_Exception">[exception]</InArgument>
@@ -3285,7 +3286,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                   <InArgument x:TypeArguments="x:TimeSpan" x:Key="in_RetryInterval">[retryInterval]</InArgument>
                 </ui:InvokeWorkflowFile.Arguments>
               </ui:InvokeWorkflowFile>
-              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Write Performer Business Exception Report" sap:VirtualizedContainerService.HintSize="450,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_DailyReportBusinessException" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ReusableWorkflows\WritePerformerDailyReport.xaml">
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Write Performer Business Exception Report" sap:VirtualizedContainerService.HintSize="450,168" sap2010:Annotation.AnnotationText="Writes a business exception entry to the performer daily report log for the exception transaction." sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_DailyReportBusinessException" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ReusableWorkflows\WritePerformerDailyReport.xaml">
                 <ui:InvokeWorkflowFile.Arguments>
                   <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[config]</InArgument>
                   <InArgument x:TypeArguments="x:String" x:Key="in_TCN">[If(currentTCN, String.Empty)]</InArgument>

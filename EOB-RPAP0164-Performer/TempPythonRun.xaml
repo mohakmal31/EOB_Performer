@@ -114,7 +114,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:InvokeWorkflowFile>
-    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Python Script Process" sap:VirtualizedContainerService.HintSize="416,177.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Invoked Workflows\Python Script Process.xaml">
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Python Script Process" sap:VirtualizedContainerService.HintSize="416,177.33333333333334" sap2010:Annotation.AnnotationText="Invokes the Python Script Process workflow as a temporary test harness to validate Python script execution." sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Invoked Workflows\Python Script Process.xaml">
       <ui:InvokeWorkflowFile.Arguments>
         <InArgument x:TypeArguments="x:String" x:Key="in_PythonPath">[config("RPAP0164_PythonPath").ToString]</InArgument>
         <InArgument x:TypeArguments="x:String" x:Key="in_claimKeyPhrases">[Config("RPAP0164_ClaimKeyPharses").ToString]</InArgument>

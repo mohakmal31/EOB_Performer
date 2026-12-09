@@ -143,7 +143,7 @@
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
-      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Get Tesseract Path - Invoke Workflow File (Invoked Workflows\Get Tesseract Path.xaml)" sap:VirtualizedContainerService.HintSize="478.6666666666667,177.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Invoked Workflows\Get Tesseract Path.xaml">
+      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Get Tesseract Path - Invoke Workflow File (Invoked Workflows\Get Tesseract Path.xaml)" sap:VirtualizedContainerService.HintSize="478.6666666666667,177.33333333333334" sap2010:Annotation.AnnotationText="Retrieves the local Tesseract OCR engine installation path needed for Python-based OCR pre-processing steps." sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Invoked Workflows\Get Tesseract Path.xaml">
         <ui:InvokeWorkflowFile.Arguments>
           <OutArgument x:TypeArguments="x:String" x:Key="out_TesseractPath">[strTesseractPath]</OutArgument>
         </ui:InvokeWorkflowFile.Arguments>
