@@ -6,7 +6,7 @@
         "Version": "1.0.29"
       },
       "Assemblies": [
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\csvhelper\\33.0.1\\lib/net8.0/CsvHelper.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\csvhelper\\33.1.0\\lib/net8.0/CsvHelper.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\datanet.activities\\1.0.29\\lib/net8.0-windows7.0/DataNet Activities.Core.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\datanet.activities\\1.0.29\\lib/net8.0-windows7.0/DataNet Activities.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\datanet.activities\\1.0.29\\lib/net8.0-windows7.0/DataNet Activities_Expressions_36213758.dll",
@@ -79,7 +79,7 @@
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\polly.core\\8.6.2\\lib/net8.0/Polly.Core.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\radcommons.core\\2.0.1\\lib/netstandard2.0/net.adamec.lib.common.core.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\sharpziplib\\1.4.2\\lib/net6.0/ICSharpCode.SharpZipLib.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.activities.viewmodels\\1.20260609.1\\lib/net6.0-windows7.0/System.Activities.ViewModels.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.activities.viewmodels\\1.20261110.3\\lib/net6.0-windows7.0/System.Activities.ViewModels.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.componentmodel.composition\\8.0.0\\lib/net8.0/System.ComponentModel.Composition.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.componentmodel.composition.registration\\8.0.0\\lib/net8.0/System.ComponentModel.Composition.Registration.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.data.odbc\\8.0.1\\runtimes/win/lib/net8.0/System.Data.Odbc.dll",
@@ -114,7 +114,7 @@
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath\\26.6.198.24489\\lib/net6.0-windows7.0/UiPath.Interop.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.activities.runtimegovernance\\1.1.7\\lib/net6.0-windows7.0/UiPath.Activities.RuntimeGovernance.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.appsignatures\\26.6.198.24489\\lib/net6.0-windows7.0/AppSignatures.Locator.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.codedworkflows\\24.10.1\\lib/net6.0-windows7.0/UiPath.CodedWorkflows.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.codedworkflows\\24.10.3\\lib/net6.0-windows7.0/UiPath.CodedWorkflows.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.coreipc\\2.1.0-20210811-12-fix\\lib/net5.0-windows7.0/UiPath.CoreIpc.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/Emgu.CV.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/concrt140.dll",
@@ -134,7 +134,7 @@
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.ocr.activities\\4.3.0\\lib/net6.0-windows7.0/UiPath.OCR.Core.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.ocr.contracts\\3.3.0\\lib/net6.0-windows7.0/UiPath.OCR.Contracts.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.opentelemetry.contracts\\2.12.0\\lib/netstandard2.0/UiPath.OpenTelemetry.Contracts.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.platform\\26.7.0\\lib/net6.0-windows7.0/UiPath.Platform.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.platform\\26.9.0\\lib/net6.0-windows7.0/UiPath.Platform.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.plugin.activities.tracing\\1.0.1\\lib/net8.0-windows7.0/UiPath.Plugin.Activities.Tracing.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.system.activities\\26.8.0\\lib/net8.0-windows7.0/UiPath.System.Activities.Design.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.system.activities\\26.8.0\\lib/net8.0-windows7.0/UiPath.System.Activities.Rules.dll",
@@ -172,13 +172,219 @@
     },
     {
       "Package": {
+        "Id": "eCams.Web.Activities",
+        "Version": "1.0.108"
+      },
+      "Assemblies": [
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\csvhelper\\33.1.0\\lib/net8.0/CsvHelper.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\dynamicexpresso.core\\2.12.0\\lib/netstandard2.0/DynamicExpresso.Core.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/Studio.Generated.TypedDataTable1.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/Studio.Generated.TypedDataTable10.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/Studio.Generated.TypedDataTable11.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/Studio.Generated.TypedDataTable12.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/Studio.Generated.TypedDataTable2.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/Studio.Generated.TypedDataTable3.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/Studio.Generated.TypedDataTable4.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/Studio.Generated.TypedDataTable5.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/Studio.Generated.TypedDataTable6.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/Studio.Generated.TypedDataTable7.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/Studio.Generated.TypedDataTable8.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/Studio.Generated.TypedDataTable9.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities.Core.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_10970040.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_14116309.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_15525590.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_15532166.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_16120861.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_21721165.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_23282758.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_28065746.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_28095017.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_28422233.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_31479820.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_34202597.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_39691252.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_39917295.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_40015324.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_4056866.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_44234484.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_45839853.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_50763147.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_50961799.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_55567468.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_56059806.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_57403130.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_5782808.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_57922234.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_58838140.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_58953833.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_645986.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_66308540.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_738446.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_8069671.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_9817136.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\humanizer.core\\2.14.1\\lib/net6.0/Humanizer.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\json.more.net\\2.0.2\\lib/net8.0/Json.More.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\jsonpointer.net\\5.0.2\\lib/net8.0/JsonPointer.Net.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\jsonschema.net\\7.0.4\\lib/net8.0/JsonSchema.Net.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\markdig.signed\\0.33.0\\lib/net6.0/Markdig.Signed.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.applicationinsights\\2.23.0\\lib/netstandard2.0/Microsoft.ApplicationInsights.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.aspnet.signalr.client\\2.4.3\\lib/netstandard2.0/Microsoft.AspNet.SignalR.Client.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.aspnetcore.connections.abstractions\\6.0.36\\lib/net6.0/Microsoft.AspNetCore.Connections.Abstractions.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.aspnetcore.http.connections.client\\6.0.36\\lib/net6.0/Microsoft.AspNetCore.Http.Connections.Client.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.aspnetcore.http.connections.common\\6.0.36\\lib/net6.0/Microsoft.AspNetCore.Http.Connections.Common.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.aspnetcore.signalr.client\\6.0.36\\lib/net6.0/Microsoft.AspNetCore.SignalR.Client.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.aspnetcore.signalr.client.core\\6.0.36\\lib/net6.0/Microsoft.AspNetCore.SignalR.Client.Core.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.aspnetcore.signalr.common\\6.0.36\\lib/net6.0/Microsoft.AspNetCore.SignalR.Common.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.aspnetcore.signalr.protocols.json\\6.0.36\\lib/net6.0/Microsoft.AspNetCore.SignalR.Protocols.Json.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.azure.cognitiveservices.vision.computervision\\7.0.1\\lib/netstandard2.0/Microsoft.Azure.CognitiveServices.Vision.ComputerVision.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.bcl.asyncinterfaces\\8.0.0\\lib/netstandard2.1/Microsoft.Bcl.AsyncInterfaces.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.codeanalysis.common\\4.13.0-3.24620.4\\lib/net8.0/Microsoft.CodeAnalysis.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.codeanalysis.csharp\\4.13.0-3.24620.4\\lib/net8.0/Microsoft.CodeAnalysis.CSharp.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.codeanalysis.visualbasic\\4.13.0-3.24620.4\\lib/net8.0/Microsoft.CodeAnalysis.VisualBasic.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.extensions.caching.abstractions\\6.0.0\\lib/netstandard2.0/Microsoft.Extensions.Caching.Abstractions.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.extensions.caching.memory\\6.0.2\\lib/netstandard2.0/Microsoft.Extensions.Caching.Memory.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\6.0.2\\lib/net6.0/Microsoft.Extensions.DependencyInjection.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\8.0.2\\lib/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.extensions.features\\6.0.36\\lib/net6.0/Microsoft.Extensions.Features.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.extensions.logging\\6.0.1\\lib/netstandard2.1/Microsoft.Extensions.Logging.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\8.0.3\\lib/net8.0/Microsoft.Extensions.Logging.Abstractions.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.extensions.logging.tracesource\\6.0.0\\lib/netstandard2.0/Microsoft.Extensions.Logging.TraceSource.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.extensions.objectpool\\8.0.29\\lib/net8.0/Microsoft.Extensions.ObjectPool.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.extensions.options\\6.0.1\\lib/netstandard2.1/Microsoft.Extensions.Options.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.extensions.primitives\\6.0.1\\lib/net6.0/Microsoft.Extensions.Primitives.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.management.infrastructure.cimcmdlets\\7.4.18\\runtimes/win/lib/net8.0/Microsoft.Management.Infrastructure.CimCmdlets.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.management.infrastructure.runtime.win\\3.0.0\\runtimes/win-x64/lib/netstandard1.6/microsoft.management.infrastructure.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.management.infrastructure.runtime.win\\3.0.0\\runtimes/win-x64/lib/netstandard1.6/microsoft.management.infrastructure.native.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.powershell.commands.diagnostics\\7.4.18\\runtimes/win/lib/net8.0/Microsoft.PowerShell.Commands.Diagnostics.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.powershell.commands.management\\7.4.18\\runtimes/win/lib/net8.0/Microsoft.PowerShell.Commands.Management.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.powershell.commands.utility\\7.4.18\\runtimes/win/lib/net8.0/Microsoft.PowerShell.Commands.Utility.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.powershell.consolehost\\7.4.18\\runtimes/win/lib/net8.0/Microsoft.PowerShell.ConsoleHost.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.powershell.coreclr.eventing\\7.4.18\\runtimes/win/lib/net8.0/Microsoft.PowerShell.CoreCLR.Eventing.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.powershell.markdownrender\\7.2.1\\lib/netstandard2.0/Microsoft.PowerShell.MarkdownRender.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.powershell.sdk\\7.4.18\\runtimes/win/lib/net8.0/Microsoft.PowerShell.SDK.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.powershell.security\\7.4.18\\runtimes/win/lib/net8.0/Microsoft.PowerShell.Security.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.rest.clientruntime\\2.3.24\\lib/netstandard2.0/Microsoft.Rest.ClientRuntime.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.rest.clientruntime.azure\\3.3.18\\lib/netstandard1.4/Microsoft.Rest.ClientRuntime.Azure.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.security.extensions\\1.4.0\\runtimes/win-x64/lib/net5.0/getfilesiginforedistwrapper.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.wsman.management\\7.4.18\\runtimes/win/lib/net8.0/Microsoft.WSMan.Management.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.wsman.runtime\\7.4.18\\runtimes/win/lib/net8.0/Microsoft.WSMan.Runtime.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\net.adamec.lib.common.dmn.engine\\1.1.1\\lib/netstandard2.0/net.adamec.lib.common.dmn.engine.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\newtonsoft.json\\13.0.4\\lib/net6.0/Newtonsoft.Json.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\nito.asyncex.context\\5.1.2\\lib/netstandard2.0/Nito.AsyncEx.Context.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\nito.asyncex.coordination\\5.1.2\\lib/netstandard2.0/Nito.AsyncEx.Coordination.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\nito.asyncex.interop.waithandles\\5.1.2\\lib/netstandard2.0/Nito.AsyncEx.Interop.WaitHandles.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\nito.asyncex.oop\\5.1.2\\lib/netstandard2.0/Nito.AsyncEx.Oop.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\nito.asyncex.tasks\\5.1.2\\lib/netstandard2.0/Nito.AsyncEx.Tasks.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\nito.cancellation\\1.1.2\\lib/netstandard2.0/Nito.Cancellation.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\nito.collections.deque\\1.1.1\\lib/netstandard2.0/Nito.Collections.Deque.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\nito.disposables\\2.2.1\\lib/netstandard2.1/Nito.Disposables.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\nlog\\4.7.15\\lib/netstandard2.0/NLog.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\polly\\8.6.2\\lib/net6.0/Polly.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\polly.core\\8.6.2\\lib/net8.0/Polly.Core.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\radcommons.core\\2.0.1\\lib/netstandard2.0/net.adamec.lib.common.core.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\sharpziplib\\1.4.2\\lib/net6.0/ICSharpCode.SharpZipLib.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.activities.viewmodels\\1.20261110.3\\lib/net6.0-windows7.0/System.Activities.ViewModels.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.componentmodel.composition\\8.0.0\\lib/net8.0/System.ComponentModel.Composition.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.componentmodel.composition.registration\\8.0.0\\lib/net8.0/System.ComponentModel.Composition.Registration.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.data.odbc\\8.0.1\\runtimes/win/lib/net8.0/System.Data.Odbc.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.data.oledb\\8.0.1\\runtimes/win/lib/net8.0/System.Data.OleDb.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.data.sqlclient\\4.9.1\\runtimes/win/lib/net8.0/System.Data.SqlClient.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.directoryservices.accountmanagement\\8.0.1\\runtimes/win/lib/net8.0/System.DirectoryServices.AccountManagement.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.directoryservices.protocols\\8.0.2\\runtimes/win/lib/net8.0/System.DirectoryServices.Protocols.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.io.abstractions\\3.0.10\\lib/netstandard2.0/System.IO.Abstractions.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.io.pipelines\\6.0.3\\lib/net6.0/System.IO.Pipelines.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.io.ports\\8.0.0\\runtimes/win/lib/net8.0/System.IO.Ports.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.management\\8.0.0\\runtimes/win/lib/net8.0/System.Management.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.management.automation\\7.4.18\\runtimes/win/lib/net8.0/System.Management.Automation.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.net.http.winhttphandler\\8.0.3\\runtimes/win/lib/net8.0/System.Net.Http.WinHttpHandler.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.private.servicemodel\\4.10.3\\lib/netstandard2.0/System.Private.ServiceModel.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.reflection.context\\8.0.0\\lib/net8.0/System.Reflection.Context.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.runtime.caching\\8.0.1\\runtimes/win/lib/net8.0/System.Runtime.Caching.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.servicemodel.duplex\\4.10.3\\lib/net6.0/System.ServiceModel.Duplex.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.servicemodel.http\\4.10.3\\lib/net6.0/System.ServiceModel.Http.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.servicemodel.nettcp\\4.10.3\\lib/net6.0/System.ServiceModel.NetTcp.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.servicemodel.primitives\\4.10.3\\lib/net6.0/System.ServiceModel.Primitives.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.servicemodel.primitives\\4.10.3\\lib/net6.0/System.ServiceModel.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.servicemodel.security\\4.10.3\\lib/net6.0/System.ServiceModel.Security.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.servicemodel.syndication\\8.0.0\\lib/net8.0/System.ServiceModel.Syndication.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.serviceprocess.servicecontroller\\8.0.1\\runtimes/win/lib/net8.0/System.ServiceProcess.ServiceController.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.speech\\8.0.0\\runtimes/win/lib/net8.0/System.Speech.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.web.services.description\\4.10.3\\lib/netstandard2.0/System.Web.Services.Description.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath\\26.6.198.24489\\lib/net6.0-windows7.0/SapAutomationConnectivitySdk.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath\\26.6.198.24489\\lib/net6.0-windows7.0/SapAutomationLogger.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath\\26.6.198.24489\\lib/net6.0-windows7.0/SapWinGuiSdk.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath\\26.6.198.24489\\lib/net6.0-windows7.0/UiPath.Driver.ComInterop.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath\\26.6.198.24489\\lib/net6.0-windows7.0/UiPath.DriverCore.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath\\26.6.198.24489\\lib/net6.0-windows7.0/UiPath.Interop.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.activities.runtimegovernance\\1.1.7\\lib/net6.0-windows7.0/UiPath.Activities.RuntimeGovernance.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.appsignatures\\26.6.198.24489\\lib/net6.0-windows7.0/AppSignatures.Locator.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.codedworkflows\\24.10.3\\lib/net6.0-windows7.0/UiPath.CodedWorkflows.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.coreipc\\2.1.0-20210811-12-fix\\lib/net5.0-windows7.0/UiPath.CoreIpc.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/Emgu.CV.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/concrt140.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/cvextern.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/libusb-1.0.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/msvcp140.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/msvcp140_1.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/msvcp140_2.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/msvcp140_atomic_wait.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/msvcp140_codecvt_ids.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/vcruntime140.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/vcruntime140_1.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.errorinfo\\25.10.2\\lib/net8.0-windows7.0/UiPath.ErrorInfo.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.imageprocessing\\23.4.0\\lib/net6.0-windows7.0/UiPath.ImageProcessingInterop.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.ocr.activities\\4.3.0\\lib/net6.0-windows7.0/UiPath.OCR.Activities.Design.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.ocr.activities\\4.3.0\\lib/net6.0-windows7.0/UiPath.OCR.Activities.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.ocr.activities\\4.3.0\\lib/net6.0-windows7.0/UiPath.OCR.Core.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.ocr.contracts\\3.3.0\\lib/net6.0-windows7.0/UiPath.OCR.Contracts.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.opentelemetry.contracts\\2.12.0\\lib/netstandard2.0/UiPath.OpenTelemetry.Contracts.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.platform\\26.9.0\\lib/net6.0-windows7.0/UiPath.Platform.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.plugin.activities.tracing\\1.0.1\\lib/net8.0-windows7.0/UiPath.Plugin.Activities.Tracing.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.system.activities\\26.8.0\\lib/net8.0-windows7.0/UiPath.System.Activities.Design.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.system.activities\\26.8.0\\lib/net8.0-windows7.0/UiPath.System.Activities.Rules.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.system.activities\\26.8.0\\lib/net8.0-windows7.0/UiPath.System.Activities.ViewModels.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.system.activities.runtime\\26.8.0\\lib/net8.0-windows7.0/UiPath.System.Activities.Package.Runtime.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.system.activities.runtime.windows\\26.8.0\\lib/net8.0-windows7.0/UiPath.OrchestratorClient.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.system.activities.runtime.windows\\26.8.0\\lib/net8.0-windows7.0/UiPath.ServiceClients.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.system.activities.runtime.windows\\26.8.0\\lib/net8.0-windows7.0/UiPath.System.Activities.Api.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.system.activities.runtime.windows\\26.8.0\\lib/net8.0-windows7.0/UiPath.System.Activities.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.telemetry.client\\2.12.0\\lib/netstandard2.0/TelemetryClient.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities\\26.10.3\\lib/net6.0-windows7.0/UiPath.CV.Activities.Design.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities\\26.10.3\\lib/net6.0-windows7.0/UiPath.UIAutomation.Activities.Design.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities\\26.10.3\\lib/net6.0-windows7.0/UiPath.UIAutomationNext.Activities.Design.Contracts.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities\\26.10.3\\lib/net6.0-windows7.0/UiPath.UIAutomationNext.Activities.Design.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities\\26.10.3\\lib/net6.0-windows7.0/UiPath.Wizards.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities.runtime\\26.10.3\\lib/net6.0-windows7.0/UiPath.CV.Activities.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities.runtime\\26.10.3\\lib/net6.0-windows7.0/UiPath.CV.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities.runtime\\26.10.3\\lib/net6.0-windows7.0/UiPath.UIAutomationCore.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities.runtime\\26.10.3\\lib/net6.0-windows7.0/UiPath.UIAutomationNext.API.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities.runtime\\26.10.3\\lib/net6.0-windows7.0/UiPath.UIAutomationNext.Activities.Contracts.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities.runtime\\26.10.3\\lib/net6.0-windows7.0/UiPath.UIAutomationNext.Activities.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities.runtime\\26.10.3\\lib/net6.0-windows7.0/UiPath.UIAutomationNext.ExternalIntegrations.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities.runtime\\26.10.3\\lib/net6.0-windows7.0/UiPath.UIAutomationNext.Migration.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities.runtime\\26.10.3\\lib/net6.0-windows7.0/UiPath.UIAutomationNext.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities.runtime\\26.10.3\\lib/net6.0-windows7.0/UiPath.UiAutomation.Activities.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities.runtime.design\\26.10.3\\lib/net6.0-windows7.0/UiPath.UIAutomation.Activities.Runtime.Design.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.design.recoverypanel\\26.10.3\\lib/net6.0/UiPath.UIAutomation.Design.RecoveryPanel.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.vision\\4.1.0\\lib/net6.0-windows7.0/UiPath.Vision.AzureComputerVision.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.vision\\4.1.0\\lib/net6.0-windows7.0/UiPath.Vision.Core.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.vision\\4.1.0\\lib/net6.0-windows7.0/UiPath.Vision.GoogleCloud.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.vision\\4.1.0\\lib/net6.0-windows7.0/UiPath.Vision.Tesseract.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.vision\\4.1.0\\lib/net6.0-windows7.0/UiPath.Vision.dll"
+      ],
+      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108"
+    },
+    {
+      "Package": {
         "Id": "SystemExceptionEmail",
         "Version": "1.0.4"
       },
       "Assemblies": [
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\azure.core\\1.47.1\\lib/net8.0/Azure.Core.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\bouncycastle.cryptography\\2.4.0\\lib/net6.0/BouncyCastle.Cryptography.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\csvhelper\\33.0.1\\lib/net8.0/CsvHelper.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\csvhelper\\33.1.0\\lib/net8.0/CsvHelper.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\dynamicexpresso.core\\2.12.0\\lib/netstandard2.0/DynamicExpresso.Core.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\google.apis\\1.55.0\\lib/netstandard2.0/Google.Apis.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\google.apis.auth\\1.55.0\\lib/netstandard2.0/Google.Apis.Auth.PlatformServices.dll",
@@ -263,7 +469,7 @@
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\polly.core\\8.6.2\\lib/net8.0/Polly.Core.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\radcommons.core\\2.0.1\\lib/netstandard2.0/net.adamec.lib.common.core.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\sharpziplib\\1.4.2\\lib/net6.0/ICSharpCode.SharpZipLib.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.activities.viewmodels\\1.20260609.1\\lib/net6.0-windows7.0/System.Activities.ViewModels.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.activities.viewmodels\\1.20261110.3\\lib/net6.0-windows7.0/System.Activities.ViewModels.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.clientmodel\\1.5.1\\lib/net8.0/System.ClientModel.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.componentmodel.composition\\8.0.0\\lib/net8.0/System.ComponentModel.Composition.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.componentmodel.composition.registration\\8.0.0\\lib/net8.0/System.ComponentModel.Composition.Registration.dll",
@@ -307,7 +513,7 @@
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath\\26.6.198.24489\\lib/net6.0-windows7.0/UiPath.Interop.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.activities.runtimegovernance\\1.1.7\\lib/net6.0-windows7.0/UiPath.Activities.RuntimeGovernance.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.appsignatures\\26.6.198.24489\\lib/net6.0-windows7.0/AppSignatures.Locator.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.codedworkflows\\24.10.1\\lib/net6.0-windows7.0/UiPath.CodedWorkflows.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.codedworkflows\\24.10.3\\lib/net6.0-windows7.0/UiPath.CodedWorkflows.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.connectionclient\\2.0.4\\lib/net5.0/ConnectionClient.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.coreipc\\2.1.0-20210811-12-fix\\lib/net5.0-windows7.0/UiPath.CoreIpc.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/Emgu.CV.dll",
@@ -342,7 +548,7 @@
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.officelibs\\1.0.0\\lib/net6.0-windows7.0/OFFICE.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.officelibs\\1.0.0\\lib/net6.0-windows7.0/UiPath.OfficeLibs.Package.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.opentelemetry.contracts\\2.12.0\\lib/netstandard2.0/UiPath.OpenTelemetry.Contracts.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.platform\\26.7.0\\lib/net6.0-windows7.0/UiPath.Platform.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.platform\\26.9.0\\lib/net6.0-windows7.0/UiPath.Platform.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.plugin.activities.tracing\\1.0.1\\lib/net8.0-windows7.0/UiPath.Plugin.Activities.Tracing.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.system.activities\\26.8.0\\lib/net8.0-windows7.0/UiPath.System.Activities.Design.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.system.activities\\26.8.0\\lib/net8.0-windows7.0/UiPath.System.Activities.Rules.dll",
@@ -439,61 +645,10 @@
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/vcruntime140.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/vcruntime140_1.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.opentelemetry.contracts\\2.12.0\\lib/netstandard2.0/UiPath.OpenTelemetry.Contracts.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.platform\\26.7.0\\lib/net6.0-windows7.0/UiPath.Platform.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.platform\\26.9.0\\lib/net6.0-windows7.0/UiPath.Platform.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.telemetry.client\\2.12.0\\lib/netstandard2.0/TelemetryClient.dll"
       ],
       "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.documentunderstanding.ml.activities\\2.3.0"
-    },
-    {
-      "Package": {
-        "Id": "UiPath.Excel.Activities",
-        "Version": "2.24.3"
-      },
-      "Assemblies": [
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\closedxml\\0.100.3\\lib/netstandard2.0/ClosedXML.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\csvhelper\\33.0.1\\lib/net8.0/CsvHelper.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\documentformat.openxml\\2.16.0\\lib/netstandard2.0/DocumentFormat.OpenXml.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\excelnumberformat\\1.1.0\\lib/netstandard2.0/ExcelNumberFormat.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\irony.netcore\\1.0.11\\lib/netstandard1.6/Irony.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\6.0.2\\lib/net6.0/Microsoft.Extensions.DependencyInjection.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\8.0.2\\lib/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\newtonsoft.json\\13.0.4\\lib/net6.0/Newtonsoft.Json.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\nito.asyncex.context\\5.1.2\\lib/netstandard2.0/Nito.AsyncEx.Context.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\nito.asyncex.coordination\\5.1.2\\lib/netstandard2.0/Nito.AsyncEx.Coordination.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\nito.asyncex.interop.waithandles\\5.1.2\\lib/netstandard2.0/Nito.AsyncEx.Interop.WaitHandles.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\nito.asyncex.oop\\5.1.2\\lib/netstandard2.0/Nito.AsyncEx.Oop.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\nito.asyncex.tasks\\5.1.2\\lib/netstandard2.0/Nito.AsyncEx.Tasks.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\nito.cancellation\\1.1.2\\lib/netstandard2.0/Nito.Cancellation.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\nito.collections.deque\\1.1.1\\lib/netstandard2.0/Nito.Collections.Deque.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\nito.disposables\\2.2.1\\lib/netstandard2.1/Nito.Disposables.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\npoi\\2.5.6\\lib/netstandard2.1/NPOI.OOXML.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\npoi\\2.5.6\\lib/netstandard2.1/NPOI.OpenXml4Net.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\npoi\\2.5.6\\lib/netstandard2.1/NPOI.OpenXmlFormats.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\npoi\\2.5.6\\lib/netstandard2.1/NPOI.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\portable.bouncycastle\\1.8.9\\lib/netstandard2.0/BouncyCastle.Crypto.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\sharpziplib\\1.4.2\\lib/net6.0/ICSharpCode.SharpZipLib.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\sixlabors.fonts\\1.0.0-beta18\\lib/netcoreapp3.1/SixLabors.Fonts.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.io.abstractions\\3.0.10\\lib/netstandard2.0/System.IO.Abstractions.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.codedworkflows\\24.10.1\\lib/net6.0-windows7.0/UiPath.CodedWorkflows.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.excel.activities\\2.24.3\\lib/net6.0-windows7.0/UiPath.Excel.Activities.API.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.excel.activities\\2.24.3\\lib/net6.0-windows7.0/UiPath.Excel.Activities.Design.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.excel.activities\\2.24.3\\lib/net6.0-windows7.0/UiPath.Excel.Activities.Package.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.excel.activities\\2.24.3\\lib/net6.0-windows7.0/UiPath.Excel.Activities.ViewModels.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.excel.activities\\2.24.3\\lib/net6.0-windows7.0/UiPath.Excel.Activities.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.excel.activities\\2.24.3\\lib/net6.0-windows7.0/UiPath.Excel.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.officelibs\\1.0.0\\lib/net6.0-windows7.0/Microsoft.Office.Interop.Excel.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.officelibs\\1.0.0\\lib/net6.0-windows7.0/Microsoft.Office.Interop.Outlook.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.officelibs\\1.0.0\\lib/net6.0-windows7.0/Microsoft.Office.Interop.PowerPoint.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.officelibs\\1.0.0\\lib/net6.0-windows7.0/Microsoft.Office.Interop.Word.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.officelibs\\1.0.0\\lib/net6.0-windows7.0/Microsoft.Vbe.Interop.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.officelibs\\1.0.0\\lib/net6.0-windows7.0/OFFICE.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.officelibs\\1.0.0\\lib/net6.0-windows7.0/UiPath.OfficeLibs.Package.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.opentelemetry.contracts\\2.12.0\\lib/netstandard2.0/UiPath.OpenTelemetry.Contracts.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.platform\\26.7.0\\lib/net6.0-windows7.0/UiPath.Platform.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.telemetry.client\\2.12.0\\lib/netstandard2.0/TelemetryClient.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\xlparser\\1.5.2\\lib/netstandard1.6/XLParser.dll"
-      ],
-      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.excel.activities\\2.24.3"
     },
     {
       "Package": {
@@ -537,7 +692,7 @@
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ntextcat\\0.3.65\\lib/netstandard2.0/NTextCat.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\polly\\8.6.2\\lib/net6.0/Polly.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\polly.core\\8.6.2\\lib/net8.0/Polly.Core.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.activities.viewmodels\\1.20260609.1\\lib/net6.0-windows7.0/System.Activities.ViewModels.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.activities.viewmodels\\1.20261110.3\\lib/net6.0-windows7.0/System.Activities.ViewModels.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.clientmodel\\1.5.1\\lib/net8.0/System.ClientModel.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.io.abstractions\\3.0.10\\lib/netstandard2.0/System.IO.Abstractions.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.memory.data\\8.0.1\\lib/net8.0/System.Memory.Data.dll",
@@ -625,7 +780,7 @@
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.ocr.activities\\4.3.0\\lib/net6.0-windows7.0/UiPath.OCR.Core.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.ocr.contracts\\3.3.0\\lib/net6.0-windows7.0/UiPath.OCR.Contracts.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.opentelemetry.contracts\\2.12.0\\lib/netstandard2.0/UiPath.OpenTelemetry.Contracts.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.platform\\26.7.0\\lib/net6.0-windows7.0/UiPath.Platform.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.platform\\26.9.0\\lib/net6.0-windows7.0/UiPath.Platform.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.telemetry.client\\2.12.0\\lib/netstandard2.0/TelemetryClient.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.wordstonumbers\\1.0.0\\lib/netstandard2.0/Numsense.dll"
       ],
@@ -637,7 +792,7 @@
         "Version": "26.8.0"
       },
       "Assemblies": [
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\csvhelper\\33.0.1\\lib/net8.0/CsvHelper.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\csvhelper\\33.1.0\\lib/net8.0/CsvHelper.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\dynamicexpresso.core\\2.12.0\\lib/netstandard2.0/DynamicExpresso.Core.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\humanizer.core\\2.14.1\\lib/net6.0/Humanizer.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\json.more.net\\2.0.2\\lib/net8.0/Json.More.dll",
@@ -695,7 +850,7 @@
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\nlog\\4.7.15\\lib/netstandard2.0/NLog.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\radcommons.core\\2.0.1\\lib/netstandard2.0/net.adamec.lib.common.core.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\sharpziplib\\1.4.2\\lib/net6.0/ICSharpCode.SharpZipLib.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.activities.viewmodels\\1.20260609.1\\lib/net6.0-windows7.0/System.Activities.ViewModels.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.activities.viewmodels\\1.20261110.3\\lib/net6.0-windows7.0/System.Activities.ViewModels.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.componentmodel.composition\\8.0.0\\lib/net8.0/System.ComponentModel.Composition.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.componentmodel.composition.registration\\8.0.0\\lib/net8.0/System.ComponentModel.Composition.Registration.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.data.odbc\\8.0.1\\runtimes/win/lib/net8.0/System.Data.Odbc.dll",
@@ -722,10 +877,10 @@
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.serviceprocess.servicecontroller\\8.0.1\\runtimes/win/lib/net8.0/System.ServiceProcess.ServiceController.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.speech\\8.0.0\\runtimes/win/lib/net8.0/System.Speech.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.web.services.description\\4.10.3\\lib/netstandard2.0/System.Web.Services.Description.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.codedworkflows\\24.10.1\\lib/net6.0-windows7.0/UiPath.CodedWorkflows.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.codedworkflows\\24.10.3\\lib/net6.0-windows7.0/UiPath.CodedWorkflows.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.errorinfo\\25.10.2\\lib/net8.0-windows7.0/UiPath.ErrorInfo.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.opentelemetry.contracts\\2.12.0\\lib/netstandard2.0/UiPath.OpenTelemetry.Contracts.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.platform\\26.7.0\\lib/net6.0-windows7.0/UiPath.Platform.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.platform\\26.9.0\\lib/net6.0-windows7.0/UiPath.Platform.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.plugin.activities.tracing\\1.0.1\\lib/net8.0-windows7.0/UiPath.Plugin.Activities.Tracing.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.system.activities\\26.8.0\\lib/net8.0-windows7.0/UiPath.System.Activities.Design.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.system.activities\\26.8.0\\lib/net8.0-windows7.0/UiPath.System.Activities.Rules.dll",
@@ -760,12 +915,12 @@
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\nito.cancellation\\1.1.2\\lib/netstandard2.0/Nito.Cancellation.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\nito.collections.deque\\1.1.1\\lib/netstandard2.0/Nito.Collections.Deque.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\nito.disposables\\2.2.1\\lib/netstandard2.1/Nito.Disposables.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.activities.viewmodels\\1.20260609.1\\lib/net6.0-windows7.0/System.Activities.ViewModels.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.activities.viewmodels\\1.20261110.3\\lib/net6.0-windows7.0/System.Activities.ViewModels.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.io.abstractions\\3.0.10\\lib/netstandard2.0/System.IO.Abstractions.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.runtime.caching\\8.0.1\\runtimes/win/lib/net8.0/System.Runtime.Caching.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.codedworkflows\\24.10.1\\lib/net6.0-windows7.0/UiPath.CodedWorkflows.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.codedworkflows\\24.10.3\\lib/net6.0-windows7.0/UiPath.CodedWorkflows.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.opentelemetry.contracts\\2.12.0\\lib/netstandard2.0/UiPath.OpenTelemetry.Contracts.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.platform\\26.7.0\\lib/net6.0-windows7.0/UiPath.Platform.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.platform\\26.9.0\\lib/net6.0-windows7.0/UiPath.Platform.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.telemetry.client\\2.12.0\\lib/netstandard2.0/TelemetryClient.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.testing.activities\\24.10.3\\lib/net6.0-windows7.0/UiPath.Testing.Activities.Api.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.testing.activities\\24.10.3\\lib/net6.0-windows7.0/UiPath.Testing.Activities.Design.dll",
@@ -803,7 +958,7 @@
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\nlog\\4.7.15\\lib/netstandard2.0/NLog.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\polly\\8.6.2\\lib/net6.0/Polly.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\polly.core\\8.6.2\\lib/net8.0/Polly.Core.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.activities.viewmodels\\1.20260609.1\\lib/net6.0-windows7.0/System.Activities.ViewModels.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.activities.viewmodels\\1.20261110.3\\lib/net6.0-windows7.0/System.Activities.ViewModels.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.io.abstractions\\3.0.10\\lib/netstandard2.0/System.IO.Abstractions.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath\\26.6.198.24489\\lib/net6.0-windows7.0/SapAutomationConnectivitySdk.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath\\26.6.198.24489\\lib/net6.0-windows7.0/SapAutomationLogger.dll",
@@ -813,7 +968,7 @@
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath\\26.6.198.24489\\lib/net6.0-windows7.0/UiPath.Interop.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.activities.runtimegovernance\\1.1.7\\lib/net6.0-windows7.0/UiPath.Activities.RuntimeGovernance.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.appsignatures\\26.6.198.24489\\lib/net6.0-windows7.0/AppSignatures.Locator.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.codedworkflows\\24.10.1\\lib/net6.0-windows7.0/UiPath.CodedWorkflows.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.codedworkflows\\24.10.3\\lib/net6.0-windows7.0/UiPath.CodedWorkflows.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.coreipc\\2.1.0-20210811-12-fix\\lib/net5.0-windows7.0/UiPath.CoreIpc.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/Emgu.CV.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/concrt140.dll",
@@ -832,7 +987,7 @@
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.ocr.activities\\4.3.0\\lib/net6.0-windows7.0/UiPath.OCR.Core.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.ocr.contracts\\3.3.0\\lib/net6.0-windows7.0/UiPath.OCR.Contracts.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.opentelemetry.contracts\\2.12.0\\lib/netstandard2.0/UiPath.OpenTelemetry.Contracts.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.platform\\26.7.0\\lib/net6.0-windows7.0/UiPath.Platform.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.platform\\26.9.0\\lib/net6.0-windows7.0/UiPath.Platform.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.plugin.activities.tracing\\1.0.1\\lib/net8.0-windows7.0/UiPath.Plugin.Activities.Tracing.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.telemetry.client\\2.12.0\\lib/netstandard2.0/TelemetryClient.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities\\26.10.3\\lib/net6.0-windows7.0/UiPath.CV.Activities.Design.dll",
@@ -867,13 +1022,14 @@
       },
       "Assemblies": [
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\azure.core\\1.47.1\\lib/net8.0/Azure.Core.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\closedxml\\0.100.3\\lib/netstandard2.0/ClosedXML.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\csvhelper\\33.0.1\\lib/net8.0/CsvHelper.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\documentformat.openxml\\2.16.0\\lib/netstandard2.0/DocumentFormat.OpenXml.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\closedxml\\0.105.1\\lib/netstandard2.1/ClosedXML.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\closedxml.parser\\2.0.0\\lib/netstandard2.1/ClosedXML.Parser.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\csvhelper\\33.1.0\\lib/net8.0/CsvHelper.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\documentformat.openxml\\3.5.1\\lib/net8.0/DocumentFormat.OpenXml.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\documentformat.openxml.framework\\3.5.1\\lib/net8.0/DocumentFormat.OpenXml.Framework.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\dynamicexpresso.core\\2.12.0\\lib/netstandard2.0/DynamicExpresso.Core.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\excelnumberformat\\1.1.0\\lib/netstandard2.0/ExcelNumberFormat.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\humanizer.core\\2.14.1\\lib/net6.0/Humanizer.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\irony.netcore\\1.0.11\\lib/netstandard1.6/Irony.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\json.more.net\\2.0.2\\lib/net8.0/Json.More.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\jsonpointer.net\\5.0.2\\lib/net8.0/JsonPointer.Net.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\jsonschema.net\\7.0.4\\lib/net8.0/JsonSchema.Net.dll",
@@ -942,9 +1098,10 @@
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\polly\\8.6.2\\lib/net6.0/Polly.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\polly.core\\8.6.2\\lib/net8.0/Polly.Core.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\radcommons.core\\2.0.1\\lib/netstandard2.0/net.adamec.lib.common.core.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\rbush.signed\\4.0.0\\lib/net8.0/RBush.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\sharpziplib\\1.4.2\\lib/net6.0/ICSharpCode.SharpZipLib.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\sixlabors.fonts\\1.0.0-beta18\\lib/netcoreapp3.1/SixLabors.Fonts.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.activities.viewmodels\\1.20260609.1\\lib/net6.0-windows7.0/System.Activities.ViewModels.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\sixlabors.fonts\\1.0.0\\lib/netcoreapp3.1/SixLabors.Fonts.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.activities.viewmodels\\1.20261110.3\\lib/net6.0-windows7.0/System.Activities.ViewModels.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.clientmodel\\1.5.1\\lib/net8.0/System.ClientModel.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.componentmodel.composition\\8.0.0\\lib/net8.0/System.ComponentModel.Composition.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.componentmodel.composition.registration\\8.0.0\\lib/net8.0/System.ComponentModel.Composition.Registration.dll",
@@ -984,7 +1141,7 @@
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath\\26.6.198.24489\\lib/net6.0-windows7.0/UiPath.Interop.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.activities.runtimegovernance\\1.1.7\\lib/net6.0-windows7.0/UiPath.Activities.RuntimeGovernance.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.appsignatures\\26.6.198.24489\\lib/net6.0-windows7.0/AppSignatures.Locator.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.codedworkflows\\24.10.1\\lib/net6.0-windows7.0/UiPath.CodedWorkflows.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.codedworkflows\\24.10.3\\lib/net6.0-windows7.0/UiPath.CodedWorkflows.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.connectionclient\\2.0.4\\lib/net5.0/ConnectionClient.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.coreipc\\2.1.0-20210811-12-fix\\lib/net5.0-windows7.0/UiPath.CoreIpc.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/Emgu.CV.dll",
@@ -1008,7 +1165,7 @@
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.ocr.activities\\4.3.0\\lib/net6.0-windows7.0/UiPath.OCR.Core.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.ocr.contracts\\3.3.0\\lib/net6.0-windows7.0/UiPath.OCR.Contracts.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.opentelemetry.contracts\\2.12.0\\lib/netstandard2.0/UiPath.OpenTelemetry.Contracts.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.platform\\26.7.0\\lib/net6.0-windows7.0/UiPath.Platform.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.platform\\26.9.0\\lib/net6.0-windows7.0/UiPath.Platform.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.plugin.activities.tracing\\1.0.1\\lib/net8.0-windows7.0/UiPath.Plugin.Activities.Tracing.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.system.activities\\26.8.0\\lib/net8.0-windows7.0/UiPath.System.Activities.Design.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.system.activities\\26.8.0\\lib/net8.0-windows7.0/UiPath.System.Activities.Rules.dll",
@@ -1044,112 +1201,28 @@
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\va_coe_lib_notification\\1.0.4\\lib/net8.0-windows7.0/VA_COE_LIB_Notification.Core.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\va_coe_lib_notification\\1.0.4\\lib/net8.0-windows7.0/VA_COE_LIB_Notification.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\va_coe_lib_notification\\1.0.4\\lib/net8.0-windows7.0/VA_COE_LIB_Notification_Expressions_32193083.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\va_coe_lib_notification\\1.0.4\\lib/net8.0-windows7.0/VA_COE_LIB_Notification_Expressions_49319956.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\xlparser\\1.5.2\\lib/netstandard1.6/XLParser.dll"
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\va_coe_lib_notification\\1.0.4\\lib/net8.0-windows7.0/VA_COE_LIB_Notification_Expressions_49319956.dll"
       ],
       "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\va_coe_lib_notification\\1.0.4"
     },
     {
       "Package": {
-        "Id": "eCams.Web.Activities",
-        "Version": "1.0.108"
+        "Id": "UiPath.Excel.Activities",
+        "Version": "3.8.1"
       },
       "Assemblies": [
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\csvhelper\\33.0.1\\lib/net8.0/CsvHelper.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\dynamicexpresso.core\\2.12.0\\lib/netstandard2.0/DynamicExpresso.Core.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities.Core.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_10970040.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_14116309.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_15525590.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_15532166.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_16120861.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_21721165.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_23282758.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_28065746.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_28095017.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_28422233.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_31479820.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_34202597.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_39691252.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_39917295.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_40015324.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_4056866.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_44234484.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_45839853.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_50763147.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_50961799.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_55567468.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_56059806.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_57403130.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_5782808.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_57922234.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_58838140.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_58953833.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_645986.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_66308540.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_738446.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_8069671.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/eCams Activities_Expressions_9817136.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/Studio.Generated.TypedDataTable1.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/Studio.Generated.TypedDataTable10.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/Studio.Generated.TypedDataTable11.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/Studio.Generated.TypedDataTable12.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/Studio.Generated.TypedDataTable2.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/Studio.Generated.TypedDataTable3.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/Studio.Generated.TypedDataTable4.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/Studio.Generated.TypedDataTable5.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/Studio.Generated.TypedDataTable6.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/Studio.Generated.TypedDataTable7.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/Studio.Generated.TypedDataTable8.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib/net8.0-windows7.0/Studio.Generated.TypedDataTable9.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\humanizer.core\\2.14.1\\lib/net6.0/Humanizer.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\json.more.net\\2.0.2\\lib/net8.0/Json.More.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\jsonpointer.net\\5.0.2\\lib/net8.0/JsonPointer.Net.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\jsonschema.net\\7.0.4\\lib/net8.0/JsonSchema.Net.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\markdig.signed\\0.33.0\\lib/net6.0/Markdig.Signed.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.applicationinsights\\2.23.0\\lib/netstandard2.0/Microsoft.ApplicationInsights.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.aspnet.signalr.client\\2.4.3\\lib/netstandard2.0/Microsoft.AspNet.SignalR.Client.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.aspnetcore.connections.abstractions\\6.0.36\\lib/net6.0/Microsoft.AspNetCore.Connections.Abstractions.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.aspnetcore.http.connections.client\\6.0.36\\lib/net6.0/Microsoft.AspNetCore.Http.Connections.Client.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.aspnetcore.http.connections.common\\6.0.36\\lib/net6.0/Microsoft.AspNetCore.Http.Connections.Common.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.aspnetcore.signalr.client\\6.0.36\\lib/net6.0/Microsoft.AspNetCore.SignalR.Client.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.aspnetcore.signalr.client.core\\6.0.36\\lib/net6.0/Microsoft.AspNetCore.SignalR.Client.Core.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.aspnetcore.signalr.common\\6.0.36\\lib/net6.0/Microsoft.AspNetCore.SignalR.Common.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.aspnetcore.signalr.protocols.json\\6.0.36\\lib/net6.0/Microsoft.AspNetCore.SignalR.Protocols.Json.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.azure.cognitiveservices.vision.computervision\\7.0.1\\lib/netstandard2.0/Microsoft.Azure.CognitiveServices.Vision.ComputerVision.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.bcl.asyncinterfaces\\8.0.0\\lib/netstandard2.1/Microsoft.Bcl.AsyncInterfaces.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.codeanalysis.common\\4.13.0-3.24620.4\\lib/net8.0/Microsoft.CodeAnalysis.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.codeanalysis.csharp\\4.13.0-3.24620.4\\lib/net8.0/Microsoft.CodeAnalysis.CSharp.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.codeanalysis.visualbasic\\4.13.0-3.24620.4\\lib/net8.0/Microsoft.CodeAnalysis.VisualBasic.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.extensions.caching.abstractions\\6.0.0\\lib/netstandard2.0/Microsoft.Extensions.Caching.Abstractions.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.extensions.caching.memory\\6.0.2\\lib/netstandard2.0/Microsoft.Extensions.Caching.Memory.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\closedxml\\0.105.1\\lib/netstandard2.1/ClosedXML.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\closedxml.parser\\2.0.0\\lib/netstandard2.1/ClosedXML.Parser.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\csvhelper\\33.1.0\\lib/net8.0/CsvHelper.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\documentformat.openxml\\3.5.1\\lib/net8.0/DocumentFormat.OpenXml.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\documentformat.openxml.framework\\3.5.1\\lib/net8.0/DocumentFormat.OpenXml.Framework.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\enums.net\\5.0.0\\lib/net7.0/Enums.NET.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\excelnumberformat\\1.1.0\\lib/netstandard2.0/ExcelNumberFormat.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\extendednumerics.bigdecimal\\2025.1001.2.129\\lib/net8.0/ExtendedNumerics.BigDecimal.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\mathnet.numerics.signed\\5.0.0\\lib/net6.0/MathNet.Numerics.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\6.0.2\\lib/net6.0/Microsoft.Extensions.DependencyInjection.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\8.0.2\\lib/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.extensions.features\\6.0.36\\lib/net6.0/Microsoft.Extensions.Features.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.extensions.logging\\6.0.1\\lib/netstandard2.1/Microsoft.Extensions.Logging.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\8.0.3\\lib/net8.0/Microsoft.Extensions.Logging.Abstractions.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.extensions.logging.tracesource\\6.0.0\\lib/netstandard2.0/Microsoft.Extensions.Logging.TraceSource.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.extensions.objectpool\\8.0.29\\lib/net8.0/Microsoft.Extensions.ObjectPool.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.extensions.options\\6.0.1\\lib/netstandard2.1/Microsoft.Extensions.Options.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.extensions.primitives\\6.0.1\\lib/net6.0/Microsoft.Extensions.Primitives.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.management.infrastructure.cimcmdlets\\7.4.18\\runtimes/win/lib/net8.0/Microsoft.Management.Infrastructure.CimCmdlets.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.management.infrastructure.runtime.win\\3.0.0\\runtimes/win-x64/lib/netstandard1.6/microsoft.management.infrastructure.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.management.infrastructure.runtime.win\\3.0.0\\runtimes/win-x64/lib/netstandard1.6/microsoft.management.infrastructure.native.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.powershell.commands.diagnostics\\7.4.18\\runtimes/win/lib/net8.0/Microsoft.PowerShell.Commands.Diagnostics.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.powershell.commands.management\\7.4.18\\runtimes/win/lib/net8.0/Microsoft.PowerShell.Commands.Management.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.powershell.commands.utility\\7.4.18\\runtimes/win/lib/net8.0/Microsoft.PowerShell.Commands.Utility.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.powershell.consolehost\\7.4.18\\runtimes/win/lib/net8.0/Microsoft.PowerShell.ConsoleHost.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.powershell.coreclr.eventing\\7.4.18\\runtimes/win/lib/net8.0/Microsoft.PowerShell.CoreCLR.Eventing.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.powershell.markdownrender\\7.2.1\\lib/netstandard2.0/Microsoft.PowerShell.MarkdownRender.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.powershell.sdk\\7.4.18\\runtimes/win/lib/net8.0/Microsoft.PowerShell.SDK.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.powershell.security\\7.4.18\\runtimes/win/lib/net8.0/Microsoft.PowerShell.Security.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.rest.clientruntime\\2.3.24\\lib/netstandard2.0/Microsoft.Rest.ClientRuntime.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.rest.clientruntime.azure\\3.3.18\\lib/netstandard1.4/Microsoft.Rest.ClientRuntime.Azure.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.security.extensions\\1.4.0\\runtimes/win-x64/lib/net5.0/getfilesiginforedistwrapper.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.wsman.management\\7.4.18\\runtimes/win/lib/net8.0/Microsoft.WSMan.Management.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.wsman.runtime\\7.4.18\\runtimes/win/lib/net8.0/Microsoft.WSMan.Runtime.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\net.adamec.lib.common.dmn.engine\\1.1.1\\lib/netstandard2.0/net.adamec.lib.common.dmn.engine.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.io.recyclablememorystream\\3.0.1\\lib/net6.0/Microsoft.IO.RecyclableMemoryStream.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\newtonsoft.json\\13.0.4\\lib/net6.0/Newtonsoft.Json.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\nito.asyncex.context\\5.1.2\\lib/netstandard2.0/Nito.AsyncEx.Context.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\nito.asyncex.coordination\\5.1.2\\lib/netstandard2.0/Nito.AsyncEx.Coordination.dll",
@@ -1159,101 +1232,31 @@
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\nito.cancellation\\1.1.2\\lib/netstandard2.0/Nito.Cancellation.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\nito.collections.deque\\1.1.1\\lib/netstandard2.0/Nito.Collections.Deque.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\nito.disposables\\2.2.1\\lib/netstandard2.1/Nito.Disposables.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\nlog\\4.7.15\\lib/netstandard2.0/NLog.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\polly\\8.6.2\\lib/net6.0/Polly.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\polly.core\\8.6.2\\lib/net8.0/Polly.Core.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\radcommons.core\\2.0.1\\lib/netstandard2.0/net.adamec.lib.common.core.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\sharpziplib\\1.4.2\\lib/net6.0/ICSharpCode.SharpZipLib.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.activities.viewmodels\\1.20260609.1\\lib/net6.0-windows7.0/System.Activities.ViewModels.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.componentmodel.composition\\8.0.0\\lib/net8.0/System.ComponentModel.Composition.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.componentmodel.composition.registration\\8.0.0\\lib/net8.0/System.ComponentModel.Composition.Registration.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.data.odbc\\8.0.1\\runtimes/win/lib/net8.0/System.Data.Odbc.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.data.oledb\\8.0.1\\runtimes/win/lib/net8.0/System.Data.OleDb.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.data.sqlclient\\4.9.1\\runtimes/win/lib/net8.0/System.Data.SqlClient.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.directoryservices.accountmanagement\\8.0.1\\runtimes/win/lib/net8.0/System.DirectoryServices.AccountManagement.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.directoryservices.protocols\\8.0.2\\runtimes/win/lib/net8.0/System.DirectoryServices.Protocols.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\rbush.signed\\4.0.0\\lib/net8.0/RBush.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\sixlabors.fonts\\1.0.0\\lib/netcoreapp3.1/SixLabors.Fonts.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.activities.viewmodels\\1.20261110.3\\lib/net6.0-windows7.0/System.Activities.ViewModels.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.io.abstractions\\3.0.10\\lib/netstandard2.0/System.IO.Abstractions.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.io.pipelines\\6.0.3\\lib/net6.0/System.IO.Pipelines.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.io.ports\\8.0.0\\runtimes/win/lib/net8.0/System.IO.Ports.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.management\\8.0.0\\runtimes/win/lib/net8.0/System.Management.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.management.automation\\7.4.18\\runtimes/win/lib/net8.0/System.Management.Automation.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.net.http.winhttphandler\\8.0.3\\runtimes/win/lib/net8.0/System.Net.Http.WinHttpHandler.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.private.servicemodel\\4.10.3\\lib/netstandard2.0/System.Private.ServiceModel.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.reflection.context\\8.0.0\\lib/net8.0/System.Reflection.Context.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.runtime.caching\\8.0.1\\runtimes/win/lib/net8.0/System.Runtime.Caching.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.servicemodel.duplex\\4.10.3\\lib/net6.0/System.ServiceModel.Duplex.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.servicemodel.http\\4.10.3\\lib/net6.0/System.ServiceModel.Http.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.servicemodel.nettcp\\4.10.3\\lib/net6.0/System.ServiceModel.NetTcp.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.servicemodel.primitives\\4.10.3\\lib/net6.0/System.ServiceModel.Primitives.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.servicemodel.primitives\\4.10.3\\lib/net6.0/System.ServiceModel.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.servicemodel.security\\4.10.3\\lib/net6.0/System.ServiceModel.Security.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.servicemodel.syndication\\8.0.0\\lib/net8.0/System.ServiceModel.Syndication.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.serviceprocess.servicecontroller\\8.0.1\\runtimes/win/lib/net8.0/System.ServiceProcess.ServiceController.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.speech\\8.0.0\\runtimes/win/lib/net8.0/System.Speech.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.web.services.description\\4.10.3\\lib/netstandard2.0/System.Web.Services.Description.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath\\26.6.198.24489\\lib/net6.0-windows7.0/SapAutomationConnectivitySdk.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath\\26.6.198.24489\\lib/net6.0-windows7.0/SapAutomationLogger.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath\\26.6.198.24489\\lib/net6.0-windows7.0/SapWinGuiSdk.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath\\26.6.198.24489\\lib/net6.0-windows7.0/UiPath.Driver.ComInterop.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath\\26.6.198.24489\\lib/net6.0-windows7.0/UiPath.DriverCore.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath\\26.6.198.24489\\lib/net6.0-windows7.0/UiPath.Interop.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.activities.runtimegovernance\\1.1.7\\lib/net6.0-windows7.0/UiPath.Activities.RuntimeGovernance.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.appsignatures\\26.6.198.24489\\lib/net6.0-windows7.0/AppSignatures.Locator.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.codedworkflows\\24.10.1\\lib/net6.0-windows7.0/UiPath.CodedWorkflows.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.coreipc\\2.1.0-20210811-12-fix\\lib/net5.0-windows7.0/UiPath.CoreIpc.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/Emgu.CV.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/concrt140.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/cvextern.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/libusb-1.0.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/msvcp140.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/msvcp140_1.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/msvcp140_2.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/msvcp140_atomic_wait.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/msvcp140_codecvt_ids.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/vcruntime140.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.emgucvbundle\\2.2.0\\lib/net6.0/vcruntime140_1.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.errorinfo\\25.10.2\\lib/net8.0-windows7.0/UiPath.ErrorInfo.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.imageprocessing\\23.4.0\\lib/net6.0-windows7.0/UiPath.ImageProcessingInterop.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.ocr.activities\\4.3.0\\lib/net6.0-windows7.0/UiPath.OCR.Activities.Design.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.ocr.activities\\4.3.0\\lib/net6.0-windows7.0/UiPath.OCR.Activities.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.ocr.activities\\4.3.0\\lib/net6.0-windows7.0/UiPath.OCR.Core.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.ocr.contracts\\3.3.0\\lib/net6.0-windows7.0/UiPath.OCR.Contracts.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.codedworkflows\\24.10.3\\lib/net6.0-windows7.0/UiPath.CodedWorkflows.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.excel.activities\\3.8.1\\lib/net6.0-windows7.0/UiPath.Excel.Activities.API.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.excel.activities\\3.8.1\\lib/net6.0-windows7.0/UiPath.Excel.Activities.Design.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.excel.activities\\3.8.1\\lib/net6.0-windows7.0/UiPath.Excel.Activities.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.excel.activities\\3.8.1\\lib/net6.0-windows7.0/UiPath.Excel.Activities.Package.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.excel.activities\\3.8.1\\lib/net6.0-windows7.0/UiPath.Excel.Activities.ViewModels.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.excel.activities\\3.8.1\\lib/net6.0-windows7.0/UiPath.Excel.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.npoi\\2.8.1\\lib/net8.0/UiPath.NPOI.Core.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.officelibs\\1.0.0\\lib/net6.0-windows7.0/Microsoft.Office.Interop.Excel.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.officelibs\\1.0.0\\lib/net6.0-windows7.0/Microsoft.Office.Interop.Outlook.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.officelibs\\1.0.0\\lib/net6.0-windows7.0/Microsoft.Office.Interop.PowerPoint.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.officelibs\\1.0.0\\lib/net6.0-windows7.0/Microsoft.Office.Interop.Word.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.officelibs\\1.0.0\\lib/net6.0-windows7.0/Microsoft.Vbe.Interop.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.officelibs\\1.0.0\\lib/net6.0-windows7.0/OFFICE.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.officelibs\\1.0.0\\lib/net6.0-windows7.0/UiPath.OfficeLibs.Package.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.opentelemetry.contracts\\2.12.0\\lib/netstandard2.0/UiPath.OpenTelemetry.Contracts.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.platform\\26.7.0\\lib/net6.0-windows7.0/UiPath.Platform.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.plugin.activities.tracing\\1.0.1\\lib/net8.0-windows7.0/UiPath.Plugin.Activities.Tracing.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.system.activities\\26.8.0\\lib/net8.0-windows7.0/UiPath.System.Activities.Design.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.system.activities\\26.8.0\\lib/net8.0-windows7.0/UiPath.System.Activities.Rules.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.system.activities\\26.8.0\\lib/net8.0-windows7.0/UiPath.System.Activities.ViewModels.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.system.activities.runtime\\26.8.0\\lib/net8.0-windows7.0/UiPath.System.Activities.Package.Runtime.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.system.activities.runtime.windows\\26.8.0\\lib/net8.0-windows7.0/UiPath.OrchestratorClient.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.system.activities.runtime.windows\\26.8.0\\lib/net8.0-windows7.0/UiPath.ServiceClients.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.system.activities.runtime.windows\\26.8.0\\lib/net8.0-windows7.0/UiPath.System.Activities.Api.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.system.activities.runtime.windows\\26.8.0\\lib/net8.0-windows7.0/UiPath.System.Activities.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.platform\\26.9.0\\lib/net6.0-windows7.0/UiPath.Platform.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.telemetry.client\\2.12.0\\lib/netstandard2.0/TelemetryClient.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities\\26.10.3\\lib/net6.0-windows7.0/UiPath.CV.Activities.Design.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities\\26.10.3\\lib/net6.0-windows7.0/UiPath.UIAutomation.Activities.Design.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities\\26.10.3\\lib/net6.0-windows7.0/UiPath.UIAutomationNext.Activities.Design.Contracts.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities\\26.10.3\\lib/net6.0-windows7.0/UiPath.UIAutomationNext.Activities.Design.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities\\26.10.3\\lib/net6.0-windows7.0/UiPath.Wizards.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities.runtime\\26.10.3\\lib/net6.0-windows7.0/UiPath.CV.Activities.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities.runtime\\26.10.3\\lib/net6.0-windows7.0/UiPath.CV.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities.runtime\\26.10.3\\lib/net6.0-windows7.0/UiPath.UIAutomationCore.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities.runtime\\26.10.3\\lib/net6.0-windows7.0/UiPath.UIAutomationNext.API.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities.runtime\\26.10.3\\lib/net6.0-windows7.0/UiPath.UIAutomationNext.Activities.Contracts.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities.runtime\\26.10.3\\lib/net6.0-windows7.0/UiPath.UIAutomationNext.Activities.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities.runtime\\26.10.3\\lib/net6.0-windows7.0/UiPath.UIAutomationNext.ExternalIntegrations.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities.runtime\\26.10.3\\lib/net6.0-windows7.0/UiPath.UIAutomationNext.Migration.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities.runtime\\26.10.3\\lib/net6.0-windows7.0/UiPath.UIAutomationNext.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities.runtime\\26.10.3\\lib/net6.0-windows7.0/UiPath.UiAutomation.Activities.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.activities.runtime.design\\26.10.3\\lib/net6.0-windows7.0/UiPath.UIAutomation.Activities.Runtime.Design.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.uiautomation.design.recoverypanel\\26.10.3\\lib/net6.0/UiPath.UIAutomation.Design.RecoveryPanel.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.vision\\4.1.0\\lib/net6.0-windows7.0/UiPath.Vision.AzureComputerVision.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.vision\\4.1.0\\lib/net6.0-windows7.0/UiPath.Vision.Core.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.vision\\4.1.0\\lib/net6.0-windows7.0/UiPath.Vision.GoogleCloud.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.vision\\4.1.0\\lib/net6.0-windows7.0/UiPath.Vision.Tesseract.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.vision\\4.1.0\\lib/net6.0-windows7.0/UiPath.Vision.dll"
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\zstring\\2.6.0\\lib/net7.0/ZString.dll"
       ],
-      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108"
+      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.excel.activities\\3.8.1"
     }
   ],
   "Conflicts": [],
@@ -1325,45 +1328,38 @@
     },
     "ClosedXML": {
       "Id": "ClosedXML",
-      "Version": "0.100.3",
+      "Version": "0.105.1",
       "Dependencies": [
         {
+          "Item1": "ClosedXML.Parser",
+          "Item2": "[2.0.0, )"
+        },
+        {
           "Item1": "DocumentFormat.OpenXml",
-          "Item2": "[2.16.0, )"
+          "Item2": "[3.1.1, 4.0.0)"
         },
         {
           "Item1": "ExcelNumberFormat",
           "Item2": "[1.1.0, )"
         },
         {
-          "Item1": "Microsoft.CSharp",
-          "Item2": "[4.7.0, )"
+          "Item1": "RBush.Signed",
+          "Item2": "[4.0.0, )"
         },
         {
           "Item1": "SixLabors.Fonts",
-          "Item2": "[1.0.0-beta18, )"
-        },
-        {
-          "Item1": "System.Buffers",
-          "Item2": "[4.5.1, )"
-        },
-        {
-          "Item1": "System.IO.Packaging",
-          "Item2": "[6.0.0, )"
-        },
-        {
-          "Item1": "System.Memory",
-          "Item2": "[4.5.4, )"
-        },
-        {
-          "Item1": "XLParser",
-          "Item2": "[1.5.2, )"
+          "Item2": "[1.0.0, 3.0.0)"
         }
       ]
     },
+    "ClosedXML.Parser": {
+      "Id": "ClosedXML.Parser",
+      "Version": "2.0.0",
+      "Dependencies": []
+    },
     "CsvHelper": {
       "Id": "CsvHelper",
-      "Version": "33.0.1",
+      "Version": "33.1.0",
       "Dependencies": []
     },
     "DataNet.Activities": {
@@ -1387,11 +1383,21 @@
     },
     "DocumentFormat.OpenXml": {
       "Id": "DocumentFormat.OpenXml",
-      "Version": "2.16.0",
+      "Version": "3.5.1",
+      "Dependencies": [
+        {
+          "Item1": "DocumentFormat.OpenXml.Framework",
+          "Item2": "[3.5.1, )"
+        }
+      ]
+    },
+    "DocumentFormat.OpenXml.Framework": {
+      "Id": "DocumentFormat.OpenXml.Framework",
+      "Version": "3.5.1",
       "Dependencies": [
         {
           "Item1": "System.IO.Packaging",
-          "Item2": "[4.7.0, )"
+          "Item2": "[8.0.1, )"
         }
       ]
     },
@@ -1419,9 +1425,19 @@
         }
       ]
     },
+    "Enums.NET": {
+      "Id": "Enums.NET",
+      "Version": "5.0.0",
+      "Dependencies": []
+    },
     "ExcelNumberFormat": {
       "Id": "ExcelNumberFormat",
       "Version": "1.1.0",
+      "Dependencies": []
+    },
+    "ExtendedNumerics.BigDecimal": {
+      "Id": "ExtendedNumerics.BigDecimal",
+      "Version": "2025.1001.2.129",
       "Dependencies": []
     },
     "FSharp.Core": {
@@ -1515,36 +1531,6 @@
       "Version": "2.14.1",
       "Dependencies": []
     },
-    "Irony.NetCore": {
-      "Id": "Irony.NetCore",
-      "Version": "1.0.11",
-      "Dependencies": [
-        {
-          "Item1": "NETStandard.Library",
-          "Item2": "[1.6.1, )"
-        },
-        {
-          "Item1": "System.Reflection",
-          "Item2": "[4.3.0, )"
-        },
-        {
-          "Item1": "System.Reflection.Emit.Lightweight",
-          "Item2": "[4.3.0, )"
-        },
-        {
-          "Item1": "System.Reflection.Extensions",
-          "Item2": "[4.3.0, )"
-        },
-        {
-          "Item1": "System.Reflection.TypeExtensions",
-          "Item2": "[4.3.0, )"
-        },
-        {
-          "Item1": "System.Runtime.Numerics",
-          "Item2": "[4.3.0, )"
-        }
-      ]
-    },
     "Json.More.Net": {
       "Id": "Json.More.Net",
       "Version": "2.0.2",
@@ -1601,6 +1587,11 @@
     "Markdig.Signed": {
       "Id": "Markdig.Signed",
       "Version": "0.33.0",
+      "Dependencies": []
+    },
+    "MathNet.Numerics.Signed": {
+      "Id": "MathNet.Numerics.Signed",
+      "Version": "5.0.0",
       "Dependencies": []
     },
     "Microsoft.ApplicationInsights": {
@@ -2144,6 +2135,11 @@
           "Item2": "[4.5.0, )"
         }
       ]
+    },
+    "Microsoft.IO.RecyclableMemoryStream": {
+      "Id": "Microsoft.IO.RecyclableMemoryStream",
+      "Version": "3.0.1",
+      "Dependencies": []
     },
     "Microsoft.Management.Infrastructure": {
       "Id": "Microsoft.Management.Infrastructure",
@@ -3014,28 +3010,6 @@
       "Version": "4.7.15",
       "Dependencies": []
     },
-    "NPOI": {
-      "Id": "NPOI",
-      "Version": "2.5.6",
-      "Dependencies": [
-        {
-          "Item1": "System.Configuration.ConfigurationManager",
-          "Item2": "[4.5.0, )"
-        },
-        {
-          "Item1": "System.Drawing.Common",
-          "Item2": "[4.5.0, )"
-        },
-        {
-          "Item1": "SharpZipLib",
-          "Item2": "[1.3.3, )"
-        },
-        {
-          "Item1": "Portable.BouncyCastle",
-          "Item2": "[1.8.9, )"
-        }
-      ]
-    },
     "NTextCat": {
       "Id": "NTextCat",
       "Version": "0.3.65",
@@ -3056,11 +3030,6 @@
       "Version": "8.6.2",
       "Dependencies": []
     },
-    "Portable.BouncyCastle": {
-      "Id": "Portable.BouncyCastle",
-      "Version": "1.8.9",
-      "Dependencies": []
-    },
     "RadCommons.core": {
       "Id": "RadCommons.core",
       "Version": "2.0.1",
@@ -3074,6 +3043,11 @@
           "Item2": "[12.0.2, )"
         }
       ]
+    },
+    "RBush.Signed": {
+      "Id": "RBush.Signed",
+      "Version": "4.0.0",
+      "Dependencies": []
     },
     "runtime.debian.8-x64.runtime.native.System.Security.Cryptography.OpenSsl": {
       "Id": "runtime.debian.8-x64.runtime.native.System.Security.Cryptography.OpenSsl",
@@ -3319,12 +3293,12 @@
     },
     "SixLabors.Fonts": {
       "Id": "SixLabors.Fonts",
-      "Version": "1.0.0-beta18",
+      "Version": "1.0.0",
       "Dependencies": []
     },
     "System.Activities.ViewModels": {
       "Id": "System.Activities.ViewModels",
-      "Version": "1.20260609.1",
+      "Version": "1.20261110.3",
       "Dependencies": []
     },
     "System.AppContext": {
@@ -5625,7 +5599,7 @@
     },
     "UiPath.CodedWorkflows": {
       "Id": "UiPath.CodedWorkflows",
-      "Version": "24.10.1",
+      "Version": "24.10.3",
       "Dependencies": [
         {
           "Item1": "Microsoft.Extensions.DependencyInjection",
@@ -5885,35 +5859,27 @@
     },
     "UiPath.Excel.Activities": {
       "Id": "UiPath.Excel.Activities",
-      "Version": "2.24.3",
+      "Version": "3.8.1",
       "Dependencies": [
         {
           "Item1": "ClosedXML",
-          "Item2": "[0.100.3, )"
+          "Item2": "[0.105.1, )"
         },
         {
           "Item1": "CsvHelper",
-          "Item2": "[15.0.5, )"
+          "Item2": "[33.1.0, )"
         },
         {
           "Item1": "DocumentFormat.OpenXml",
-          "Item2": "[2.16.0, )"
+          "Item2": "[3.5.1, )"
         },
         {
-          "Item1": "NPOI",
-          "Item2": "[2.5.6, )"
-        },
-        {
-          "Item1": "SharpZipLib",
-          "Item2": "[1.4.2, )"
+          "Item1": "System.Activities.ViewModels",
+          "Item2": "[1.20261110.3, )"
         },
         {
           "Item1": "System.Drawing.Common",
           "Item2": "[6.0.0, )"
-        },
-        {
-          "Item1": "System.Formats.Asn1",
-          "Item2": "[6.0.1, )"
         },
         {
           "Item1": "System.Net.Http",
@@ -5921,7 +5887,7 @@
         },
         {
           "Item1": "System.Text.Encoding.CodePages",
-          "Item2": "[6.0.0, )"
+          "Item2": "[8.0.0, )"
         },
         {
           "Item1": "System.Text.RegularExpressions",
@@ -5929,7 +5895,11 @@
         },
         {
           "Item1": "UiPath.CodedWorkflows",
-          "Item2": "[24.10.1, )"
+          "Item2": "[24.10.3, )"
+        },
+        {
+          "Item1": "UiPath.NPOI",
+          "Item2": "[2.8.1, )"
         },
         {
           "Item1": "UiPath.OfficeLibs",
@@ -5937,11 +5907,11 @@
         },
         {
           "Item1": "UiPath.Platform",
-          "Item2": "[24.10.3, )"
+          "Item2": "[26.9.0, )"
         },
         {
           "Item1": "UiPath.Telemetry.Client",
-          "Item2": "[2.1.3, )"
+          "Item2": "[2.12.0, )"
         }
       ]
     },
@@ -6262,6 +6232,32 @@
         }
       ]
     },
+    "UiPath.NPOI": {
+      "Id": "UiPath.NPOI",
+      "Version": "2.8.1",
+      "Dependencies": [
+        {
+          "Item1": "Enums.NET",
+          "Item2": "[5.0.0, )"
+        },
+        {
+          "Item1": "ExtendedNumerics.BigDecimal",
+          "Item2": "[2025.1001.2.129, )"
+        },
+        {
+          "Item1": "MathNet.Numerics.Signed",
+          "Item2": "[5.0.0, )"
+        },
+        {
+          "Item1": "Microsoft.IO.RecyclableMemoryStream",
+          "Item2": "[3.0.1, )"
+        },
+        {
+          "Item1": "ZString",
+          "Item2": "[2.6.0, )"
+        }
+      ]
+    },
     "UiPath.OCR.Activities": {
       "Id": "UiPath.OCR.Activities",
       "Version": "4.3.0",
@@ -6367,7 +6363,7 @@
     },
     "UiPath.Platform": {
       "Id": "UiPath.Platform",
-      "Version": "26.7.0",
+      "Version": "26.9.0",
       "Dependencies": [
         {
           "Item1": "Newtonsoft.Json",
@@ -6803,19 +6799,10 @@
         }
       ]
     },
-    "XLParser": {
-      "Id": "XLParser",
-      "Version": "1.5.2",
-      "Dependencies": [
-        {
-          "Item1": "Irony.NetCore",
-          "Item2": "[1.0.11, )"
-        },
-        {
-          "Item1": "NETStandard.Library",
-          "Item2": "[1.6.1, )"
-        }
-      ]
+    "ZString": {
+      "Id": "ZString",
+      "Version": "2.6.0",
+      "Dependencies": []
     }
   },
   "AllPackages": [
@@ -6882,22 +6869,32 @@
     {
       "Package": {
         "Id": "ClosedXML",
-        "Version": "0.100.3"
+        "Version": "0.105.1"
       },
       "Assemblies": [
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\closedxml\\0.100.3\\lib\\netstandard2.0\\ClosedXML.dll"
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\closedxml\\0.105.1\\lib\\netstandard2.1\\ClosedXML.dll"
       ],
-      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\closedxml\\0.100.3"
+      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\closedxml\\0.105.1"
+    },
+    {
+      "Package": {
+        "Id": "ClosedXML.Parser",
+        "Version": "2.0.0"
+      },
+      "Assemblies": [
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\closedxml.parser\\2.0.0\\lib\\netstandard2.1\\ClosedXML.Parser.dll"
+      ],
+      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\closedxml.parser\\2.0.0"
     },
     {
       "Package": {
         "Id": "CsvHelper",
-        "Version": "33.0.1"
+        "Version": "33.1.0"
       },
       "Assemblies": [
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\csvhelper\\33.0.1\\lib\\net8.0\\CsvHelper.dll"
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\csvhelper\\33.1.0\\lib\\net8.0\\CsvHelper.dll"
       ],
-      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\csvhelper\\33.0.1"
+      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\csvhelper\\33.1.0"
     },
     {
       "Package": {
@@ -6931,12 +6928,22 @@
     {
       "Package": {
         "Id": "DocumentFormat.OpenXml",
-        "Version": "2.16.0"
+        "Version": "3.5.1"
       },
       "Assemblies": [
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\documentformat.openxml\\2.16.0\\lib\\netstandard2.0\\DocumentFormat.OpenXml.dll"
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\documentformat.openxml\\3.5.1\\lib\\net8.0\\DocumentFormat.OpenXml.dll"
       ],
-      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\documentformat.openxml\\2.16.0"
+      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\documentformat.openxml\\3.5.1"
+    },
+    {
+      "Package": {
+        "Id": "DocumentFormat.OpenXml.Framework",
+        "Version": "3.5.1"
+      },
+      "Assemblies": [
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\documentformat.openxml.framework\\3.5.1\\lib\\net8.0\\DocumentFormat.OpenXml.Framework.dll"
+      ],
+      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\documentformat.openxml.framework\\3.5.1"
     },
     {
       "Package": {
@@ -6954,6 +6961,18 @@
         "Version": "1.0.108"
       },
       "Assemblies": [
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\Studio.Generated.TypedDataTable1.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\Studio.Generated.TypedDataTable10.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\Studio.Generated.TypedDataTable11.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\Studio.Generated.TypedDataTable12.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\Studio.Generated.TypedDataTable2.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\Studio.Generated.TypedDataTable3.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\Studio.Generated.TypedDataTable4.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\Studio.Generated.TypedDataTable5.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\Studio.Generated.TypedDataTable6.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\Studio.Generated.TypedDataTable7.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\Studio.Generated.TypedDataTable8.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\Studio.Generated.TypedDataTable9.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\eCams Activities.Core.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\eCams Activities.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\eCams Activities_Expressions_10970040.dll",
@@ -6987,21 +7006,19 @@
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\eCams Activities_Expressions_66308540.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\eCams Activities_Expressions_738446.dll",
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\eCams Activities_Expressions_8069671.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\eCams Activities_Expressions_9817136.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\Studio.Generated.TypedDataTable1.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\Studio.Generated.TypedDataTable10.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\Studio.Generated.TypedDataTable11.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\Studio.Generated.TypedDataTable12.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\Studio.Generated.TypedDataTable2.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\Studio.Generated.TypedDataTable3.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\Studio.Generated.TypedDataTable4.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\Studio.Generated.TypedDataTable5.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\Studio.Generated.TypedDataTable6.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\Studio.Generated.TypedDataTable7.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\Studio.Generated.TypedDataTable8.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\Studio.Generated.TypedDataTable9.dll"
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108\\lib\\net8.0-windows7.0\\eCams Activities_Expressions_9817136.dll"
       ],
       "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\ecams.web.activities\\1.0.108"
+    },
+    {
+      "Package": {
+        "Id": "Enums.NET",
+        "Version": "5.0.0"
+      },
+      "Assemblies": [
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\enums.net\\5.0.0\\lib\\net7.0\\Enums.NET.dll"
+      ],
+      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\enums.net\\5.0.0"
     },
     {
       "Package": {
@@ -7012,6 +7029,16 @@
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\excelnumberformat\\1.1.0\\lib\\netstandard2.0\\ExcelNumberFormat.dll"
       ],
       "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\excelnumberformat\\1.1.0"
+    },
+    {
+      "Package": {
+        "Id": "ExtendedNumerics.BigDecimal",
+        "Version": "2025.1001.2.129"
+      },
+      "Assemblies": [
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\extendednumerics.bigdecimal\\2025.1001.2.129\\lib\\net8.0\\ExtendedNumerics.BigDecimal.dll"
+      ],
+      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\extendednumerics.bigdecimal\\2025.1001.2.129"
     },
     {
       "Package": {
@@ -7106,16 +7133,6 @@
     },
     {
       "Package": {
-        "Id": "Irony.NetCore",
-        "Version": "1.0.11"
-      },
-      "Assemblies": [
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\irony.netcore\\1.0.11\\lib\\netstandard1.6\\Irony.dll"
-      ],
-      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\irony.netcore\\1.0.11"
-    },
-    {
-      "Package": {
         "Id": "Json.More.Net",
         "Version": "2.0.2"
       },
@@ -7173,6 +7190,16 @@
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\markdig.signed\\0.33.0\\lib\\net6.0\\Markdig.Signed.dll"
       ],
       "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\markdig.signed\\0.33.0"
+    },
+    {
+      "Package": {
+        "Id": "MathNet.Numerics.Signed",
+        "Version": "5.0.0"
+      },
+      "Assemblies": [
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\mathnet.numerics.signed\\5.0.0\\lib\\net6.0\\MathNet.Numerics.dll"
+      ],
+      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\mathnet.numerics.signed\\5.0.0"
     },
     {
       "Package": {
@@ -7571,6 +7598,16 @@
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.identitymodel.tokens\\6.34.0\\lib\\net6.0\\Microsoft.IdentityModel.Tokens.dll"
       ],
       "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.identitymodel.tokens\\6.34.0"
+    },
+    {
+      "Package": {
+        "Id": "Microsoft.IO.RecyclableMemoryStream",
+        "Version": "3.0.1"
+      },
+      "Assemblies": [
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.io.recyclablememorystream\\3.0.1\\lib\\net6.0\\Microsoft.IO.RecyclableMemoryStream.dll"
+      ],
+      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\microsoft.io.recyclablememorystream\\3.0.1"
     },
     {
       "Package": {
@@ -7981,19 +8018,6 @@
     },
     {
       "Package": {
-        "Id": "NPOI",
-        "Version": "2.5.6"
-      },
-      "Assemblies": [
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\npoi\\2.5.6\\lib\\netstandard2.1\\NPOI.OOXML.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\npoi\\2.5.6\\lib\\netstandard2.1\\NPOI.OpenXml4Net.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\npoi\\2.5.6\\lib\\netstandard2.1\\NPOI.OpenXmlFormats.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\npoi\\2.5.6\\lib\\netstandard2.1\\NPOI.dll"
-      ],
-      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\npoi\\2.5.6"
-    },
-    {
-      "Package": {
         "Id": "NTextCat",
         "Version": "0.3.65"
       },
@@ -8024,16 +8048,6 @@
     },
     {
       "Package": {
-        "Id": "Portable.BouncyCastle",
-        "Version": "1.8.9"
-      },
-      "Assemblies": [
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\portable.bouncycastle\\1.8.9\\lib\\netstandard2.0\\BouncyCastle.Crypto.dll"
-      ],
-      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\portable.bouncycastle\\1.8.9"
-    },
-    {
-      "Package": {
         "Id": "RadCommons.core",
         "Version": "2.0.1"
       },
@@ -8041,6 +8055,16 @@
         "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\radcommons.core\\2.0.1\\lib\\netstandard2.0\\net.adamec.lib.common.core.dll"
       ],
       "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\radcommons.core\\2.0.1"
+    },
+    {
+      "Package": {
+        "Id": "RBush.Signed",
+        "Version": "4.0.0"
+      },
+      "Assemblies": [
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\rbush.signed\\4.0.0\\lib\\net8.0\\RBush.dll"
+      ],
+      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\rbush.signed\\4.0.0"
     },
     {
       "Package": {
@@ -8513,22 +8537,22 @@
     {
       "Package": {
         "Id": "SixLabors.Fonts",
-        "Version": "1.0.0-beta18"
+        "Version": "1.0.0"
       },
       "Assemblies": [
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\sixlabors.fonts\\1.0.0-beta18\\lib\\netcoreapp3.1\\SixLabors.Fonts.dll"
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\sixlabors.fonts\\1.0.0\\lib\\netcoreapp3.1\\SixLabors.Fonts.dll"
       ],
-      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\sixlabors.fonts\\1.0.0-beta18"
+      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\sixlabors.fonts\\1.0.0"
     },
     {
       "Package": {
         "Id": "System.Activities.ViewModels",
-        "Version": "1.20260609.1"
+        "Version": "1.20261110.3"
       },
       "Assemblies": [
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.activities.viewmodels\\1.20260609.1\\lib\\net6.0-windows7.0\\System.Activities.ViewModels.dll"
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.activities.viewmodels\\1.20261110.3\\lib\\net6.0-windows7.0\\System.Activities.ViewModels.dll"
       ],
-      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.activities.viewmodels\\1.20260609.1"
+      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\system.activities.viewmodels\\1.20261110.3"
     },
     {
       "Package": {
@@ -9748,12 +9772,12 @@
     {
       "Package": {
         "Id": "UiPath.CodedWorkflows",
-        "Version": "24.10.1"
+        "Version": "24.10.3"
       },
       "Assemblies": [
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.codedworkflows\\24.10.1\\lib\\net6.0-windows7.0\\UiPath.CodedWorkflows.dll"
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.codedworkflows\\24.10.3\\lib\\net6.0-windows7.0\\UiPath.CodedWorkflows.dll"
       ],
-      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.codedworkflows\\24.10.1"
+      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.codedworkflows\\24.10.3"
     },
     {
       "Package": {
@@ -9866,17 +9890,17 @@
     {
       "Package": {
         "Id": "UiPath.Excel.Activities",
-        "Version": "2.24.3"
+        "Version": "3.8.1"
       },
       "Assemblies": [
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.excel.activities\\2.24.3\\lib\\net6.0-windows7.0\\UiPath.Excel.Activities.API.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.excel.activities\\2.24.3\\lib\\net6.0-windows7.0\\UiPath.Excel.Activities.Design.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.excel.activities\\2.24.3\\lib\\net6.0-windows7.0\\UiPath.Excel.Activities.Package.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.excel.activities\\2.24.3\\lib\\net6.0-windows7.0\\UiPath.Excel.Activities.ViewModels.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.excel.activities\\2.24.3\\lib\\net6.0-windows7.0\\UiPath.Excel.Activities.dll",
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.excel.activities\\2.24.3\\lib\\net6.0-windows7.0\\UiPath.Excel.dll"
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.excel.activities\\3.8.1\\lib\\net6.0-windows7.0\\UiPath.Excel.Activities.API.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.excel.activities\\3.8.1\\lib\\net6.0-windows7.0\\UiPath.Excel.Activities.Design.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.excel.activities\\3.8.1\\lib\\net6.0-windows7.0\\UiPath.Excel.Activities.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.excel.activities\\3.8.1\\lib\\net6.0-windows7.0\\UiPath.Excel.Activities.Package.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.excel.activities\\3.8.1\\lib\\net6.0-windows7.0\\UiPath.Excel.Activities.ViewModels.dll",
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.excel.activities\\3.8.1\\lib\\net6.0-windows7.0\\UiPath.Excel.dll"
       ],
-      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.excel.activities\\2.24.3"
+      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.excel.activities\\3.8.1"
     },
     {
       "Package": {
@@ -9971,6 +9995,16 @@
     },
     {
       "Package": {
+        "Id": "UiPath.NPOI",
+        "Version": "2.8.1"
+      },
+      "Assemblies": [
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.npoi\\2.8.1\\lib\\net8.0\\UiPath.NPOI.Core.dll"
+      ],
+      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.npoi\\2.8.1"
+    },
+    {
+      "Package": {
         "Id": "UiPath.OCR.Activities",
         "Version": "4.3.0"
       },
@@ -10020,12 +10054,12 @@
     {
       "Package": {
         "Id": "UiPath.Platform",
-        "Version": "26.7.0"
+        "Version": "26.9.0"
       },
       "Assemblies": [
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.platform\\26.7.0\\lib\\net6.0-windows7.0\\UiPath.Platform.dll"
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.platform\\26.9.0\\lib\\net6.0-windows7.0\\UiPath.Platform.dll"
       ],
-      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.platform\\26.7.0"
+      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\uipath.platform\\26.9.0"
     },
     {
       "Package": {
@@ -10196,13 +10230,13 @@
     },
     {
       "Package": {
-        "Id": "XLParser",
-        "Version": "1.5.2"
+        "Id": "ZString",
+        "Version": "2.6.0"
       },
       "Assemblies": [
-        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\xlparser\\1.5.2\\lib\\netstandard1.6\\XLParser.dll"
+        "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\zstring\\2.6.0\\lib\\net7.0\\ZString.dll"
       ],
-      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\xlparser\\1.5.2"
+      "Path": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\zstring\\2.6.0"
     }
   ]
 }

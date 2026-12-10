@@ -8,7 +8,7 @@
     "eCams.Web.Activities": "[1.0.108]",
     "SystemExceptionEmail": "[1.0.4]",
     "UiPath.DocumentUnderstanding.ML.Activities": "[2.3.0]",
-    "UiPath.Excel.Activities": "[2.24.3]",
+    "UiPath.Excel.Activities": "[3.8.1]",
     "UiPath.IntelligentOCR.Activities": "[7.3.1]",
     "UiPath.System.Activities": "[26.8.0]",
     "UiPath.Testing.Activities": "[24.10.3]",

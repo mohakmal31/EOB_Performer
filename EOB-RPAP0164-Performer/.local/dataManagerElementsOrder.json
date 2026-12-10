@@ -12,6 +12,23 @@
       "Path": "Main-ActionCenter.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
+        "hitlClassJobData&Sequence_HITLClassRejection",
+        "hitlClassEmailSubject&Sequence_HITLClassRejection",
+        "hitlClassEmailBody&Sequence_HITLClassRejection",
+        "hitlClassEmailRecipients&Sequence_HITLClassRejection",
+        "hitlClassEmailStatus&Sequence_HITLClassRejection",
+        "hitlClassEmailStatusMessage&Sequence_HITLClassRejection",
+        "hitlExtJobData&Sequence_59",
+        "hitlExtEmailSubject&Sequence_59",
+        "hitlExtEmailBody&Sequence_59",
+        "hitlExtEmailRecipients&Sequence_59",
+        "hitlExtEmailStatus&Sequence_59",
+        "hitlExtEmailStatusMessage&Sequence_59",
+        "jobData&Sequence_128",
+        "subjectLine&Sequence_129",
+        "emailBody&Sequence_129",
+        "impactMessage&Sequence_129",
+        "toAddresses&Sequence_129",
         "config&Sequence_9",
         "maxAttempts&Sequence_9",
         "retryInterval&Sequence_9",
@@ -461,6 +478,32 @@
         "in_Config",
         "in_MaxAttempts",
         "in_RetryInterval"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Main-Attended.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "config&Sequence_9",
+        "maxAttempts&Sequence_9",
+        "retryInterval&Sequence_9",
+        "TransactionItem&Sequence_9",
+        "docTaxonomy&Flowchart_10",
+        "docText&Flowchart_10",
+        "dom&Flowchart_10",
+        "classificationResultsArray&Flowchart_10",
+        "classificationSuccessFlag&Flowchart_10",
+        "validatedClassificationResults&Sequence_51",
+        "currentPageRange&TryCatch_6",
+        "extractionResults&TryCatch_6",
+        "extractionSuccessFlag&Flowchart_13",
+        "validatedExtractionResults&Sequence_65"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_TargetFile",
+        "in_UseQueue"
       ],
       "ConstantsSectionElementsOrder": [],
       "AddedNamespaces": null

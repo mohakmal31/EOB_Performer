@@ -94,30 +94,40 @@
           }
         }
       },
-      "ClosedXML/0.100.3": {
+      "ClosedXML/0.105.1": {
         "type": "package",
         "dependencies": {
-          "DocumentFormat.OpenXml": "2.16.0",
+          "ClosedXML.Parser": "2.0.0",
+          "DocumentFormat.OpenXml": "[3.1.1, 4.0.0)",
           "ExcelNumberFormat": "1.1.0",
-          "Microsoft.CSharp": "4.7.0",
-          "SixLabors.Fonts": "1.0.0-beta18",
-          "System.Buffers": "4.5.1",
-          "System.IO.Packaging": "6.0.0",
-          "System.Memory": "4.5.4",
-          "XLParser": "1.5.2"
+          "RBush.Signed": "4.0.0",
+          "SixLabors.Fonts": "[1.0.0, 3.0.0)"
         },
         "compile": {
-          "lib/netstandard2.0/_._": {
+          "lib/netstandard2.1/_._": {
+            "related": ".pdb;.xml"
+          }
+        },
+        "runtime": {
+          "lib/netstandard2.1/ClosedXML.dll": {
+            "related": ".pdb;.xml"
+          }
+        }
+      },
+      "ClosedXML.Parser/2.0.0": {
+        "type": "package",
+        "compile": {
+          "lib/netstandard2.1/_._": {
             "related": ".xml"
           }
         },
         "runtime": {
-          "lib/netstandard2.0/ClosedXML.dll": {
+          "lib/netstandard2.1/ClosedXML.Parser.dll": {
             "related": ".xml"
           }
         }
       },
-      "CsvHelper/33.0.1": {
+      "CsvHelper/33.1.0": {
         "type": "package",
         "compile": {
           "lib/net8.0/_._": {
@@ -174,18 +184,34 @@
           "lib/netstandard2.0/DiffMatchPatch.dll": {}
         }
       },
-      "DocumentFormat.OpenXml/2.16.0": {
+      "DocumentFormat.OpenXml/3.5.1": {
         "type": "package",
         "dependencies": {
-          "System.IO.Packaging": "4.7.0"
+          "DocumentFormat.OpenXml.Framework": "3.5.1"
         },
         "compile": {
-          "lib/netstandard2.0/_._": {
+          "lib/net8.0/_._": {
             "related": ".xml"
           }
         },
         "runtime": {
-          "lib/netstandard2.0/DocumentFormat.OpenXml.dll": {
+          "lib/net8.0/DocumentFormat.OpenXml.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "DocumentFormat.OpenXml.Framework/3.5.1": {
+        "type": "package",
+        "dependencies": {
+          "System.IO.Packaging": "8.0.1"
+        },
+        "compile": {
+          "lib/net8.0/_._": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/DocumentFormat.OpenXml.Framework.dll": {
             "related": ".xml"
           }
         }
@@ -273,6 +299,19 @@
           }
         }
       },
+      "Enums.NET/5.0.0": {
+        "type": "package",
+        "compile": {
+          "lib/net7.0/_._": {
+            "related": ".pdb;.xml"
+          }
+        },
+        "runtime": {
+          "lib/net7.0/Enums.NET.dll": {
+            "related": ".pdb;.xml"
+          }
+        }
+      },
       "ExcelNumberFormat/1.1.0": {
         "type": "package",
         "compile": {
@@ -282,6 +321,19 @@
         },
         "runtime": {
           "lib/netstandard2.0/ExcelNumberFormat.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "ExtendedNumerics.BigDecimal/2025.1001.2.129": {
+        "type": "package",
+        "compile": {
+          "lib/net8.0/_._": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/ExtendedNumerics.BigDecimal.dll": {
             "related": ".xml"
           }
         }
@@ -467,23 +519,6 @@
           }
         }
       },
-      "Irony.NetCore/1.0.11": {
-        "type": "package",
-        "dependencies": {
-          "NETStandard.Library": "1.6.1",
-          "System.Reflection": "4.3.0",
-          "System.Reflection.Emit.Lightweight": "4.3.0",
-          "System.Reflection.Extensions": "4.3.0",
-          "System.Reflection.TypeExtensions": "4.3.0",
-          "System.Runtime.Numerics": "4.3.0"
-        },
-        "compile": {
-          "lib/netstandard1.6/_._": {}
-        },
-        "runtime": {
-          "lib/netstandard1.6/Irony.dll": {}
-        }
-      },
       "Json.More.Net/2.0.2": {
         "type": "package",
         "compile": {
@@ -568,6 +603,19 @@
         },
         "runtime": {
           "lib/net6.0/Markdig.Signed.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "MathNet.Numerics.Signed/5.0.0": {
+        "type": "package",
+        "compile": {
+          "lib/net6.0/_._": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net6.0/MathNet.Numerics.dll": {
             "related": ".xml"
           }
         }
@@ -1355,6 +1403,19 @@
           }
         }
       },
+      "Microsoft.IO.RecyclableMemoryStream/3.0.1": {
+        "type": "package",
+        "compile": {
+          "lib/net6.0/_._": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net6.0/Microsoft.IO.RecyclableMemoryStream.dll": {
+            "related": ".xml"
+          }
+        }
+      },
       "Microsoft.Management.Infrastructure/3.0.0": {
         "type": "package",
         "dependencies": {
@@ -2128,34 +2189,6 @@
           }
         }
       },
-      "NPOI/2.5.6": {
-        "type": "package",
-        "dependencies": {
-          "Portable.BouncyCastle": "1.8.9",
-          "SharpZipLib": "1.3.3",
-          "System.Configuration.ConfigurationManager": "4.5.0",
-          "System.Drawing.Common": "4.5.0"
-        },
-        "compile": {
-          "lib/netstandard2.1/_._": {
-            "related": ".OOXML.pdb;.OOXML.xml;.OpenXml4Net.pdb;.OpenXmlFormats.pdb;.pdb;.xml"
-          }
-        },
-        "runtime": {
-          "lib/netstandard2.1/NPOI.OOXML.dll": {
-            "related": ".pdb;.xml"
-          },
-          "lib/netstandard2.1/NPOI.OpenXml4Net.dll": {
-            "related": ".pdb"
-          },
-          "lib/netstandard2.1/NPOI.OpenXmlFormats.dll": {
-            "related": ".pdb"
-          },
-          "lib/netstandard2.1/NPOI.dll": {
-            "related": ".OOXML.pdb;.OOXML.xml;.OpenXml4Net.pdb;.OpenXmlFormats.pdb;.pdb;.xml"
-          }
-        }
-      },
       "NTextCat/0.3.65": {
         "type": "package",
         "compile": {
@@ -2198,19 +2231,6 @@
           }
         }
       },
-      "Portable.BouncyCastle/1.8.9": {
-        "type": "package",
-        "compile": {
-          "lib/netstandard2.0/_._": {
-            "related": ".xml"
-          }
-        },
-        "runtime": {
-          "lib/netstandard2.0/BouncyCastle.Crypto.dll": {
-            "related": ".xml"
-          }
-        }
-      },
       "RadCommons.core/2.0.1": {
         "type": "package",
         "dependencies": {
@@ -2222,6 +2242,19 @@
         },
         "runtime": {
           "lib/netstandard2.0/net.adamec.lib.common.core.dll": {}
+        }
+      },
+      "RBush.Signed/4.0.0": {
+        "type": "package",
+        "compile": {
+          "lib/net8.0/_._": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/RBush.dll": {
+            "related": ".xml"
+          }
         }
       },
       "runtime.debian.8-x64.runtime.native.System.Security.Cryptography.OpenSsl/4.3.2": {
@@ -2498,7 +2531,7 @@
           }
         }
       },
-      "SixLabors.Fonts/1.0.0-beta18": {
+      "SixLabors.Fonts/1.0.0": {
         "type": "package",
         "compile": {
           "lib/netcoreapp3.1/_._": {
@@ -2511,7 +2544,7 @@
           }
         }
       },
-      "System.Activities.ViewModels/1.20260609.1": {
+      "System.Activities.ViewModels/1.20261110.3": {
         "type": "package",
         "compile": {
           "lib/net6.0-windows7.0/_._": {}
@@ -4961,7 +4994,7 @@
           }
         }
       },
-      "UiPath.CodedWorkflows/24.10.1": {
+      "UiPath.CodedWorkflows/24.10.3": {
         "type": "package",
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection": "6.0.0",
@@ -5320,23 +5353,22 @@
           "lib/net8.0-windows7.0/UiPath.ErrorInfo.dll": {}
         }
       },
-      "UiPath.Excel.Activities/2.24.3": {
+      "UiPath.Excel.Activities/3.8.1": {
         "type": "package",
         "dependencies": {
-          "ClosedXML": "0.100.3",
-          "CsvHelper": "15.0.5",
-          "DocumentFormat.OpenXml": "2.16.0",
-          "NPOI": "2.5.6",
-          "SharpZipLib": "1.4.2",
+          "ClosedXML": "0.105.1",
+          "CsvHelper": "33.1.0",
+          "DocumentFormat.OpenXml": "3.5.1",
+          "System.Activities.ViewModels": "1.20261110.3",
           "System.Drawing.Common": "6.0.0",
-          "System.Formats.Asn1": "6.0.1",
           "System.Net.Http": "4.3.4",
-          "System.Text.Encoding.CodePages": "6.0.0",
+          "System.Text.Encoding.CodePages": "8.0.0",
           "System.Text.RegularExpressions": "4.3.1",
-          "UiPath.CodedWorkflows": "24.10.1",
+          "UiPath.CodedWorkflows": "24.10.3",
+          "UiPath.NPOI": "2.8.1",
           "UiPath.OfficeLibs": "1.0.0",
-          "UiPath.Platform": "24.10.3",
-          "UiPath.Telemetry.Client": "2.1.3"
+          "UiPath.Platform": "26.9.0",
+          "UiPath.Telemetry.Client": "2.12.0"
         },
         "compile": {
           "lib/net6.0-windows7.0/_._": {
@@ -5430,6 +5462,15 @@
           "lib/net6.0-windows7.0/pt/UiPath.Excel.resources.dll": {
             "locale": "pt"
           },
+          "lib/net6.0-windows7.0/ro/UiPath.Excel.Activities.Design.resources.dll": {
+            "locale": "ro"
+          },
+          "lib/net6.0-windows7.0/ro/UiPath.Excel.Activities.resources.dll": {
+            "locale": "ro"
+          },
+          "lib/net6.0-windows7.0/ro/UiPath.Excel.resources.dll": {
+            "locale": "ro"
+          },
           "lib/net6.0-windows7.0/ru/UiPath.Excel.Activities.Design.resources.dll": {
             "locale": "ru"
           },
@@ -5465,6 +5506,15 @@
           },
           "lib/net6.0-windows7.0/zh-TW/UiPath.Excel.resources.dll": {
             "locale": "zh-TW"
+          },
+          "lib/net6.0-windows7.0/zu/UiPath.Excel.Activities.Design.resources.dll": {
+            "locale": "zu"
+          },
+          "lib/net6.0-windows7.0/zu/UiPath.Excel.Activities.resources.dll": {
+            "locale": "zu"
+          },
+          "lib/net6.0-windows7.0/zu/UiPath.Excel.resources.dll": {
+            "locale": "zu"
           }
         }
       },
@@ -6645,6 +6695,26 @@
           }
         }
       },
+      "UiPath.NPOI/2.8.1": {
+        "type": "package",
+        "dependencies": {
+          "Enums.NET": "5.0.0",
+          "ExtendedNumerics.BigDecimal": "2025.1001.2.129",
+          "MathNet.Numerics.Signed": "5.0.0",
+          "Microsoft.IO.RecyclableMemoryStream": "3.0.1",
+          "ZString": "2.6.0"
+        },
+        "compile": {
+          "lib/net8.0/_._": {
+            "related": ".pdb;.xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/UiPath.NPOI.Core.dll": {
+            "related": ".pdb;.xml"
+          }
+        }
+      },
       "UiPath.OCR.Activities/4.3.0": {
         "type": "package",
         "dependencies": {
@@ -6808,7 +6878,7 @@
           "lib/netstandard2.0/UiPath.OpenTelemetry.Contracts.dll": {}
         }
       },
-      "UiPath.Platform/26.7.0": {
+      "UiPath.Platform/26.9.0": {
         "type": "package",
         "dependencies": {
           "Newtonsoft.Json": "13.0.3",
@@ -7778,17 +7848,17 @@
           }
         }
       },
-      "XLParser/1.5.2": {
+      "ZString/2.6.0": {
         "type": "package",
-        "dependencies": {
-          "Irony.NetCore": "1.0.11",
-          "NETStandard.Library": "1.6.1"
-        },
         "compile": {
-          "lib/netstandard1.6/_._": {}
+          "lib/net7.0/_._": {
+            "related": ".xml"
+          }
         },
         "runtime": {
-          "lib/netstandard1.6/XLParser.dll": {}
+          "lib/net7.0/ZString.dll": {
+            "related": ".xml"
+          }
         }
       }
     },
@@ -7885,30 +7955,40 @@
           }
         }
       },
-      "ClosedXML/0.100.3": {
+      "ClosedXML/0.105.1": {
         "type": "package",
         "dependencies": {
-          "DocumentFormat.OpenXml": "2.16.0",
+          "ClosedXML.Parser": "2.0.0",
+          "DocumentFormat.OpenXml": "[3.1.1, 4.0.0)",
           "ExcelNumberFormat": "1.1.0",
-          "Microsoft.CSharp": "4.7.0",
-          "SixLabors.Fonts": "1.0.0-beta18",
-          "System.Buffers": "4.5.1",
-          "System.IO.Packaging": "6.0.0",
-          "System.Memory": "4.5.4",
-          "XLParser": "1.5.2"
+          "RBush.Signed": "4.0.0",
+          "SixLabors.Fonts": "[1.0.0, 3.0.0)"
         },
         "compile": {
-          "lib/netstandard2.0/_._": {
+          "lib/netstandard2.1/_._": {
+            "related": ".pdb;.xml"
+          }
+        },
+        "runtime": {
+          "lib/netstandard2.1/ClosedXML.dll": {
+            "related": ".pdb;.xml"
+          }
+        }
+      },
+      "ClosedXML.Parser/2.0.0": {
+        "type": "package",
+        "compile": {
+          "lib/netstandard2.1/_._": {
             "related": ".xml"
           }
         },
         "runtime": {
-          "lib/netstandard2.0/ClosedXML.dll": {
+          "lib/netstandard2.1/ClosedXML.Parser.dll": {
             "related": ".xml"
           }
         }
       },
-      "CsvHelper/33.0.1": {
+      "CsvHelper/33.1.0": {
         "type": "package",
         "compile": {
           "lib/net8.0/_._": {
@@ -7965,18 +8045,34 @@
           "lib/netstandard2.0/DiffMatchPatch.dll": {}
         }
       },
-      "DocumentFormat.OpenXml/2.16.0": {
+      "DocumentFormat.OpenXml/3.5.1": {
         "type": "package",
         "dependencies": {
-          "System.IO.Packaging": "4.7.0"
+          "DocumentFormat.OpenXml.Framework": "3.5.1"
         },
         "compile": {
-          "lib/netstandard2.0/_._": {
+          "lib/net8.0/_._": {
             "related": ".xml"
           }
         },
         "runtime": {
-          "lib/netstandard2.0/DocumentFormat.OpenXml.dll": {
+          "lib/net8.0/DocumentFormat.OpenXml.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "DocumentFormat.OpenXml.Framework/3.5.1": {
+        "type": "package",
+        "dependencies": {
+          "System.IO.Packaging": "8.0.1"
+        },
+        "compile": {
+          "lib/net8.0/_._": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/DocumentFormat.OpenXml.Framework.dll": {
             "related": ".xml"
           }
         }
@@ -8064,6 +8160,19 @@
           }
         }
       },
+      "Enums.NET/5.0.0": {
+        "type": "package",
+        "compile": {
+          "lib/net7.0/_._": {
+            "related": ".pdb;.xml"
+          }
+        },
+        "runtime": {
+          "lib/net7.0/Enums.NET.dll": {
+            "related": ".pdb;.xml"
+          }
+        }
+      },
       "ExcelNumberFormat/1.1.0": {
         "type": "package",
         "compile": {
@@ -8073,6 +8182,19 @@
         },
         "runtime": {
           "lib/netstandard2.0/ExcelNumberFormat.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "ExtendedNumerics.BigDecimal/2025.1001.2.129": {
+        "type": "package",
+        "compile": {
+          "lib/net8.0/_._": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/ExtendedNumerics.BigDecimal.dll": {
             "related": ".xml"
           }
         }
@@ -8258,23 +8380,6 @@
           }
         }
       },
-      "Irony.NetCore/1.0.11": {
-        "type": "package",
-        "dependencies": {
-          "NETStandard.Library": "1.6.1",
-          "System.Reflection": "4.3.0",
-          "System.Reflection.Emit.Lightweight": "4.3.0",
-          "System.Reflection.Extensions": "4.3.0",
-          "System.Reflection.TypeExtensions": "4.3.0",
-          "System.Runtime.Numerics": "4.3.0"
-        },
-        "compile": {
-          "lib/netstandard1.6/_._": {}
-        },
-        "runtime": {
-          "lib/netstandard1.6/Irony.dll": {}
-        }
-      },
       "Json.More.Net/2.0.2": {
         "type": "package",
         "compile": {
@@ -8359,6 +8464,19 @@
         },
         "runtime": {
           "lib/net6.0/Markdig.Signed.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "MathNet.Numerics.Signed/5.0.0": {
+        "type": "package",
+        "compile": {
+          "lib/net6.0/_._": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net6.0/MathNet.Numerics.dll": {
             "related": ".xml"
           }
         }
@@ -9143,6 +9261,19 @@
           }
         }
       },
+      "Microsoft.IO.RecyclableMemoryStream/3.0.1": {
+        "type": "package",
+        "compile": {
+          "lib/net6.0/_._": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net6.0/Microsoft.IO.RecyclableMemoryStream.dll": {
+            "related": ".xml"
+          }
+        }
+      },
       "Microsoft.Management.Infrastructure/3.0.0": {
         "type": "package",
         "dependencies": {
@@ -9811,34 +9942,6 @@
           }
         }
       },
-      "NPOI/2.5.6": {
-        "type": "package",
-        "dependencies": {
-          "Portable.BouncyCastle": "1.8.9",
-          "SharpZipLib": "1.3.3",
-          "System.Configuration.ConfigurationManager": "4.5.0",
-          "System.Drawing.Common": "4.5.0"
-        },
-        "compile": {
-          "lib/netstandard2.1/_._": {
-            "related": ".OOXML.pdb;.OOXML.xml;.OpenXml4Net.pdb;.OpenXmlFormats.pdb;.pdb;.xml"
-          }
-        },
-        "runtime": {
-          "lib/netstandard2.1/NPOI.OOXML.dll": {
-            "related": ".pdb;.xml"
-          },
-          "lib/netstandard2.1/NPOI.OpenXml4Net.dll": {
-            "related": ".pdb"
-          },
-          "lib/netstandard2.1/NPOI.OpenXmlFormats.dll": {
-            "related": ".pdb"
-          },
-          "lib/netstandard2.1/NPOI.dll": {
-            "related": ".OOXML.pdb;.OOXML.xml;.OpenXml4Net.pdb;.OpenXmlFormats.pdb;.pdb;.xml"
-          }
-        }
-      },
       "NTextCat/0.3.65": {
         "type": "package",
         "compile": {
@@ -9881,19 +9984,6 @@
           }
         }
       },
-      "Portable.BouncyCastle/1.8.9": {
-        "type": "package",
-        "compile": {
-          "lib/netstandard2.0/_._": {
-            "related": ".xml"
-          }
-        },
-        "runtime": {
-          "lib/netstandard2.0/BouncyCastle.Crypto.dll": {
-            "related": ".xml"
-          }
-        }
-      },
       "RadCommons.core/2.0.1": {
         "type": "package",
         "dependencies": {
@@ -9905,6 +9995,19 @@
         },
         "runtime": {
           "lib/netstandard2.0/net.adamec.lib.common.core.dll": {}
+        }
+      },
+      "RBush.Signed/4.0.0": {
+        "type": "package",
+        "compile": {
+          "lib/net8.0/_._": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/RBush.dll": {
+            "related": ".xml"
+          }
         }
       },
       "runtime.any.System.Collections/4.3.0": {
@@ -10359,7 +10462,7 @@
           }
         }
       },
-      "SixLabors.Fonts/1.0.0-beta18": {
+      "SixLabors.Fonts/1.0.0": {
         "type": "package",
         "compile": {
           "lib/netcoreapp3.1/_._": {
@@ -10372,7 +10475,7 @@
           }
         }
       },
-      "System.Activities.ViewModels/1.20260609.1": {
+      "System.Activities.ViewModels/1.20261110.3": {
         "type": "package",
         "compile": {
           "lib/net6.0-windows7.0/_._": {}
@@ -12628,7 +12731,7 @@
           }
         }
       },
-      "UiPath.CodedWorkflows/24.10.1": {
+      "UiPath.CodedWorkflows/24.10.3": {
         "type": "package",
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection": "6.0.0",
@@ -12987,23 +13090,22 @@
           "lib/net8.0-windows7.0/UiPath.ErrorInfo.dll": {}
         }
       },
-      "UiPath.Excel.Activities/2.24.3": {
+      "UiPath.Excel.Activities/3.8.1": {
         "type": "package",
         "dependencies": {
-          "ClosedXML": "0.100.3",
-          "CsvHelper": "15.0.5",
-          "DocumentFormat.OpenXml": "2.16.0",
-          "NPOI": "2.5.6",
-          "SharpZipLib": "1.4.2",
+          "ClosedXML": "0.105.1",
+          "CsvHelper": "33.1.0",
+          "DocumentFormat.OpenXml": "3.5.1",
+          "System.Activities.ViewModels": "1.20261110.3",
           "System.Drawing.Common": "6.0.0",
-          "System.Formats.Asn1": "6.0.1",
           "System.Net.Http": "4.3.4",
-          "System.Text.Encoding.CodePages": "6.0.0",
+          "System.Text.Encoding.CodePages": "8.0.0",
           "System.Text.RegularExpressions": "4.3.1",
-          "UiPath.CodedWorkflows": "24.10.1",
+          "UiPath.CodedWorkflows": "24.10.3",
+          "UiPath.NPOI": "2.8.1",
           "UiPath.OfficeLibs": "1.0.0",
-          "UiPath.Platform": "24.10.3",
-          "UiPath.Telemetry.Client": "2.1.3"
+          "UiPath.Platform": "26.9.0",
+          "UiPath.Telemetry.Client": "2.12.0"
         },
         "compile": {
           "lib/net6.0-windows7.0/_._": {
@@ -13097,6 +13199,15 @@
           "lib/net6.0-windows7.0/pt/UiPath.Excel.resources.dll": {
             "locale": "pt"
           },
+          "lib/net6.0-windows7.0/ro/UiPath.Excel.Activities.Design.resources.dll": {
+            "locale": "ro"
+          },
+          "lib/net6.0-windows7.0/ro/UiPath.Excel.Activities.resources.dll": {
+            "locale": "ro"
+          },
+          "lib/net6.0-windows7.0/ro/UiPath.Excel.resources.dll": {
+            "locale": "ro"
+          },
           "lib/net6.0-windows7.0/ru/UiPath.Excel.Activities.Design.resources.dll": {
             "locale": "ru"
           },
@@ -13132,6 +13243,15 @@
           },
           "lib/net6.0-windows7.0/zh-TW/UiPath.Excel.resources.dll": {
             "locale": "zh-TW"
+          },
+          "lib/net6.0-windows7.0/zu/UiPath.Excel.Activities.Design.resources.dll": {
+            "locale": "zu"
+          },
+          "lib/net6.0-windows7.0/zu/UiPath.Excel.Activities.resources.dll": {
+            "locale": "zu"
+          },
+          "lib/net6.0-windows7.0/zu/UiPath.Excel.resources.dll": {
+            "locale": "zu"
           }
         }
       },
@@ -14312,6 +14432,26 @@
           }
         }
       },
+      "UiPath.NPOI/2.8.1": {
+        "type": "package",
+        "dependencies": {
+          "Enums.NET": "5.0.0",
+          "ExtendedNumerics.BigDecimal": "2025.1001.2.129",
+          "MathNet.Numerics.Signed": "5.0.0",
+          "Microsoft.IO.RecyclableMemoryStream": "3.0.1",
+          "ZString": "2.6.0"
+        },
+        "compile": {
+          "lib/net8.0/_._": {
+            "related": ".pdb;.xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/UiPath.NPOI.Core.dll": {
+            "related": ".pdb;.xml"
+          }
+        }
+      },
       "UiPath.OCR.Activities/4.3.0": {
         "type": "package",
         "dependencies": {
@@ -14475,7 +14615,7 @@
           "lib/netstandard2.0/UiPath.OpenTelemetry.Contracts.dll": {}
         }
       },
-      "UiPath.Platform/26.7.0": {
+      "UiPath.Platform/26.9.0": {
         "type": "package",
         "dependencies": {
           "Newtonsoft.Json": "13.0.3",
@@ -15445,17 +15585,17 @@
           }
         }
       },
-      "XLParser/1.5.2": {
+      "ZString/2.6.0": {
         "type": "package",
-        "dependencies": {
-          "Irony.NetCore": "1.0.11",
-          "NETStandard.Library": "1.6.1"
-        },
         "compile": {
-          "lib/netstandard1.6/_._": {}
+          "lib/net7.0/_._": {
+            "related": ".xml"
+          }
         },
         "runtime": {
-          "lib/netstandard1.6/XLParser.dll": {}
+          "lib/net7.0/ZString.dll": {
+            "related": ".xml"
+          }
         }
       }
     }
@@ -15569,29 +15709,49 @@
         "packageIcon.png"
       ]
     },
-    "ClosedXML/0.100.3": {
-      "sha512": "yvEK5ga48mSalPknChOh5hppZixBY5tDkHN7V6WybLjLBBoHvRqm0Vi23XdIaDu9St2rLGJ9/vmgvdCyMPPAsA==",
+    "ClosedXML/0.105.1": {
+      "sha512": "X1ruIP9h2FBEK7jmO0peq3s6/Zqt5ve5a9f9kn6WUjdsUWvGbQlqxuGLz822xuFLlmnSeAfWFTGeX/tZlmAt+g==",
       "type": "package",
-      "path": "closedxml/0.100.3",
+      "path": "closedxml/0.105.1",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
-        "closedxml.0.100.3.nupkg.sha512",
+        "closedxml.0.105.1.nupkg.sha512",
         "closedxml.nuspec",
         "lib/netstandard2.0/ClosedXML.dll",
+        "lib/netstandard2.0/ClosedXML.pdb",
         "lib/netstandard2.0/ClosedXML.xml",
+        "lib/netstandard2.1/ClosedXML.dll",
+        "lib/netstandard2.1/ClosedXML.pdb",
+        "lib/netstandard2.1/ClosedXML.xml",
         "nuget-logo.png"
       ]
     },
-    "CsvHelper/33.0.1": {
-      "sha512": "fev4lynklAU2A9GVMLtwarkwaanjSYB4wUqO2nOJX5hnzObORzUqVLe+bDYCUyIIRQM4o5Bsq3CcyJR89iMmEQ==",
+    "ClosedXML.Parser/2.0.0": {
+      "sha512": "ngTqjYreDYNytG1W5d3ewHsw0ukmmrgV7EKnS4/40rXoYZGt07jrBvo+N+GxT49rcageUMUiprV0jYT4nwVBHQ==",
       "type": "package",
-      "path": "csvhelper/33.0.1",
+      "path": "closedxml.parser/2.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "closedxml.parser.2.0.0.nupkg.sha512",
+        "closedxml.parser.nuspec",
+        "lib/netstandard2.0/ClosedXML.Parser.dll",
+        "lib/netstandard2.0/ClosedXML.Parser.xml",
+        "lib/netstandard2.1/ClosedXML.Parser.dll",
+        "lib/netstandard2.1/ClosedXML.Parser.xml"
+      ]
+    },
+    "CsvHelper/33.1.0": {
+      "sha512": "kqfTOZGrn7NarNeXgjh86JcpTHUoeQDMB8t9NVa/ZtlSYiV1rxfRnQ49WaJsob4AiGrbK0XDzpyKkBwai4F8eg==",
+      "type": "package",
+      "path": "csvhelper/33.1.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "Icon.png",
-        "csvhelper.33.0.1.nupkg.sha512",
+        "csvhelper.33.1.0.nupkg.sha512",
         "csvhelper.nuspec",
         "lib/net462/CsvHelper.dll",
         "lib/net462/CsvHelper.xml",
@@ -15599,12 +15759,10 @@
         "lib/net47/CsvHelper.xml",
         "lib/net48/CsvHelper.dll",
         "lib/net48/CsvHelper.xml",
-        "lib/net6.0/CsvHelper.dll",
-        "lib/net6.0/CsvHelper.xml",
-        "lib/net7.0/CsvHelper.dll",
-        "lib/net7.0/CsvHelper.xml",
         "lib/net8.0/CsvHelper.dll",
         "lib/net8.0/CsvHelper.xml",
+        "lib/net9.0/CsvHelper.dll",
+        "lib/net9.0/CsvHelper.xml",
         "lib/netstandard2.0/CsvHelper.dll",
         "lib/netstandard2.0/CsvHelper.xml",
         "lib/netstandard2.1/CsvHelper.dll",
@@ -16045,26 +16203,56 @@
         "lib/netstandard2.0/DiffMatchPatch.dll"
       ]
     },
-    "DocumentFormat.OpenXml/2.16.0": {
-      "sha512": "RhpnDgyyx1KjZm98T3w3bSXFHG/7ZNUaVmz4NAUA+jmV3PcVNZeW87Y04CpBNLdDHEMSspirfo0B5kLRaoE97w==",
+    "DocumentFormat.OpenXml/3.5.1": {
+      "sha512": "zxdOf5VVCe/uNklbRhj8dVBzQGj3DoqkUuqOp9cAZVuN8mNYDjof1lvSQA2OQNr8Ptc9d7pbA7Azq/ReaI3FpA==",
       "type": "package",
-      "path": "documentformat.openxml/2.16.0",
+      "path": "documentformat.openxml/3.5.1",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
-        "documentformat.openxml.2.16.0.nupkg.sha512",
+        "README.md",
+        "documentformat.openxml.3.5.1.nupkg.sha512",
         "documentformat.openxml.nuspec",
         "icon.png",
+        "lib/net10.0/DocumentFormat.OpenXml.dll",
+        "lib/net10.0/DocumentFormat.OpenXml.xml",
         "lib/net35/DocumentFormat.OpenXml.dll",
         "lib/net35/DocumentFormat.OpenXml.xml",
         "lib/net40/DocumentFormat.OpenXml.dll",
         "lib/net40/DocumentFormat.OpenXml.xml",
         "lib/net46/DocumentFormat.OpenXml.dll",
         "lib/net46/DocumentFormat.OpenXml.xml",
-        "lib/netstandard1.3/DocumentFormat.OpenXml.dll",
-        "lib/netstandard1.3/DocumentFormat.OpenXml.xml",
+        "lib/net8.0/DocumentFormat.OpenXml.dll",
+        "lib/net8.0/DocumentFormat.OpenXml.xml",
         "lib/netstandard2.0/DocumentFormat.OpenXml.dll",
         "lib/netstandard2.0/DocumentFormat.OpenXml.xml"
+      ]
+    },
+    "DocumentFormat.OpenXml.Framework/3.5.1": {
+      "sha512": "U5txtc3ORno73xQx9Lf2gWzfaSZnZwKHfLkTAslhlew9lxe5XbUiCt0dY1fHeAf8yRqszUAe5i/+xLC9R/Xfsw==",
+      "type": "package",
+      "path": "documentformat.openxml.framework/3.5.1",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "documentformat.openxml.framework.3.5.1.nupkg.sha512",
+        "documentformat.openxml.framework.nuspec",
+        "icon.png",
+        "lib/net10.0/DocumentFormat.OpenXml.Framework.dll",
+        "lib/net10.0/DocumentFormat.OpenXml.Framework.xml",
+        "lib/net35/DocumentFormat.OpenXml.Framework.dll",
+        "lib/net35/DocumentFormat.OpenXml.Framework.xml",
+        "lib/net40/DocumentFormat.OpenXml.Framework.dll",
+        "lib/net40/DocumentFormat.OpenXml.Framework.xml",
+        "lib/net46/DocumentFormat.OpenXml.Framework.dll",
+        "lib/net46/DocumentFormat.OpenXml.Framework.xml",
+        "lib/net6.0/DocumentFormat.OpenXml.Framework.dll",
+        "lib/net6.0/DocumentFormat.OpenXml.Framework.xml",
+        "lib/net8.0/DocumentFormat.OpenXml.Framework.dll",
+        "lib/net8.0/DocumentFormat.OpenXml.Framework.xml",
+        "lib/netstandard2.0/DocumentFormat.OpenXml.Framework.dll",
+        "lib/netstandard2.0/DocumentFormat.OpenXml.Framework.xml"
       ]
     },
     "DynamicExpresso.Core/2.12.0": {
@@ -16446,6 +16634,32 @@
         "lib/net8.0-windows7.0/eCams Activities_Expressions_9817136.dll"
       ]
     },
+    "Enums.NET/5.0.0": {
+      "sha512": "NfGq1iLJZ15XZPgBhjk4Ns1XZ+beaGk6cog6B4LxcROdGoSMdgCJqYXF70P6VTd3dz/vFRY4h1u1lAMqW/DC2w==",
+      "type": "package",
+      "path": "enums.net/5.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "enums.net.5.0.0.nupkg.sha512",
+        "enums.net.nuspec",
+        "lib/net461/Enums.NET.dll",
+        "lib/net461/Enums.NET.pdb",
+        "lib/net461/Enums.NET.xml",
+        "lib/net7.0/Enums.NET.dll",
+        "lib/net7.0/Enums.NET.pdb",
+        "lib/net7.0/Enums.NET.xml",
+        "lib/netcoreapp3.0/Enums.NET.dll",
+        "lib/netcoreapp3.0/Enums.NET.pdb",
+        "lib/netcoreapp3.0/Enums.NET.xml",
+        "lib/netstandard2.0/Enums.NET.dll",
+        "lib/netstandard2.0/Enums.NET.pdb",
+        "lib/netstandard2.0/Enums.NET.xml",
+        "lib/netstandard2.1/Enums.NET.dll",
+        "lib/netstandard2.1/Enums.NET.pdb",
+        "lib/netstandard2.1/Enums.NET.xml"
+      ]
+    },
     "ExcelNumberFormat/1.1.0": {
       "sha512": "R3BVHPs9O+RkExbZYTGT0+9HLbi8ZrNij1Yziyw6znd3J7P3uoIR07uwTLGOogtz1p6+0sna66eBoXu7tBiVQA==",
       "type": "package",
@@ -16462,6 +16676,40 @@
         "lib/netstandard1.0/ExcelNumberFormat.xml",
         "lib/netstandard2.0/ExcelNumberFormat.dll",
         "lib/netstandard2.0/ExcelNumberFormat.xml"
+      ]
+    },
+    "ExtendedNumerics.BigDecimal/2025.1001.2.129": {
+      "sha512": "+woGT1lsBtwkntOpx2EZbdbySv0aWPefE0vrfvclxVdbi4oa2bbtphFPWgMiQe+kRCPICbfFJwp6w1DuR7Ge2Q==",
+      "type": "package",
+      "path": "extendednumerics.bigdecimal/2025.1001.2.129",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "extendednumerics.bigdecimal.2025.1001.2.129.nupkg.sha512",
+        "extendednumerics.bigdecimal.nuspec",
+        "lib/net45/ExtendedNumerics.BigDecimal.dll",
+        "lib/net45/ExtendedNumerics.BigDecimal.xml",
+        "lib/net46/ExtendedNumerics.BigDecimal.dll",
+        "lib/net46/ExtendedNumerics.BigDecimal.xml",
+        "lib/net472/ExtendedNumerics.BigDecimal.dll",
+        "lib/net472/ExtendedNumerics.BigDecimal.xml",
+        "lib/net48/ExtendedNumerics.BigDecimal.dll",
+        "lib/net48/ExtendedNumerics.BigDecimal.xml",
+        "lib/net5.0/ExtendedNumerics.BigDecimal.dll",
+        "lib/net5.0/ExtendedNumerics.BigDecimal.xml",
+        "lib/net6.0/ExtendedNumerics.BigDecimal.dll",
+        "lib/net6.0/ExtendedNumerics.BigDecimal.xml",
+        "lib/net7.0/ExtendedNumerics.BigDecimal.dll",
+        "lib/net7.0/ExtendedNumerics.BigDecimal.xml",
+        "lib/net8.0/ExtendedNumerics.BigDecimal.dll",
+        "lib/net8.0/ExtendedNumerics.BigDecimal.xml",
+        "lib/netcoreapp3.1/ExtendedNumerics.BigDecimal.dll",
+        "lib/netcoreapp3.1/ExtendedNumerics.BigDecimal.xml",
+        "lib/netstandard2.0/ExtendedNumerics.BigDecimal.dll",
+        "lib/netstandard2.0/ExtendedNumerics.BigDecimal.xml",
+        "lib/netstandard2.1/ExtendedNumerics.BigDecimal.dll",
+        "lib/netstandard2.1/ExtendedNumerics.BigDecimal.xml"
       ]
     },
     "FSharp.Core/4.7.1": {
@@ -16734,20 +16982,6 @@
         "logo.png"
       ]
     },
-    "Irony.NetCore/1.0.11": {
-      "sha512": "/2MCkqdhEjPiSTZKYXg6u9AO9o3m68biqcFHAnM28WdnrcZii2vYbmKPzT5ejByyV72FUlygOtHBMt8SLnUyNw==",
-      "type": "package",
-      "path": "irony.netcore/1.0.11",
-      "files": [
-        ".nupkg.metadata",
-        ".signature.p7s",
-        "irony.netcore.1.0.11.nupkg.sha512",
-        "irony.netcore.nuspec",
-        "lib/net452/Irony.dll",
-        "lib/net461/Irony.dll",
-        "lib/netstandard1.6/Irony.dll"
-      ]
-    },
     "Json.More.Net/2.0.2": {
       "sha512": "izscdjjk8EAHDBCjyz7V7n77SzkrSjh/hUGV6cyR6PlVdjYDh5ohc8yqvwSqJ9+6Uof8W6B24dIHlDKD+I1F8A==",
       "type": "package",
@@ -16884,6 +17118,28 @@
         "markdig.signed.0.33.0.nupkg.sha512",
         "markdig.signed.nuspec",
         "readme.md"
+      ]
+    },
+    "MathNet.Numerics.Signed/5.0.0": {
+      "sha512": "PSrHBVMf41SjbhlnpOMnoir8YgkyEJ6/nwxvjYpH+vJCexNcx2ms6zRww5yLVqLet1xLJgZ39swtKRTLhWdnAw==",
+      "type": "package",
+      "path": "mathnet.numerics.signed/5.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "icon.png",
+        "lib/net461/MathNet.Numerics.dll",
+        "lib/net461/MathNet.Numerics.xml",
+        "lib/net48/MathNet.Numerics.dll",
+        "lib/net48/MathNet.Numerics.xml",
+        "lib/net5.0/MathNet.Numerics.dll",
+        "lib/net5.0/MathNet.Numerics.xml",
+        "lib/net6.0/MathNet.Numerics.dll",
+        "lib/net6.0/MathNet.Numerics.xml",
+        "lib/netstandard2.0/MathNet.Numerics.dll",
+        "lib/netstandard2.0/MathNet.Numerics.xml",
+        "mathnet.numerics.signed.5.0.0.nupkg.sha512",
+        "mathnet.numerics.signed.nuspec"
       ]
     },
     "Microsoft.ApplicationInsights/2.23.0": {
@@ -18626,6 +18882,24 @@
         "microsoft.identitymodel.tokens.nuspec"
       ]
     },
+    "Microsoft.IO.RecyclableMemoryStream/3.0.1": {
+      "sha512": "s/s20YTVY9r9TPfTrN5g8zPF1YhwxyqO6PxUkrYTGI2B+OGPe9AdajWZrLhFqXIvqIW23fnUE4+ztrUWNU1+9g==",
+      "type": "package",
+      "path": "microsoft.io.recyclablememorystream/3.0.1",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "lib/net6.0/Microsoft.IO.RecyclableMemoryStream.dll",
+        "lib/net6.0/Microsoft.IO.RecyclableMemoryStream.xml",
+        "lib/netstandard2.0/Microsoft.IO.RecyclableMemoryStream.dll",
+        "lib/netstandard2.0/Microsoft.IO.RecyclableMemoryStream.xml",
+        "lib/netstandard2.1/Microsoft.IO.RecyclableMemoryStream.dll",
+        "lib/netstandard2.1/Microsoft.IO.RecyclableMemoryStream.xml",
+        "microsoft.io.recyclablememorystream.3.0.1.nupkg.sha512",
+        "microsoft.io.recyclablememorystream.nuspec"
+      ]
+    },
     "Microsoft.Management.Infrastructure/3.0.0": {
       "sha512": "cGZi0q5IujCTVYKo9h22Pw+UwfZDV82HXO8HTxMG2HqntPlT3Ls8jY6punLp4YzCypJNpfCAu2kae3TIyuAiJw==",
       "type": "package",
@@ -19691,54 +19965,6 @@
         "nlog.nuspec"
       ]
     },
-    "NPOI/2.5.6": {
-      "sha512": "xQfr09LZN3fr4rjSuV3li+WJUo2LiSg00IUtnomzrKO51zhhavyIgvbZ1f8c8zwHXvRbFc1JB4PNZpxqyxizWw==",
-      "type": "package",
-      "path": "npoi/2.5.6",
-      "files": [
-        ".nupkg.metadata",
-        ".signature.p7s",
-        "LICENSE",
-        "Read Me.txt",
-        "lib/net45/NPOI.OOXML.XML",
-        "lib/net45/NPOI.OOXML.dll",
-        "lib/net45/NPOI.OOXML.pdb",
-        "lib/net45/NPOI.OpenXml4Net.XML",
-        "lib/net45/NPOI.OpenXml4Net.dll",
-        "lib/net45/NPOI.OpenXml4Net.pdb",
-        "lib/net45/NPOI.OpenXmlFormats.dll",
-        "lib/net45/NPOI.OpenXmlFormats.pdb",
-        "lib/net45/NPOI.XML",
-        "lib/net45/NPOI.dll",
-        "lib/net45/NPOI.pdb",
-        "lib/netstandard2.0/NPOI.OOXML.dll",
-        "lib/netstandard2.0/NPOI.OOXML.pdb",
-        "lib/netstandard2.0/NPOI.OOXML.xml",
-        "lib/netstandard2.0/NPOI.OpenXml4Net.dll",
-        "lib/netstandard2.0/NPOI.OpenXml4Net.pdb",
-        "lib/netstandard2.0/NPOI.OpenXmlFormats.dll",
-        "lib/netstandard2.0/NPOI.OpenXmlFormats.pdb",
-        "lib/netstandard2.0/NPOI.dll",
-        "lib/netstandard2.0/NPOI.pdb",
-        "lib/netstandard2.0/NPOI.xml",
-        "lib/netstandard2.1/NPOI.OOXML.dll",
-        "lib/netstandard2.1/NPOI.OOXML.pdb",
-        "lib/netstandard2.1/NPOI.OOXML.xml",
-        "lib/netstandard2.1/NPOI.OpenXml4Net.dll",
-        "lib/netstandard2.1/NPOI.OpenXml4Net.pdb",
-        "lib/netstandard2.1/NPOI.OpenXmlFormats.dll",
-        "lib/netstandard2.1/NPOI.OpenXmlFormats.pdb",
-        "lib/netstandard2.1/NPOI.dll",
-        "lib/netstandard2.1/NPOI.pdb",
-        "lib/netstandard2.1/NPOI.xml",
-        "logo/120_120.jpg",
-        "logo/240_240.png",
-        "logo/32_32.jpg",
-        "logo/60_60.jpg",
-        "npoi.2.5.6.nupkg.sha512",
-        "npoi.nuspec"
-      ]
-    },
     "NTextCat/0.3.65": {
       "sha512": "Yc2mJwJJPf5rEmzadOPFWmsejuHbCIqKwmarrwibNT6MhySs3COKZ1dEL7Z+UzsiQ7pO2RWhpvatilxB+l4DaQ==",
       "type": "package",
@@ -19809,21 +20035,6 @@
         "polly.core.nuspec"
       ]
     },
-    "Portable.BouncyCastle/1.8.9": {
-      "sha512": "wlJo8aFoeyl+W93iFXTK5ShzDYk5WBqoUPjTNEM0Xv9kn1H+4hmuCjF0/n8HLm9Nnp1aY6KNndWqQTNk+NGgRQ==",
-      "type": "package",
-      "path": "portable.bouncycastle/1.8.9",
-      "files": [
-        ".nupkg.metadata",
-        ".signature.p7s",
-        "lib/net40/BouncyCastle.Crypto.dll",
-        "lib/net40/BouncyCastle.Crypto.xml",
-        "lib/netstandard2.0/BouncyCastle.Crypto.dll",
-        "lib/netstandard2.0/BouncyCastle.Crypto.xml",
-        "portable.bouncycastle.1.8.9.nupkg.sha512",
-        "portable.bouncycastle.nuspec"
-      ]
-    },
     "RadCommons.core/2.0.1": {
       "sha512": "TDFF8e+nEBu3hwlPJwCvR1N2y8UDu2W+F4OhvBgJoXNj46JMIrEqlaa2EEr8BVgdXPS88GJSPEmWhdcbn2rXoQ==",
       "type": "package",
@@ -19834,6 +20045,24 @@
         "lib/netstandard2.0/net.adamec.lib.common.core.dll",
         "radcommons.core.2.0.1.nupkg.sha512",
         "radcommons.core.nuspec"
+      ]
+    },
+    "RBush.Signed/4.0.0": {
+      "sha512": "aP5KQxL5RnFNGW1f0euYVBfCatkLw5iEzMRJcXKq8LWWP4Cp3+qoSq1tDDL2vvJ2rM0ychmVMa2VaEKLS6uX4w==",
+      "type": "package",
+      "path": "rbush.signed/4.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "lib/net47/RBush.dll",
+        "lib/net47/RBush.xml",
+        "lib/net8.0/RBush.dll",
+        "lib/net8.0/RBush.xml",
+        "lib/netstandard2.0/RBush.dll",
+        "lib/netstandard2.0/RBush.xml",
+        "rbush.signed.4.0.0.nupkg.sha512",
+        "rbush.signed.nuspec",
+        "readme.md"
       ]
     },
     "runtime.any.System.Collections/4.3.0": {
@@ -20814,10 +21043,10 @@
         "sharpziplib.nuspec"
       ]
     },
-    "SixLabors.Fonts/1.0.0-beta18": {
-      "sha512": "evykNmy/kEE9EAEKgZm3MNUYXuMHFfmcLUNPw7Ho5q7OI96GFkkIxBm+QaKOTPBKw+L0AjKOs+ArVg8P40Ac9g==",
+    "SixLabors.Fonts/1.0.0": {
+      "sha512": "LFQsCZlV0xlUyXAOMUo5kkSl+8zAQXXbbdwWchtk0B4o7zotZhQsQOcJUELGHdfPfm/xDAsz6hONAuV25bJaAg==",
       "type": "package",
-      "path": "sixlabors.fonts/1.0.0-beta18",
+      "path": "sixlabors.fonts/1.0.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -20827,15 +21056,15 @@
         "lib/netstandard2.0/SixLabors.Fonts.xml",
         "lib/netstandard2.1/SixLabors.Fonts.dll",
         "lib/netstandard2.1/SixLabors.Fonts.xml",
-        "sixlabors.fonts.1.0.0-beta18.nupkg.sha512",
+        "sixlabors.fonts.1.0.0.nupkg.sha512",
         "sixlabors.fonts.128.png",
         "sixlabors.fonts.nuspec"
       ]
     },
-    "System.Activities.ViewModels/1.20260609.1": {
-      "sha512": "C7pn5XEtpWHTjMlSPe6Xq2Lmw8yVT1zNJmRaIViUKjbJTaH96NDoS2EjdDyat8SSfmPZ9tJSsKhc7eN+mRAhLg==",
+    "System.Activities.ViewModels/1.20261110.3": {
+      "sha512": "dboZgYuJ9u/Yy0oi5fbHeTglv6HaKbLSHGnka5oI/GM/7f2UPccF0MZRBpirTI/FDEZn414X6i+Kx/RF9xqvgw==",
       "type": "package",
-      "path": "system.activities.viewmodels/1.20260609.1",
+      "path": "system.activities.viewmodels/1.20261110.3",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -20867,7 +21096,7 @@
         "lib/net6.0/tr/System.Activities.ViewModels.resources.dll",
         "lib/net6.0/zh-CN/System.Activities.ViewModels.resources.dll",
         "lib/net6.0/zh-TW/System.Activities.ViewModels.resources.dll",
-        "system.activities.viewmodels.1.20260609.1.nupkg.sha512",
+        "system.activities.viewmodels.1.20261110.3.nupkg.sha512",
         "system.activities.viewmodels.nuspec"
       ]
     },
@@ -27873,10 +28102,10 @@
         "uipath.cefsharpbundle.netcore.nuspec"
       ]
     },
-    "UiPath.CodedWorkflows/24.10.1": {
-      "sha512": "durylwdV+2QzBD22xE4eG7xck3WO/cO3hdoL98Da9MKdptMqCq3zpdVXTATIliP9UIlEG4/z6kxH8/lFgdMhPA==",
+    "UiPath.CodedWorkflows/24.10.3": {
+      "sha512": "nCR7tkp1C1t1RgWPm71qKo+sDc2JEW4tS/FgowgLydYYL8/hI9hChKAe4xf+Ni36T3YNNR/Vc5+RdvCbqRn/1g==",
       "type": "package",
-      "path": "uipath.codedworkflows/24.10.1",
+      "path": "uipath.codedworkflows/24.10.3",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -27908,7 +28137,7 @@
         "lib/net6.0/tr/UiPath.CodedWorkflows.resources.dll",
         "lib/net6.0/zh-CN/UiPath.CodedWorkflows.resources.dll",
         "lib/net6.0/zh-TW/UiPath.CodedWorkflows.resources.dll",
-        "uipath.codedworkflows.24.10.1.nupkg.sha512",
+        "uipath.codedworkflows.24.10.3.nupkg.sha512",
         "uipath.codedworkflows.nuspec"
       ]
     },
@@ -28136,53 +28365,110 @@
         "uipath.errorinfo.nuspec"
       ]
     },
-    "UiPath.Excel.Activities/2.24.3": {
-      "sha512": "0+8IaoRyDmZg16VFzGDnZCC+MBvTr14ydhB4efdsc577gVWFeR0KFYAYG0RYWz/707JgBPPjOcHol0soeSXZqw==",
+    "UiPath.Excel.Activities/3.8.1": {
+      "sha512": "lGYbAkbNga/Oy4JQgel6D/sLayB1SQIOx4LOYKhDxa0L7jDlUEzPo4S/0PibnDo2AsiyPDXu09qLKTwMyb5zfw==",
       "type": "package",
-      "path": "uipath.excel.activities/2.24.3",
+      "path": "uipath.excel.activities/3.8.1",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
-        "lib/net461/UiPath.Excel.Activities.Design.dll",
-        "lib/net461/UiPath.Excel.Activities.Package.dll",
-        "lib/net461/UiPath.Excel.Activities.dll",
-        "lib/net461/UiPath.Excel.dll",
-        "lib/net461/de/UiPath.Excel.Activities.Design.resources.dll",
-        "lib/net461/de/UiPath.Excel.Activities.resources.dll",
-        "lib/net461/de/UiPath.Excel.resources.dll",
-        "lib/net461/es-MX/UiPath.Excel.Activities.Design.resources.dll",
-        "lib/net461/es-MX/UiPath.Excel.Activities.resources.dll",
-        "lib/net461/es-MX/UiPath.Excel.resources.dll",
-        "lib/net461/es/UiPath.Excel.Activities.Design.resources.dll",
-        "lib/net461/es/UiPath.Excel.Activities.resources.dll",
-        "lib/net461/es/UiPath.Excel.resources.dll",
-        "lib/net461/fr/UiPath.Excel.Activities.Design.resources.dll",
-        "lib/net461/fr/UiPath.Excel.Activities.resources.dll",
-        "lib/net461/fr/UiPath.Excel.resources.dll",
-        "lib/net461/ja/UiPath.Excel.Activities.Design.resources.dll",
-        "lib/net461/ja/UiPath.Excel.Activities.resources.dll",
-        "lib/net461/ja/UiPath.Excel.resources.dll",
-        "lib/net461/ko/UiPath.Excel.Activities.Design.resources.dll",
-        "lib/net461/ko/UiPath.Excel.Activities.resources.dll",
-        "lib/net461/ko/UiPath.Excel.resources.dll",
-        "lib/net461/pt-BR/UiPath.Excel.Activities.Design.resources.dll",
-        "lib/net461/pt-BR/UiPath.Excel.Activities.resources.dll",
-        "lib/net461/pt-BR/UiPath.Excel.resources.dll",
-        "lib/net461/pt/UiPath.Excel.Activities.Design.resources.dll",
-        "lib/net461/pt/UiPath.Excel.Activities.resources.dll",
-        "lib/net461/pt/UiPath.Excel.resources.dll",
-        "lib/net461/ru/UiPath.Excel.Activities.Design.resources.dll",
-        "lib/net461/ru/UiPath.Excel.Activities.resources.dll",
-        "lib/net461/ru/UiPath.Excel.resources.dll",
-        "lib/net461/tr/UiPath.Excel.Activities.Design.resources.dll",
-        "lib/net461/tr/UiPath.Excel.Activities.resources.dll",
-        "lib/net461/tr/UiPath.Excel.resources.dll",
-        "lib/net461/zh-CN/UiPath.Excel.Activities.Design.resources.dll",
-        "lib/net461/zh-CN/UiPath.Excel.Activities.resources.dll",
-        "lib/net461/zh-CN/UiPath.Excel.resources.dll",
-        "lib/net461/zh-TW/UiPath.Excel.Activities.Design.resources.dll",
-        "lib/net461/zh-TW/UiPath.Excel.Activities.resources.dll",
-        "lib/net461/zh-TW/UiPath.Excel.resources.dll",
+        "content/docs/activities/AddSensitivityLabelX.md",
+        "content/docs/activities/AppendRange.md",
+        "content/docs/activities/AppendRangeX.md",
+        "content/docs/activities/AppendWriteCsvFile.md",
+        "content/docs/activities/AutoFillX.md",
+        "content/docs/activities/AutoFit.md",
+        "content/docs/activities/AutoFitX.md",
+        "content/docs/activities/ChangePivotTableDataSourceX.md",
+        "content/docs/activities/ClearRange.md",
+        "content/docs/activities/ClearRangeX.md",
+        "content/docs/activities/CopyChartToClipboardX.md",
+        "content/docs/activities/CopyPasteRangeX.md",
+        "content/docs/activities/CreateNewWorkbook.md",
+        "content/docs/activities/CreatePivotTable.md",
+        "content/docs/activities/CreatePivotTableXv2.md",
+        "content/docs/activities/CreateTableX.md",
+        "content/docs/activities/DeleteColumnX.md",
+        "content/docs/activities/DeleteColumns.md",
+        "content/docs/activities/DeleteRows.md",
+        "content/docs/activities/DeleteRowsX.md",
+        "content/docs/activities/DeleteSheet.md",
+        "content/docs/activities/DeleteSheetX.md",
+        "content/docs/activities/DuplicateSheet.md",
+        "content/docs/activities/DuplicateSheetX.md",
+        "content/docs/activities/ExcelApplicationCard.md",
+        "content/docs/activities/ExcelForEachRowX.md",
+        "content/docs/activities/ExcelProcessScopeX.md",
+        "content/docs/activities/ExecuteMacroX.md",
+        "content/docs/activities/ExportExcelToCsvX.md",
+        "content/docs/activities/FillRange.md",
+        "content/docs/activities/FillRangeX.md",
+        "content/docs/activities/FilterPivotTableX.md",
+        "content/docs/activities/FilterRange.md",
+        "content/docs/activities/FilterX.md",
+        "content/docs/activities/FindFirstLastDataRow.md",
+        "content/docs/activities/FindFirstLastDataRowX.md",
+        "content/docs/activities/FindReplaceValueX.md",
+        "content/docs/activities/ForEachSheetX.md",
+        "content/docs/activities/FormatRange.md",
+        "content/docs/activities/FormatRangeX.md",
+        "content/docs/activities/GetCellColor.md",
+        "content/docs/activities/GetCellColorX.md",
+        "content/docs/activities/GetSelectedRangeX.md",
+        "content/docs/activities/GetSensitivityLabelX.md",
+        "content/docs/activities/GetSheets.md",
+        "content/docs/activities/GetTableRange.md",
+        "content/docs/activities/InsertChart.md",
+        "content/docs/activities/InsertColumnX.md",
+        "content/docs/activities/InsertColumns.md",
+        "content/docs/activities/InsertExcelChartX.md",
+        "content/docs/activities/InsertImage.md",
+        "content/docs/activities/InsertRows.md",
+        "content/docs/activities/InsertRowsX.md",
+        "content/docs/activities/InsertSheet.md",
+        "content/docs/activities/InsertSheetX.md",
+        "content/docs/activities/InvokeVBAX.md",
+        "content/docs/activities/Lookup.md",
+        "content/docs/activities/LookupX.md",
+        "content/docs/activities/MatchFunction.md",
+        "content/docs/activities/MatchFunctionX.md",
+        "content/docs/activities/ProtectSheet.md",
+        "content/docs/activities/ProtectSheetX.md",
+        "content/docs/activities/ReadCell.md",
+        "content/docs/activities/ReadCellFormula.md",
+        "content/docs/activities/ReadCellFormulaX.md",
+        "content/docs/activities/ReadCellValueX.md",
+        "content/docs/activities/ReadColumn.md",
+        "content/docs/activities/ReadCsvFile.md",
+        "content/docs/activities/ReadRange.md",
+        "content/docs/activities/ReadRangeX.md",
+        "content/docs/activities/ReadRow.md",
+        "content/docs/activities/RefreshDataConnectionsX.md",
+        "content/docs/activities/RefreshPivotTableX.md",
+        "content/docs/activities/RemoveDuplicates.md",
+        "content/docs/activities/RemoveDuplicatesX.md",
+        "content/docs/activities/RenameSheet.md",
+        "content/docs/activities/RenameSheetX.md",
+        "content/docs/activities/SaveAsPdfX.md",
+        "content/docs/activities/SaveExcelFileAsX.md",
+        "content/docs/activities/SaveExcelFileX.md",
+        "content/docs/activities/SelectRangeX.md",
+        "content/docs/activities/SetRangeColor.md",
+        "content/docs/activities/SortRange.md",
+        "content/docs/activities/SortX.md",
+        "content/docs/activities/TextToColumnsX.md",
+        "content/docs/activities/UnprotectSheet.md",
+        "content/docs/activities/UnprotectSheetX.md",
+        "content/docs/activities/UpdateChart.md",
+        "content/docs/activities/UpdateChartX.md",
+        "content/docs/activities/VLookup.md",
+        "content/docs/activities/VLookupX.md",
+        "content/docs/activities/WriteCell.md",
+        "content/docs/activities/WriteCellX.md",
+        "content/docs/activities/WriteRange.md",
+        "content/docs/activities/WriteRangeX.md",
+        "content/docs/coded-api.md",
+        "content/docs/overview.md",
         "lib/net6.0-windows7.0/UiPath.Excel.Activities.API.dll",
         "lib/net6.0-windows7.0/UiPath.Excel.Activities.API.xml",
         "lib/net6.0-windows7.0/UiPath.Excel.Activities.Design.dll",
@@ -28214,6 +28500,9 @@
         "lib/net6.0-windows7.0/pt/UiPath.Excel.Activities.Design.resources.dll",
         "lib/net6.0-windows7.0/pt/UiPath.Excel.Activities.resources.dll",
         "lib/net6.0-windows7.0/pt/UiPath.Excel.resources.dll",
+        "lib/net6.0-windows7.0/ro/UiPath.Excel.Activities.Design.resources.dll",
+        "lib/net6.0-windows7.0/ro/UiPath.Excel.Activities.resources.dll",
+        "lib/net6.0-windows7.0/ro/UiPath.Excel.resources.dll",
         "lib/net6.0-windows7.0/ru/UiPath.Excel.Activities.Design.resources.dll",
         "lib/net6.0-windows7.0/ru/UiPath.Excel.Activities.resources.dll",
         "lib/net6.0-windows7.0/ru/UiPath.Excel.resources.dll",
@@ -28226,6 +28515,9 @@
         "lib/net6.0-windows7.0/zh-TW/UiPath.Excel.Activities.Design.resources.dll",
         "lib/net6.0-windows7.0/zh-TW/UiPath.Excel.Activities.resources.dll",
         "lib/net6.0-windows7.0/zh-TW/UiPath.Excel.resources.dll",
+        "lib/net6.0-windows7.0/zu/UiPath.Excel.Activities.Design.resources.dll",
+        "lib/net6.0-windows7.0/zu/UiPath.Excel.Activities.resources.dll",
+        "lib/net6.0-windows7.0/zu/UiPath.Excel.resources.dll",
         "lib/net6.0/UiPath.Excel.Activities.API.dll",
         "lib/net6.0/UiPath.Excel.Activities.API.xml",
         "lib/net6.0/UiPath.Excel.Activities.Package.dll",
@@ -28248,6 +28540,8 @@
         "lib/net6.0/pt-BR/UiPath.Excel.resources.dll",
         "lib/net6.0/pt/UiPath.Excel.Activities.resources.dll",
         "lib/net6.0/pt/UiPath.Excel.resources.dll",
+        "lib/net6.0/ro/UiPath.Excel.Activities.resources.dll",
+        "lib/net6.0/ro/UiPath.Excel.resources.dll",
         "lib/net6.0/ru/UiPath.Excel.Activities.resources.dll",
         "lib/net6.0/ru/UiPath.Excel.resources.dll",
         "lib/net6.0/tr/UiPath.Excel.Activities.resources.dll",
@@ -28256,7 +28550,9 @@
         "lib/net6.0/zh-CN/UiPath.Excel.resources.dll",
         "lib/net6.0/zh-TW/UiPath.Excel.Activities.resources.dll",
         "lib/net6.0/zh-TW/UiPath.Excel.resources.dll",
-        "uipath.excel.activities.2.24.3.nupkg.sha512",
+        "lib/net6.0/zu/UiPath.Excel.Activities.resources.dll",
+        "lib/net6.0/zu/UiPath.Excel.resources.dll",
+        "uipath.excel.activities.3.8.1.nupkg.sha512",
         "uipath.excel.activities.nuspec"
       ]
     },
@@ -29519,6 +29815,38 @@
         "uipath.microsoftoffice365.activities.nuspec"
       ]
     },
+    "UiPath.NPOI/2.8.1": {
+      "sha512": "MtmGJhTvV8n3h/oL9iB5n+WSd16KAuVQRcYHbxojjKMX4vCwb6J9Xpsa2FpaTxQHQno5wAyOyjPrJWfk125h8Q==",
+      "type": "package",
+      "path": "uipath.npoi/2.8.1",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "LICENSE",
+        "NOTICE-UIPATH.md",
+        "lib/net10.0/UiPath.NPOI.Core.dll",
+        "lib/net10.0/UiPath.NPOI.Core.pdb",
+        "lib/net10.0/UiPath.NPOI.Core.xml",
+        "lib/net472/UiPath.NPOI.Core.dll",
+        "lib/net472/UiPath.NPOI.Core.pdb",
+        "lib/net472/UiPath.NPOI.Core.xml",
+        "lib/net8.0/UiPath.NPOI.Core.dll",
+        "lib/net8.0/UiPath.NPOI.Core.pdb",
+        "lib/net8.0/UiPath.NPOI.Core.xml",
+        "lib/netstandard2.0/UiPath.NPOI.Core.dll",
+        "lib/netstandard2.0/UiPath.NPOI.Core.pdb",
+        "lib/netstandard2.0/UiPath.NPOI.Core.xml",
+        "lib/netstandard2.1/UiPath.NPOI.Core.dll",
+        "lib/netstandard2.1/UiPath.NPOI.Core.pdb",
+        "lib/netstandard2.1/UiPath.NPOI.Core.xml",
+        "logo/120_120.jpg",
+        "logo/240_240.png",
+        "logo/32_32.jpg",
+        "logo/60_60.jpg",
+        "uipath.npoi.2.8.1.nupkg.sha512",
+        "uipath.npoi.nuspec"
+      ]
+    },
     "UiPath.OCR.Activities/4.3.0": {
       "sha512": "iVnyDmhaFV4blZZ/tYAlycpT0iuP1R3nzn4JHPX/pAmszOj6W2HdY7/Ugvvp5Ny3oLuyzyKzJsz1gU5u8RuhDQ==",
       "type": "package",
@@ -29773,10 +30101,10 @@
         "uipath.opentelemetry.contracts.nuspec"
       ]
     },
-    "UiPath.Platform/26.7.0": {
-      "sha512": "ZC/Q4UHeQwy2390m9DBhJQji/c5+PxqlVG+vRifMb1TQkg/P6WpcCUl2u4j4BpIy5SEMqL6AMAYH6IXxacnZCw==",
+    "UiPath.Platform/26.9.0": {
+      "sha512": "hhKv/MYcjYDUaglmfpiIHXVaamf/ilt7GaNTGWEmW0c38uVuysG2ROPTmI4tOzRRy3lBmrjQZFd4HKB9BJaiYQ==",
       "type": "package",
-      "path": "uipath.platform/26.7.0",
+      "path": "uipath.platform/26.9.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -29819,7 +30147,7 @@
         "lib/net6.0/ru/UiPath.Platform.resources.dll",
         "lib/net6.0/tr/UiPath.Platform.resources.dll",
         "lib/net6.0/zh-CN/UiPath.Platform.resources.dll",
-        "uipath.platform.26.7.0.nupkg.sha512",
+        "uipath.platform.26.9.0.nupkg.sha512",
         "uipath.platform.nuspec"
       ]
     },
@@ -31336,18 +31664,24 @@
         "va_coe_lib_notification.nuspec"
       ]
     },
-    "XLParser/1.5.2": {
-      "sha512": "8tnUCmMbn6c/HGuHFyq1sulHym8YReTKDNXFFQk0U8nldNx6RGrwRvLh0+aQjEc7YoC3Q1ztH1npLt7dClKqjw==",
+    "ZString/2.6.0": {
+      "sha512": "XE8a+11nZg0LRaf+RGABEWaHIf8yGd5w8v/Ra1iWxMBmAVzwuKbW7G21mS0U7w7sh1lYcgckInWGgnz4qyET8A==",
       "type": "package",
-      "path": "xlparser/1.5.2",
+      "path": "zstring/2.6.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
-        "lib/net452/XLParser.dll",
-        "lib/net461/XLParser.dll",
-        "lib/netstandard1.6/XLParser.dll",
-        "xlparser.1.5.2.nupkg.sha512",
-        "xlparser.nuspec"
+        "Icon.png",
+        "lib/net6.0/ZString.dll",
+        "lib/net6.0/ZString.xml",
+        "lib/net7.0/ZString.dll",
+        "lib/net7.0/ZString.xml",
+        "lib/netstandard2.0/ZString.dll",
+        "lib/netstandard2.0/ZString.xml",
+        "lib/netstandard2.1/ZString.dll",
+        "lib/netstandard2.1/ZString.xml",
+        "zstring.2.6.0.nupkg.sha512",
+        "zstring.nuspec"
       ]
     }
   },
@@ -31357,7 +31691,7 @@
       "DataNet.Activities >= 1.0.29 <= 1.0.29",
       "SystemExceptionEmail >= 1.0.4 <= 1.0.4",
       "UiPath.DocumentUnderstanding.ML.Activities >= 2.3.0 <= 2.3.0",
-      "UiPath.Excel.Activities >= 2.24.3 <= 2.24.3",
+      "UiPath.Excel.Activities >= 3.8.1 <= 3.8.1",
       "UiPath.IntelligentOCR.Activities >= 7.3.1 <= 7.3.1",
       "UiPath.System.Activities >= 26.8.0 <= 26.8.0",
       "UiPath.Testing.Activities >= 24.10.3 <= 24.10.3",
@@ -31398,7 +31732,7 @@
           "UiPath.Excel.Activities": {
             "include": "Runtime",
             "target": "Package",
-            "version": "[2.24.3, 2.24.3]"
+            "version": "[3.8.1, 3.8.1]"
           },
           "UiPath.IntelligentOCR.Activities": {
             "include": "Runtime",
