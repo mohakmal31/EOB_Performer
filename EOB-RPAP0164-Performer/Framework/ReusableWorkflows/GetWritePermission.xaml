@@ -88,7 +88,7 @@
     <ui:LogMessage DisplayName="Log Message - GetWritePermission" sap:VirtualizedContainerService.HintSize="435.55555555555554,104.44444444444444" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[in_Config(&quot;LogMessage_GetWritePermission&quot;) +Environment.NewLine + in_Config(&quot;logKey&quot;)]" />
     <ui:InterruptibleWhile CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="When a Transaction Item cannot be obtained, it means another job is writing the file. " Condition="[out_AccessToken is Nothing]" DisplayName="While Cannot Get Permission" sap:VirtualizedContainerService.HintSize="435.55555555555554,682.6666666666666" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_2">
       <ui:InterruptibleWhile.Body>
-        <Sequence DisplayName="While Body" sap:VirtualizedContainerService.HintSize="400,460" sap2010:WorkflowViewState.IdRef="Sequence_3">
+        <Sequence sap2010:Annotation.AnnotationText="Attempts to dequeue the semaphore access token from the AccessQueue (ContinueOnError=True so failure does not stop the loop). Waits 1 second between attempts so other robots have time to release the token." DisplayName="While Body" sap:VirtualizedContainerService.HintSize="400,460" sap2010:WorkflowViewState.IdRef="Sequence_3">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>

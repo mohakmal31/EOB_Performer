@@ -109,7 +109,7 @@
     <ui:LogMessage DisplayName="Log Message - Train Extractors Start" sap:VirtualizedContainerService.HintSize="416,175.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[in_Config(&quot;LogMessage_TrainExtractorsStart&quot;) + Environment.NewLine + in_Config(&quot;logKey&quot;)]" />
     <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="CommentOut_1">
       <ui:CommentOut.Body>
-        <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="702,1124.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_2">
+        <Sequence sap2010:Annotation.AnnotationText="Inactive — contains the Train Extractors Scope with MachineLearning Extractor Trainers for Receipts and Invoices. Currently commented out pending implementation for this process." DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="702,1124.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_2">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>

@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="_15_CreateOrchestratorResources" VisualBasic.Settings="{x:Null}" sap:VirtualizedContainerService.HintSize="1023,2658" sap2010:WorkflowViewState.IdRef="_15_CreateOrchestratorResources_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+﻿<Activity mc:Ignorable="sap sap2010" x:Class="_15_CreateOrchestratorResources" VisualBasic.Settings="{x:Null}" sap:VirtualizedContainerService.HintSize="1023,2658" sap2010:WorkflowViewState.IdRef="_15_CreateOrchestratorResources_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <TextExpression.NamespacesForImplementation>
     <scg:List x:TypeArguments="x:String" Capacity="37">
       <x:String>System.Activities</x:String>
@@ -289,7 +289,7 @@
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="sd:DataRow" Name="row" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Create HTTP request" sap:VirtualizedContainerService.HintSize="623,1050" sap2010:WorkflowViewState.IdRef="Sequence_43">
+          <Sequence DisplayName="Create HTTP request" sap:VirtualizedContainerService.HintSize="623,1050" sap2010:WorkflowViewState.IdRef="Sequence_43" sap2010:Annotation.AnnotationText="For-each-row body — reads the row type from the config sheet, switches to the appropriate payload builder (Storage Bucket, Asset, Task Catalog, or Queue), then invokes OrchestratorRequest_POST to send the HTTP POST to Orchestrator.">
             <Sequence.Variables>
               <Variable x:TypeArguments="x:String" sap2010:Annotation.AnnotationText="The endpoint to use, relative to the base URL." Name="endpoint" />
               <Variable x:TypeArguments="x:String" sap2010:Annotation.AnnotationText="The JSON payload to send with the request." Name="payload" />
@@ -315,7 +315,7 @@
                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <Sequence x:Key="Storage Bucket" DisplayName="Storage Bucket" sap:VirtualizedContainerService.HintSize="541,378" sap2010:WorkflowViewState.IdRef="Sequence_46">
+              <Sequence x:Key="Storage Bucket" DisplayName="Storage Bucket" sap:VirtualizedContainerService.HintSize="541,378" sap2010:WorkflowViewState.IdRef="Sequence_46" sap2010:Annotation.AnnotationText="Storage Bucket switch case — reads the StorageBucket.json template and sets the Orchestrator endpoint to odata/Buckets and the payload with name, random 4-digit ID, GUID key, and description.">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -346,7 +346,7 @@
                   </ui:MultipleAssign.AssignOperations>
                 </ui:MultipleAssign>
               </Sequence>
-              <Sequence x:Key="Asset" DisplayName="Asset" sap:VirtualizedContainerService.HintSize="541,378" sap2010:WorkflowViewState.IdRef="Sequence_49">
+              <Sequence x:Key="Asset" DisplayName="Asset" sap:VirtualizedContainerService.HintSize="541,378" sap2010:WorkflowViewState.IdRef="Sequence_49" sap2010:Annotation.AnnotationText="Asset switch case — reads the Asset.json template and sets the Orchestrator endpoint to odata/Assets and the payload with name, value, and description.">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -376,7 +376,7 @@
                   </ui:MultipleAssign.AssignOperations>
                 </ui:MultipleAssign>
               </Sequence>
-              <Sequence x:Key="Task Catalog" DisplayName="Task Catalog" sap:VirtualizedContainerService.HintSize="541,378" sap2010:WorkflowViewState.IdRef="Sequence_50">
+              <Sequence x:Key="Task Catalog" DisplayName="Task Catalog" sap:VirtualizedContainerService.HintSize="541,378" sap2010:WorkflowViewState.IdRef="Sequence_50" sap2010:Annotation.AnnotationText="Task Catalog switch case — reads the TaskCatalog.json template and sets the Orchestrator endpoint and payload with name and description.">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -407,7 +407,7 @@
                   </ui:MultipleAssign.AssignOperations>
                 </ui:MultipleAssign>
               </Sequence>
-              <Sequence x:Key="Queue" DisplayName="Queue" sap:VirtualizedContainerService.HintSize="541,378" sap2010:WorkflowViewState.IdRef="Sequence_52">
+              <Sequence x:Key="Queue" DisplayName="Queue" sap:VirtualizedContainerService.HintSize="541,378" sap2010:WorkflowViewState.IdRef="Sequence_52" sap2010:Annotation.AnnotationText="Queue switch case — reads the Queue.json template and sets the Orchestrator endpoint to odata/QueueDefinitions and the payload with name, random 4-digit ID, and description.">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -446,7 +446,7 @@
               </Sequence>
             </Switch>
             <ui:LogMessage DisplayName="Log Message - Variable Data" sap:VirtualizedContainerService.HintSize="581,141" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Name: &quot; + row(nameColumnName).toString + &quot;, Value: &quot; + row(valueColumnName).toString + &quot;, Type: &quot; + row(typeColumnName).ToString + &quot;, Description: &quot; + row(descriptionColumnName).toString]" />
-            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="QuickStart\InitializeOrchestrator\OrchestratorRequest_POST.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="581,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_22" UnSafe="False" WorkflowFileName="QuickStart\InitializeOrchestrator\OrchestratorRequest_POST.xaml">
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="QuickStart\InitializeOrchestrator\OrchestratorRequest_POST.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="581,113" sap2010:Annotation.AnnotationText="Makes a POST API request to the Orchestrator REST endpoint to initialize Orchestrator-side resources." sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_22" UnSafe="False" WorkflowFileName="QuickStart\InitializeOrchestrator\OrchestratorRequest_POST.xaml">
               <ui:InvokeWorkflowFile.Arguments>
                 <InArgument x:TypeArguments="x:String" x:Key="in_Endpoint">[endpoint]</InArgument>
                 <InArgument x:TypeArguments="x:String" x:Key="in_Payload">[payload]</InArgument>

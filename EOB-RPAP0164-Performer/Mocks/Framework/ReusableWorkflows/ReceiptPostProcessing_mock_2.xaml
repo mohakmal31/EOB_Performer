@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="ReceiptPostProcessing" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:p="http://schemas.uipath.com/workflow/activities/document-processing-contracts/taxonomy" xmlns:p1="http://schemas.uipath.com/workflow/activities/document-processing-contracts/results" xmlns:p2="http://schemas.uipath.com/workflow/activities/intelligentocr/extraction" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:utam="clr-namespace:UiPath.Testing.Activities.Mocks;assembly=UiPath.Testing.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+﻿<Activity mc:Ignorable="sap sap2010" x:Class="ReceiptPostProcessing" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:p="http://schemas.uipath.com/workflow/activities/document-processing-contracts/taxonomy" xmlns:p1="http://schemas.uipath.com/workflow/activities/document-processing-contracts/results" xmlns:p2="http://schemas.uipath.com/workflow/activities/intelligentocr/extraction" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:utam="clr-namespace:UiPath.Testing.Activities.Mocks;assembly=UiPath.Testing.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property sap2010:Annotation.AnnotationText="Stores the project taxonomy against which the documents can be processed." Name="in_DocTaxonomy" Type="InArgument(p:DocumentTaxonomy)" />
     <x:Property sap2010:Annotation.AnnotationText="Document Type ID found in the Classification Results." Name="in_DocumentType" Type="InArgument(x:String)" />
@@ -137,7 +137,7 @@
             <ActivityAction.Argument>
               <DelegateInArgument x:TypeArguments="p:Field" Name="field" />
             </ActivityAction.Argument>
-            <Sequence DisplayName="Creating Taxonomy Dictionary" sap:VirtualizedContainerService.HintSize="496,193.6" sap2010:WorkflowViewState.IdRef="Sequence_24">
+            <Sequence DisplayName="Creating Taxonomy Dictionary" sap:VirtualizedContainerService.HintSize="496,193.6" sap2010:WorkflowViewState.IdRef="Sequence_24" sap2010:Annotation.AnnotationText="ForEach body — for each field defined in the document taxonomy, reads the raw extracted value and adds it to the documentFields dictionary with the taxonomy field name as the key.">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -261,7 +261,7 @@
               <ActivityAction.Argument>
                 <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
               </ActivityAction.Argument>
-              <Sequence DisplayName="Set Date Failure" sap:VirtualizedContainerService.HintSize="416,260" sap2010:WorkflowViewState.IdRef="Sequence_26">
+              <Sequence DisplayName="Set Date Failure" sap:VirtualizedContainerService.HintSize="416,260" sap2010:WorkflowViewState.IdRef="Sequence_26" sap2010:Annotation.AnnotationText="TryCatch catch body — receipt date parsing failed; logs the date failure message and sets out_AutoExtractionSuccess=False to route the document to manual HITL validation.">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -283,7 +283,7 @@
       </TryCatch>
       <If Condition="[mandatoryFields.Any(Function(field) documentFields(field) is Nothing) orElse itemTable.Rows.Count = 0]" DisplayName="Mandatory Field Check" sap:VirtualizedContainerService.HintSize="529.6,634.4" sap2010:WorkflowViewState.IdRef="If_5">
         <If.Then>
-          <Sequence DisplayName="Mandatory Field Check - Failure" sap:VirtualizedContainerService.HintSize="496,368" sap2010:WorkflowViewState.IdRef="Sequence_27">
+          <Sequence DisplayName="Mandatory Field Check - Failure" sap:VirtualizedContainerService.HintSize="496,368" sap2010:WorkflowViewState.IdRef="Sequence_27" sap2010:Annotation.AnnotationText="If.Then body — a mandatory field or mandatory table column is missing from extraction results; logs the mandatory fields failure message and sets out_AutoExtractionSuccess=False.">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -301,7 +301,7 @@
           </Sequence>
         </If.Then>
         <If.Else>
-          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,104.8" sap2010:WorkflowViewState.IdRef="Sequence_32">
+          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,104.8" sap2010:WorkflowViewState.IdRef="Sequence_32" sap2010:Annotation.AnnotationText="If.Else body — all mandatory fields and columns are present; no action needed, continues to line verification.">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -355,7 +355,7 @@
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Line Computation" sap:VirtualizedContainerService.HintSize="540.8,343.2" sap2010:WorkflowViewState.IdRef="Sequence_30">
+          <Sequence DisplayName="Line Computation" sap:VirtualizedContainerService.HintSize="540.8,343.2" sap2010:WorkflowViewState.IdRef="Sequence_30" sap2010:Annotation.AnnotationText="ForEachRow body — computes line item calculations and validates the extracted totals for each receipt line; sets out_AutoExtractionSuccess=False on mismatch.">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -411,7 +411,7 @@
           <Flowchart.StartNode>
             <x:Reference>__ReferenceID24</x:Reference>
           </Flowchart.StartNode>
-          <FlowStep x:Name="__ReferenceID13">
+          <FlowStep x:Name="__ReferenceID13" sap2010:Annotation.AnnotationText="Assign Extraction Failure — sets out_AutoExtractionSuccess to False, marking this receipt auto-extraction as failed so the extraction validation step flags it for human review.">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <av:Point x:Key="ShapeLocation">49,590</av:Point>
@@ -427,7 +427,7 @@
               </Assign.Value>
             </Assign>
           </FlowStep>
-          <FlowDecision x:Name="__ReferenceID16" Condition="[Not total = CDec(documentFields(&quot;Total Value&quot;))]" DisplayName="Total Issue?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:WorkflowViewState.IdRef="FlowDecision_13">
+          <FlowDecision x:Name="__ReferenceID16" Condition="[Not total = CDec(documentFields(&quot;Total Value&quot;))]" DisplayName="Total Issue?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:Annotation.AnnotationText="Total Issue? — checks whether the calculated total does not equal the extracted &apos;Total Value&apos; field. True (mismatch) routes to total failure log; False (match) proceeds to specific confidence field checks." sap2010:WorkflowViewState.IdRef="FlowDecision_13">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -438,7 +438,7 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
             <FlowDecision.True>
-              <FlowStep x:Name="__ReferenceID14">
+              <FlowStep x:Name="__ReferenceID14" sap2010:Annotation.AnnotationText="Total Failure — logs a total amount mismatch (config key LogMessage_ReceiptPostProcessing_TotalFailure), then assigns extraction failure.">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <av:Point x:Key="ShapeLocation">50,354.5</av:Point>
@@ -459,7 +459,7 @@
               </FlowStep>
             </FlowDecision.True>
             <FlowDecision.False>
-              <FlowDecision x:Name="__ReferenceID21" Condition="[confidenceFields.Any(Function (confField) If(Not String.IsNullOrEmpty(documentFields(confField)) AndAlso Not io_ExtractionResults.ResultsDocument.Fields.Where(Function(field) field.FieldName.Equals(confField)).Select(Function(missing) missing.IsMissing.Equals(True))(0) AndAlso CDec(io_ExtractionResults.ResultsDocument.Fields.Where(Function(field) field.FieldName.Equals(confField)).Select(Function(actual_field) actual_field.Values.Select(Function(val) val.Confidence))(0)(0))*100 &lt; CDec(in_Config(confField+&quot;-Confidence&quot;)), True, False))]" DisplayName="Specific Fields Confidence?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:WorkflowViewState.IdRef="FlowDecision_12">
+              <FlowDecision x:Name="__ReferenceID21" Condition="[confidenceFields.Any(Function (confField) If(Not String.IsNullOrEmpty(documentFields(confField)) AndAlso Not io_ExtractionResults.ResultsDocument.Fields.Where(Function(field) field.FieldName.Equals(confField)).Select(Function(missing) missing.IsMissing.Equals(True))(0) AndAlso CDec(io_ExtractionResults.ResultsDocument.Fields.Where(Function(field) field.FieldName.Equals(confField)).Select(Function(actual_field) actual_field.Values.Select(Function(val) val.Confidence))(0)(0))*100 &lt; CDec(in_Config(confField+&quot;-Confidence&quot;)), True, False))]" DisplayName="Specific Fields Confidence?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:Annotation.AnnotationText="Specific Fields Confidence? — checks whether any specifically configured confidence fields have an extraction confidence score below their individual threshold (config key fieldName-Confidence). True routes to specific confidence failure; False proceeds to other fields check." sap2010:WorkflowViewState.IdRef="FlowDecision_12">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -470,7 +470,7 @@
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
                 <FlowDecision.True>
-                  <FlowStep x:Name="__ReferenceID18">
+                  <FlowStep x:Name="__ReferenceID18" sap2010:Annotation.AnnotationText="Specific Confidence Fields Failure — logs the names of specific confidence fields that fell below their individual threshold (config key LogMessage_ReceiptPostProcessing_ConfidenceFieldsFailure), then assigns extraction failure.">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <av:Point x:Key="ShapeLocation">50,424.5</av:Point>
@@ -491,7 +491,7 @@
                   </FlowStep>
                 </FlowDecision.True>
                 <FlowDecision.False>
-                  <FlowDecision x:Name="__ReferenceID22" Condition="[otherConfidenceFields.Any(Function(confField) If(Not String.IsNullOrEmpty(documentFields(confField)) AndAlso Not io_ExtractionResults.ResultsDocument.Fields.Where(Function(field) field.FieldName.Equals(confField)).Select(Function(missing) missing.IsMissing.Equals(True))(0) AndAlso CDec(io_ExtractionResults.ResultsDocument.Fields.Where(Function(field) field.FieldName.Equals(confField)).Select(Function(actual_field) actual_field.Values.Select(Function(val) val.Confidence))(0)(0))*100 &lt; CDec(in_Config(&quot;otherReceipt-Confidence&quot;)), True, False))]" DisplayName="Other Fields Confidence?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:WorkflowViewState.IdRef="FlowDecision_11">
+                  <FlowDecision x:Name="__ReferenceID22" Condition="[otherConfidenceFields.Any(Function(confField) If(Not String.IsNullOrEmpty(documentFields(confField)) AndAlso Not io_ExtractionResults.ResultsDocument.Fields.Where(Function(field) field.FieldName.Equals(confField)).Select(Function(missing) missing.IsMissing.Equals(True))(0) AndAlso CDec(io_ExtractionResults.ResultsDocument.Fields.Where(Function(field) field.FieldName.Equals(confField)).Select(Function(actual_field) actual_field.Values.Select(Function(val) val.Confidence))(0)(0))*100 &lt; CDec(in_Config(&quot;otherReceipt-Confidence&quot;)), True, False))]" DisplayName="Other Fields Confidence?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:Annotation.AnnotationText="Other Fields Confidence? — checks whether any other (non-specific) confidence fields fall below the general &apos;otherReceipt-Confidence&apos; threshold. True routes to other confidence failure; False assigns extraction success." sap2010:WorkflowViewState.IdRef="FlowDecision_11">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -502,7 +502,7 @@
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                     <FlowDecision.True>
-                      <FlowStep x:Name="__ReferenceID19">
+                      <FlowStep x:Name="__ReferenceID19" sap2010:Annotation.AnnotationText="Other Confidence Fields Failure — logs the names of other confidence fields below the general threshold (config key LogMessage_ReceiptPostProcessing_ConfidenceFieldsFailure), then assigns extraction failure.">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <av:Point x:Key="ShapeLocation">50,494.5</av:Point>
@@ -523,7 +523,7 @@
                       </FlowStep>
                     </FlowDecision.True>
                     <FlowDecision.False>
-                      <FlowStep x:Name="__ReferenceID15">
+                      <FlowStep x:Name="__ReferenceID15" sap2010:Annotation.AnnotationText="Assign Extraction Success — sets out_AutoExtractionSuccess to True, indicating all receipt amount validations and confidence checks passed.">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <av:Point x:Key="ShapeLocation">449,590</av:Point>
@@ -547,7 +547,7 @@
           </FlowDecision>
           <x:Reference>__ReferenceID14</x:Reference>
           <x:Reference>__ReferenceID15</x:Reference>
-          <FlowDecision x:Name="__ReferenceID24" Condition="[out_AutoExtractionSuccess = False]" DisplayName="AutoExtraction Issue?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:WorkflowViewState.IdRef="FlowDecision_14">
+          <FlowDecision x:Name="__ReferenceID24" Condition="[out_AutoExtractionSuccess = False]" DisplayName="AutoExtraction Issue?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:Annotation.AnnotationText="AutoExtraction Issue? (Entry) — flowchart start: checks if out_AutoExtractionSuccess is already False before running business rule validations. True routes to log pre-existing failure; False proceeds to subtotal pass and total calculation." sap2010:WorkflowViewState.IdRef="FlowDecision_14">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -558,7 +558,7 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
             <FlowDecision.True>
-              <FlowStep x:Name="__ReferenceID17">
+              <FlowStep x:Name="__ReferenceID17" sap2010:Annotation.AnnotationText="AutoExtraction Already False — logs that out_AutoExtractionSuccess was pre-set to False before entering this workflow (config key LogMessage_ReceiptPostProcessing_AlreadySetFalse), then routes to assign extraction failure.">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <av:Point x:Key="ShapeLocation">50,284</av:Point>
@@ -579,7 +579,7 @@
               </FlowStep>
             </FlowDecision.True>
             <FlowDecision.False>
-              <FlowStep x:Name="__ReferenceID23">
+              <FlowStep x:Name="__ReferenceID23" sap2010:Annotation.AnnotationText="Subtotal Pass — logs that receipt subtotal passed validation (config key LogMessage_ReceiptPostProcessing_SubtotalPass), then proceeds to total calculation.">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <av:Point x:Key="ShapeLocation">440,14.5</av:Point>
@@ -595,7 +595,7 @@
                   </sap:WorkflowViewStateService.ViewState>
                 </ui:LogMessage>
                 <FlowStep.Next>
-                  <FlowStep x:Name="__ReferenceID20">
+                  <FlowStep x:Name="__ReferenceID20" sap2010:Annotation.AnnotationText="Total Calculation — calculates the final total from the extracted document fields and stores result in local variable &apos;total&apos; for comparison against the extracted Total Value field.">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <av:Point x:Key="ShapeLocation">438.8888888888889,117.16666666666666</av:Point>
@@ -633,7 +633,7 @@
           <x:Reference>__ReferenceID23</x:Reference>
         </Flowchart>
       </utam:MockActivity.MockedActivity>
-      <Sequence DisplayName="Mock sequence" sap:VirtualizedContainerService.HintSize="1148.8,1066.4" sap2010:WorkflowViewState.IdRef="">
+      <Sequence DisplayName="Mock sequence" sap:VirtualizedContainerService.HintSize="1148.8,1066.4" sap2010:WorkflowViewState.IdRef="" sap2010:Annotation.AnnotationText="MockActivity replacement sequence for the full post-processing flow variant 2 — provides a mock implementation of the receipt post-processing logic for testing.">
         <sap:WorkflowViewStateService.ViewState>
           <scg:Dictionary x:TypeArguments="x:String, x:Object">
             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -663,7 +663,7 @@
           <Flowchart.StartNode>
             <x:Reference>__ReferenceID12</x:Reference>
           </Flowchart.StartNode>
-          <FlowStep x:Name="__ReferenceID0">
+          <FlowStep x:Name="__ReferenceID0" sap2010:Annotation.AnnotationText="Mock - Assign Extraction Failure — mock test step: sets out_AutoExtractionSuccess to False, simulating a failed extraction result for mock test validation.">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <av:Point x:Key="ShapeLocation">19,590</av:Point>
@@ -679,7 +679,7 @@
               </Assign.Value>
             </Assign>
           </FlowStep>
-          <FlowDecision x:Name="__ReferenceID3" Condition="[Not total = CDec(documentFields(&quot;Total Value&quot;))]" DisplayName="Mock - Total Issue?" sap:VirtualizedContainerService.HintSize="106.4,87.2" sap2010:WorkflowViewState.IdRef="FlowDecision_21">
+          <FlowDecision x:Name="__ReferenceID3" Condition="[Not total = CDec(documentFields(&quot;Total Value&quot;))]" DisplayName="Mock - Total Issue?" sap:VirtualizedContainerService.HintSize="106.4,87.2" sap2010:Annotation.AnnotationText="Mock - Total Issue? — mock test: checks if calculated total does not match extracted &apos;Total Value&apos; field. True routes to assign failed test message then mock total failure; False proceeds to mock confidence field checks." sap2010:WorkflowViewState.IdRef="FlowDecision_21">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -690,7 +690,7 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
             <FlowDecision.True>
-              <FlowStep x:Name="__ReferenceID11">
+              <FlowStep x:Name="__ReferenceID11" sap2010:Annotation.AnnotationText="Mock - Assign Failed Test Message — mock test step: sets out_TestMessage to False to record that the total validation failed in this mock test scenario.">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <av:Point x:Key="ShapeLocation">249,350</av:Point>
@@ -707,7 +707,7 @@
                   </Assign.Value>
                 </Assign>
                 <FlowStep.Next>
-                  <FlowStep x:Name="__ReferenceID1">
+                  <FlowStep x:Name="__ReferenceID1" sap2010:Annotation.AnnotationText="Mock - Total Failure — mock test step: logs total amount mismatch (config key LogMessage_ReceiptPostProcessing_TotalFailure), then assigns extraction failure.">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <av:Point x:Key="ShapeLocation">10,354.5</av:Point>
@@ -730,7 +730,7 @@
               </FlowStep>
             </FlowDecision.True>
             <FlowDecision.False>
-              <FlowDecision x:Name="__ReferenceID8" Condition="[confidenceFields.Any(Function (confField) If(Not String.IsNullOrEmpty(documentFields(confField)) AndAlso Not io_ExtractionResults.ResultsDocument.Fields.Where(Function(field) field.FieldName.Equals(confField)).Select(Function(missing) missing.IsMissing.Equals(True))(0) AndAlso CDec(io_ExtractionResults.ResultsDocument.Fields.Where(Function(field) field.FieldName.Equals(confField)).Select(Function(actual_field) actual_field.Values.Select(Function(val) val.Confidence))(0)(0))*100 &lt; CDec(in_Config(confField+&quot;-Confidence&quot;)), True, False))]" DisplayName="Mock - Specific Fields Confidence?" sap:VirtualizedContainerService.HintSize="160,87.2" sap2010:WorkflowViewState.IdRef="FlowDecision_20">
+              <FlowDecision x:Name="__ReferenceID8" Condition="[confidenceFields.Any(Function (confField) If(Not String.IsNullOrEmpty(documentFields(confField)) AndAlso Not io_ExtractionResults.ResultsDocument.Fields.Where(Function(field) field.FieldName.Equals(confField)).Select(Function(missing) missing.IsMissing.Equals(True))(0) AndAlso CDec(io_ExtractionResults.ResultsDocument.Fields.Where(Function(field) field.FieldName.Equals(confField)).Select(Function(actual_field) actual_field.Values.Select(Function(val) val.Confidence))(0)(0))*100 &lt; CDec(in_Config(confField+&quot;-Confidence&quot;)), True, False))]" DisplayName="Mock - Specific Fields Confidence?" sap:VirtualizedContainerService.HintSize="160,87.2" sap2010:Annotation.AnnotationText="Mock - Specific Fields Confidence? — mock test: checks whether any specific confidence fields fall below their individual threshold. True routes to specific confidence failure log; False proceeds to other fields confidence check." sap2010:WorkflowViewState.IdRef="FlowDecision_20">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -741,7 +741,7 @@
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
                 <FlowDecision.True>
-                  <FlowStep x:Name="__ReferenceID5">
+                  <FlowStep x:Name="__ReferenceID5" sap2010:Annotation.AnnotationText="Mock - Specific Confidence Fields Failure — mock test step: logs names of specific confidence fields below threshold (config key LogMessage_ReceiptPostProcessing_ConfidenceFieldsFailure), then assigns extraction failure.">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <av:Point x:Key="ShapeLocation">10,424.5</av:Point>
@@ -762,7 +762,7 @@
                   </FlowStep>
                 </FlowDecision.True>
                 <FlowDecision.False>
-                  <FlowDecision x:Name="__ReferenceID9" Condition="[otherConfidenceFields.Any(Function(confField) If(Not String.IsNullOrEmpty(documentFields(confField)) AndAlso Not io_ExtractionResults.ResultsDocument.Fields.Where(Function(field) field.FieldName.Equals(confField)).Select(Function(missing) missing.IsMissing.Equals(True))(0) AndAlso CDec(io_ExtractionResults.ResultsDocument.Fields.Where(Function(field) field.FieldName.Equals(confField)).Select(Function(actual_field) actual_field.Values.Select(Function(val) val.Confidence))(0)(0))*100 &lt; CDec(in_Config(&quot;otherReceipt-Confidence&quot;)), True, False))]" DisplayName="Mock - Other Fields Confidence?" sap:VirtualizedContainerService.HintSize="160,87.2" sap2010:WorkflowViewState.IdRef="FlowDecision_19">
+                  <FlowDecision x:Name="__ReferenceID9" Condition="[otherConfidenceFields.Any(Function(confField) If(Not String.IsNullOrEmpty(documentFields(confField)) AndAlso Not io_ExtractionResults.ResultsDocument.Fields.Where(Function(field) field.FieldName.Equals(confField)).Select(Function(missing) missing.IsMissing.Equals(True))(0) AndAlso CDec(io_ExtractionResults.ResultsDocument.Fields.Where(Function(field) field.FieldName.Equals(confField)).Select(Function(actual_field) actual_field.Values.Select(Function(val) val.Confidence))(0)(0))*100 &lt; CDec(in_Config(&quot;otherReceipt-Confidence&quot;)), True, False))]" DisplayName="Mock - Other Fields Confidence?" sap:VirtualizedContainerService.HintSize="160,87.2" sap2010:Annotation.AnnotationText="Mock - Other Fields Confidence? — mock test: checks whether any other confidence fields fall below the general &apos;otherReceipt-Confidence&apos; threshold. True routes to other confidence failure; False assigns extraction success." sap2010:WorkflowViewState.IdRef="FlowDecision_19">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -773,7 +773,7 @@
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                     <FlowDecision.True>
-                      <FlowStep x:Name="__ReferenceID6">
+                      <FlowStep x:Name="__ReferenceID6" sap2010:Annotation.AnnotationText="Mock - Other Confidence Fields Failure — mock test step: logs names of other confidence fields below threshold (config key LogMessage_ReceiptPostProcessing_ConfidenceFieldsFailure), then assigns extraction failure.">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <av:Point x:Key="ShapeLocation">10,494.5</av:Point>
@@ -794,7 +794,7 @@
                       </FlowStep>
                     </FlowDecision.True>
                     <FlowDecision.False>
-                      <FlowStep x:Name="__ReferenceID2">
+                      <FlowStep x:Name="__ReferenceID2" sap2010:Annotation.AnnotationText="Mock - Assign Extraction Success — mock test step: sets out_AutoExtractionSuccess to True, indicating all mock receipt validations and confidence checks passed.">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <av:Point x:Key="ShapeLocation">809,640</av:Point>
@@ -818,7 +818,7 @@
           </FlowDecision>
           <x:Reference>__ReferenceID1</x:Reference>
           <x:Reference>__ReferenceID2</x:Reference>
-          <FlowDecision x:Name="__ReferenceID12" Condition="[out_AutoExtractionSuccess = False]" DisplayName="Mock - AutoExtraction Issue?" sap:VirtualizedContainerService.HintSize="158.4,87.2" sap2010:WorkflowViewState.IdRef="FlowDecision_22">
+          <FlowDecision x:Name="__ReferenceID12" Condition="[out_AutoExtractionSuccess = False]" DisplayName="Mock - AutoExtraction Issue?" sap:VirtualizedContainerService.HintSize="158.4,87.2" sap2010:Annotation.AnnotationText="Mock - AutoExtraction Issue? (Entry) — mock flowchart start: checks if out_AutoExtractionSuccess is already False. True routes to mock already-false log; False proceeds to mock subtotal pass and total calculation." sap2010:WorkflowViewState.IdRef="FlowDecision_22">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -829,7 +829,7 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
             <FlowDecision.True>
-              <FlowStep x:Name="__ReferenceID4">
+              <FlowStep x:Name="__ReferenceID4" sap2010:Annotation.AnnotationText="Mock - AutoExtraction Already False — mock test step: logs that out_AutoExtractionSuccess was pre-set to False before entering the mock validation workflow, then routes to assign extraction failure.">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <av:Point x:Key="ShapeLocation">10,284</av:Point>
@@ -850,7 +850,7 @@
               </FlowStep>
             </FlowDecision.True>
             <FlowDecision.False>
-              <FlowStep x:Name="__ReferenceID10">
+              <FlowStep x:Name="__ReferenceID10" sap2010:Annotation.AnnotationText="Mock - Subtotal Pass — mock test step: logs that receipt subtotal passed validation (config key LogMessage_ReceiptPostProcessing_SubtotalPass), then proceeds to mock total calculation.">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <av:Point x:Key="ShapeLocation">440,14.5</av:Point>
@@ -866,7 +866,7 @@
                   </sap:WorkflowViewStateService.ViewState>
                 </ui:LogMessage>
                 <FlowStep.Next>
-                  <FlowStep x:Name="__ReferenceID7">
+                  <FlowStep x:Name="__ReferenceID7" sap2010:Annotation.AnnotationText="Mock - Total Calculation — mock test step: calculates the final total from extracted document fields; stores result in &apos;total&apos; variable for mock validation comparison against the Total Value field.">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <av:Point x:Key="ShapeLocation">409,100</av:Point>

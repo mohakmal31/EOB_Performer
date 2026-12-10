@@ -110,7 +110,7 @@
     <ui:LogMessage DisplayName="Log Message - LockFile" sap:VirtualizedContainerService.HintSize="450,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[in_Config(&quot;LogMessage_LockFile&quot;) + out_KeywordLockName +Environment.NewLine + in_Config(&quot;logKey&quot;)]" />
     <ui:InterruptibleWhile CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="While the lock file doesn't exist yet, rename the current classifier file and wait one second. &#xA;&#xA;This will repeat in case there was a hidden error." Condition="[not IO.File.Exists(out_KeywordLockName)]" DisplayName="While Lock file" sap:VirtualizedContainerService.HintSize="450,616.6666666666666" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1">
       <ui:InterruptibleWhile.Body>
-        <Sequence DisplayName="Body of While Loop" sap:VirtualizedContainerService.HintSize="416,399.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_2">
+        <Sequence sap2010:Annotation.AnnotationText="Copies the keyword classifier file to the lock-named path, then waits 1 second. The while loop repeats until the lock file exists, ensuring the original is duplicated before exclusive editing begins." DisplayName="Body of While Loop" sap:VirtualizedContainerService.HintSize="416,399.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_2">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>

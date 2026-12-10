@@ -142,7 +142,7 @@
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:String" Name="sheet" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="535.3333333333334,656" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="535.3333333333334,656" sap2010:Annotation.AnnotationText="Processes one configuration sheet: reads all rows into a DataTable, then iterates each row and adds non-empty Name/Value pairs to the out_Config dictionary. Skips rows where Name is blank." sap2010:WorkflowViewState.IdRef="Sequence_2">
             <Sequence.Variables>
               <Variable x:TypeArguments="sd:DataTable" sap2010:Annotation.AnnotationText="Intermediary DataTable structure used for reading from the configuration file." Name="configDT" />
             </Sequence.Variables>
@@ -170,7 +170,7 @@
                       </Assign>
                     </If.Then>
                     <If.Else>
-                      <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_4" />
+                      <Sequence sap2010:Annotation.AnnotationText="Row has an empty or whitespace Name. No action taken; row is skipped." DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_4" />
                     </If.Else>
                   </If>
                 </ActivityAction>

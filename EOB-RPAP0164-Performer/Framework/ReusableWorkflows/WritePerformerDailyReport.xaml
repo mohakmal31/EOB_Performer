@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="WritePerformerDailyReport" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="WritePerformerDailyReport" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:String))" />
     <x:Property Name="in_TCN" Type="InArgument(x:String)" />
@@ -12,10 +12,13 @@
   <sap2010:WorkflowViewState.IdRef>WritePerformerDailyReport_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
       <x:String>System</x:String>
       <x:String>System.Activities</x:String>
       <x:String>System.Activities.Statements</x:String>
       <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
       <x:String>System.Data</x:String>
       <x:String>System.IO</x:String>
       <x:String>System.Linq</x:String>
@@ -28,17 +31,20 @@
       <AssemblyReference>System</AssemblyReference>
       <AssemblyReference>System.Activities</AssemblyReference>
       <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
       <AssemblyReference>System.Core</AssemblyReference>
       <AssemblyReference>System.Data</AssemblyReference>
       <AssemblyReference>System.Data.Common</AssemblyReference>
       <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
       <AssemblyReference>System.Private.CoreLib</AssemblyReference>
       <AssemblyReference>UiPath.Excel</AssemblyReference>
       <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
       <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Write Performer Daily Report" sap:VirtualizedContainerService.HintSize="880,1240" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Writes or appends a row to the daily Performer Excel report for this robot. Validates config and robot name, determines today's report file path under RPAP0164_DailyReportsFolder\Performer, and either appends a row to an existing workbook or creates a new one. Each row records DateTime, TCN, Repo Key, Robot Name, Status, and Details." DisplayName="Write Performer Daily Report" sap:VirtualizedContainerService.HintSize="880,1240" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="ui:CurrentJobInfo" Name="jobData" />
       <Variable x:TypeArguments="x:String" Name="reportFolderPath" />
@@ -47,6 +53,11 @@
       <Variable x:TypeArguments="x:Boolean" Name="reportExists" />
       <Variable x:TypeArguments="sd:DataTable" Name="reportData" />
     </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
     <If Condition="[in_Config Is Nothing OrElse Not in_Config.ContainsKey(&quot;RPAP0164_DailyReportsFolder&quot;) OrElse String.IsNullOrWhiteSpace(in_Config(&quot;RPAP0164_DailyReportsFolder&quot;))]" DisplayName="Validate Daily Reports Config" sap:VirtualizedContainerService.HintSize="846,272" sap2010:WorkflowViewState.IdRef="If_Config">
       <If.Then>
         <Throw Exception="[New Exception(&quot;RPAP0164_DailyReportsFolder is not configured.&quot;)]" sap:VirtualizedContainerService.HintSize="334,48" sap2010:WorkflowViewState.IdRef="Throw_Config" />
@@ -60,7 +71,7 @@
         <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(in_Config("RPAP0164_DailyReportsFolder"), "Performer")]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:CreateDirectory ContinueOnError="{x:Null}" DisplayName="Create Performer Reports Folder" sap:VirtualizedContainerService.HintSize="846,123" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Output="{x:Null}" Path="[reportFolderPath]" />
+    <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Performer Reports Folder" sap:VirtualizedContainerService.HintSize="846,123" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Path="[reportFolderPath]" />
     <ui:GetCurrentJobInfo DisplayName="Get Current Job Info" sap:VirtualizedContainerService.HintSize="846,57" sap2010:WorkflowViewState.IdRef="GetCurrentJobInfo_1" Result="[jobData]" />
     <If Condition="[jobData Is Nothing OrElse String.IsNullOrWhiteSpace(jobData.RobotName)]" DisplayName="Validate Robot Name" sap:VirtualizedContainerService.HintSize="846,272" sap2010:WorkflowViewState.IdRef="If_RobotName">
       <If.Then>
@@ -86,11 +97,11 @@
     <ui:FileExistsX DisplayName="Check Performer Report Exists" Exists="[reportExists]" sap:VirtualizedContainerService.HintSize="846,168" sap2010:WorkflowViewState.IdRef="FileExistsX_1" Path="[reportFilePath]" />
     <If Condition="[reportExists]" DisplayName="Create or Append Performer Report" sap:VirtualizedContainerService.HintSize="846,468" sap2010:WorkflowViewState.IdRef="If_ReportExists">
       <If.Then>
-        <Sequence DisplayName="Append Report" sap:VirtualizedContainerService.HintSize="416,250" sap2010:WorkflowViewState.IdRef="Sequence_Append">
+        <Sequence sap2010:Annotation.AnnotationText="Report file already exists - reads existing data, appends a new transaction row (if in_Status is set), and writes the updated DataTable back to the same workbook." DisplayName="Append Report" sap:VirtualizedContainerService.HintSize="416,250" sap2010:WorkflowViewState.IdRef="Sequence_Append">
           <ui:ReadRange Range="{x:Null}" WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[reportData]" DisplayName="Read Performer Report" sap:VirtualizedContainerService.HintSize="382,120" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="Performer Daily Report" WorkbookPath="[reportFilePath]" />
           <If Condition="[Not String.IsNullOrWhiteSpace(in_Status)]" DisplayName="Append Transaction Row" sap:VirtualizedContainerService.HintSize="382,210" sap2010:WorkflowViewState.IdRef="If_AppendRow">
             <If.Then>
-              <Sequence DisplayName="Add and Save Row" sap:VirtualizedContainerService.HintSize="348,160" sap2010:WorkflowViewState.IdRef="Sequence_AddExisting">
+              <Sequence sap2010:Annotation.AnnotationText="Adds a new data row with the current transaction details to the existing report DataTable, then writes the full DataTable back to the Excel workbook." DisplayName="Add and Save Row" sap:VirtualizedContainerService.HintSize="348,160" sap2010:WorkflowViewState.IdRef="Sequence_AddExisting">
                 <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), If(in_TCN, String.Empty), If(in_RepoKey, String.Empty), jobData.RobotName, in_Status, If(in_Details, String.Empty)}]" DataTable="[reportData]" DisplayName="Add Performer Report Row" sap:VirtualizedContainerService.HintSize="314,120" sap2010:WorkflowViewState.IdRef="AddDataRow_Existing" />
                 <ui:WriteRange WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[reportData]" DisplayName="Save Performer Report" sap:VirtualizedContainerService.HintSize="314,120" sap2010:WorkflowViewState.IdRef="WriteRange_Existing" SheetName="Performer Daily Report" StartingCell="A1" WorkbookPath="[reportFilePath]" />
               </Sequence>
@@ -99,7 +110,7 @@
         </Sequence>
       </If.Then>
       <If.Else>
-        <Sequence DisplayName="Create Report" sap:VirtualizedContainerService.HintSize="416,368" sap2010:WorkflowViewState.IdRef="Sequence_Create">
+        <Sequence sap2010:Annotation.AnnotationText="Report file does not yet exist - builds a new DataTable with the standard columns, optionally adds the first transaction row (if in_Status is set), and writes the new workbook to disk." DisplayName="Create Report" sap:VirtualizedContainerService.HintSize="416,368" sap2010:WorkflowViewState.IdRef="Sequence_Create">
           <ui:BuildDataTable DataTable="[reportData]" DisplayName="Build Performer Report Table" sap:VirtualizedContainerService.HintSize="382,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;              &lt;xs:sequence&gt;&#xA;                &lt;xs:element name=&quot;DateTime&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;TCN&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Repo_x0020_Key&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Robot_x0020_Name&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Status&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Details&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;              &lt;/xs:sequence&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;&lt;/NewDataSet&gt;" />
           <If Condition="[Not String.IsNullOrWhiteSpace(in_Status)]" DisplayName="Add First Transaction Row" sap:VirtualizedContainerService.HintSize="382,210" sap2010:WorkflowViewState.IdRef="If_FirstRow">
             <If.Then>

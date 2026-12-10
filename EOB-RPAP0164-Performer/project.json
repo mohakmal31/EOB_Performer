@@ -5,7 +5,7 @@
   "main": "Main-ActionCenter.xaml",
   "dependencies": {
     "DataNet.Activities": "[1.0.29]",
-    "eCams.Web.Activities": "[1.0.96]",
+    "eCams.Web.Activities": "[1.0.108]",
     "SystemExceptionEmail": "[1.0.4]",
     "UiPath.DocumentUnderstanding.ML.Activities": "[2.3.0]",
     "UiPath.Excel.Activities": "[2.24.3]",

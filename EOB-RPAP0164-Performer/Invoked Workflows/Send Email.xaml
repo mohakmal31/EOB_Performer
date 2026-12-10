@@ -122,7 +122,7 @@
       <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Send_Email" sap:VirtualizedContainerService.HintSize="1194.6666666666667,1744.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Sends an email using the VA COE notification library (VA_COE_LIB_Notification). Switches between SendEmailWithAttachments and SendEmail based on in_AttachmentsExist. Email credentials (App Secret, Application ID, Tenant ID, etc.) are read from in_Config. Logs send status and status message on completion." DisplayName="Send_Email" sap:VirtualizedContainerService.HintSize="1194.6666666666667,1744.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
