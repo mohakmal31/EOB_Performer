@@ -128,6 +128,7 @@
             <Sequence.Variables>
               <Variable x:TypeArguments="sd:DataTable" sap2010:Annotation.AnnotationText="Intermediary DataTable structure used for reading from the configuration file." Name="configDT" />
               <Variable x:TypeArguments="x:Object" sap2010:Annotation.AnnotationText="Used for retrieving the assets values from Orchestrator." Name="assetValue" />
+              <Variable x:TypeArguments="sd:DataTable" sap2010:Annotation.AnnotationText="DataTable used for reading asset values directly from the Assets sheet of the Config file." Name="assetsDT" />
             </Sequence.Variables>
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -226,6 +227,34 @@
                     <If.Else>
                       <Sequence sap2010:Annotation.AnnotationText="Empty else branch — no action required when the row does not meet asset processing criteria (empty Name or Asset value, or AssetType is not 'Asset')." DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_9" />
                     </If.Else>
+                  </If>
+                </ActivityAction>
+              </ui:ForEachRow.Body>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:ForEachRow>
+            <ui:ReadRange Range="{x:Null}" WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[assetsDT]" DisplayName="Read asset values from Assets sheet" sap:VirtualizedContainerService.HintSize="574.6666666666666,120" sap2010:WorkflowViewState.IdRef="ReadRange_AssetsSheet" SheetName="[in_AssetsSheet]" WorkbookPath="[in_ConfigFile]" />
+            <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[assetsDT]" DisplayName="For each row - Load Assets from Config File" sap:VirtualizedContainerService.HintSize="574.6666666666666,500" sap2010:WorkflowViewState.IdRef="ForEachRow_AssetsSheet">
+              <ui:ForEachRow.Body>
+                <ActivityAction x:TypeArguments="sd:DataRow">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="sd:DataRow" Name="assetRow" />
+                  </ActivityAction.Argument>
+                  <If Condition="[Not String.IsNullOrWhiteSpace(assetRow(&quot;Name&quot;).ToString) AndAlso Not String.IsNullOrWhiteSpace(assetRow(&quot;Asset&quot;).ToString)]" DisplayName="If row has Name and Asset value" sap2010:WorkflowViewState.IdRef="If_AssetsSheet_Condition">
+                    <If.Then>
+                      <Assign DisplayName="Store Asset value in Config" sap2010:WorkflowViewState.IdRef="Assign_StoreAssetFromSheet">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:Object">[io_Config(assetRow("Name").ToString.Trim)]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:Object">[assetRow("Asset").ToString]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                    </If.Then>
                   </If>
                 </ActivityAction>
               </ui:ForEachRow.Body>
