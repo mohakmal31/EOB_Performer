@@ -238,22 +238,53 @@
               </sap:WorkflowViewStateService.ViewState>
             </ui:ForEachRow>
             <ui:ReadRange Range="{x:Null}" WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[assetsDT]" DisplayName="Read asset values from Assets sheet" sap:VirtualizedContainerService.HintSize="574.6666666666666,120" sap2010:WorkflowViewState.IdRef="ReadRange_AssetsSheet" SheetName="[in_AssetsSheet]" WorkbookPath="[in_ConfigFile]" />
-            <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[assetsDT]" DisplayName="For each row - Load Assets from Config File" sap:VirtualizedContainerService.HintSize="574.6666666666666,500" sap2010:WorkflowViewState.IdRef="ForEachRow_AssetsSheet">
+            <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[assetsDT]" DisplayName="For each row - Get Assets from Assets Sheet" sap:VirtualizedContainerService.HintSize="574.6666666666666,900" sap2010:WorkflowViewState.IdRef="ForEachRow_AssetsSheet">
               <ui:ForEachRow.Body>
                 <ActivityAction x:TypeArguments="sd:DataRow">
                   <ActivityAction.Argument>
                     <DelegateInArgument x:TypeArguments="sd:DataRow" Name="assetRow" />
                   </ActivityAction.Argument>
-                  <If Condition="[Not String.IsNullOrWhiteSpace(assetRow(&quot;Name&quot;).ToString) AndAlso Not String.IsNullOrWhiteSpace(assetRow(&quot;Asset&quot;).ToString)]" DisplayName="If row has Name and Asset value" sap2010:WorkflowViewState.IdRef="If_AssetsSheet_Condition">
+                  <If Condition="[Not String.IsNullOrWhiteSpace(assetRow(&quot;Name&quot;).ToString) AndAlso Not String.IsNullOrWhiteSpace(assetRow(&quot;Asset&quot;).ToString)]" DisplayName="Process Assets sheet row" sap2010:WorkflowViewState.IdRef="If_AssetsSheet_Condition">
                     <If.Then>
-                      <Assign DisplayName="Store Asset value in Config" sap2010:WorkflowViewState.IdRef="Assign_StoreAssetFromSheet">
-                        <Assign.To>
-                          <OutArgument x:TypeArguments="x:Object">[io_Config(assetRow("Name").ToString.Trim)]</OutArgument>
-                        </Assign.To>
-                        <Assign.Value>
-                          <InArgument x:TypeArguments="x:Object">[assetRow("Asset").ToString]</InArgument>
-                        </Assign.Value>
-                      </Assign>
+                      <TryCatch DisplayName="Try Catch - Get Asset from Assets Sheet" sap2010:WorkflowViewState.IdRef="TryCatch_AssetsSheet">
+                        <TryCatch.Try>
+                          <Sequence DisplayName="Get asset value from Assets sheet" sap2010:WorkflowViewState.IdRef="Sequence_AssetsSheet_Get">
+                            <ui:GetRobotAsset AssetName="[assetRow(&quot;Asset&quot;).ToString]" CacheStrategy="None" DisplayName="Get Asset Value - Assets Sheet" FolderPath="[assetRow(&quot;OrchestratorAssetFolder&quot;).ToString]" sap2010:WorkflowViewState.IdRef="GetRobotAsset_AssetsSheet">
+                              <ui:GetRobotAsset.TimeoutMS>
+                                <InArgument x:TypeArguments="x:Int32" />
+                              </ui:GetRobotAsset.TimeoutMS>
+                              <ui:GetRobotAsset.Value>
+                                <OutArgument x:TypeArguments="x:Object">[assetValue]</OutArgument>
+                              </ui:GetRobotAsset.Value>
+                            </ui:GetRobotAsset>
+                            <Assign DisplayName="Assign - Store Asset Value in Config" sap2010:WorkflowViewState.IdRef="Assign_AssetsSheet_Store">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:String">[io_Config(assetRow("Name").ToString.Trim)]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:String">[assetValue.ToString]</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                          </Sequence>
+                        </TryCatch.Try>
+                        <TryCatch.Catches>
+                          <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch_AssetsSheet">
+                            <ActivityAction x:TypeArguments="s:Exception">
+                              <ActivityAction.Argument>
+                                <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                              </ActivityAction.Argument>
+                              <If Condition="[Not io_Config.Keys.Contains(assetRow(&quot;Name&quot;).ToString.Trim) OrElse String.IsNullOrWhiteSpace(io_Config(assetRow(&quot;Name&quot;).ToString.Trim))]" DisplayName="If asset value is missing" sap2010:WorkflowViewState.IdRef="If_AssetsSheet_Missing">
+                                <If.Then>
+                                  <Sequence DisplayName="Asset Failed to Load Sequence" sap2010:WorkflowViewState.IdRef="Sequence_AssetsSheet_Error">
+                                    <ui:LogMessage DisplayName="Log Message - Error - Asset Failed To Load" sap2010:WorkflowViewState.IdRef="LogMessage_AssetsSheet_Error" Level="Error" Message="[io_Config(&quot;ErrorMessage_AssetFailedToLoad&quot;) + &quot; &quot; + assetRow(&quot;Asset&quot;).ToString]" />
+                                    <Throw DisplayName="Throw AssetFailedToLoad Exception" Exception="[new Exception(io_Config(&quot;ErrorMessage_AssetFailedToLoad&quot;) + &quot; &quot; + assetRow(&quot;Asset&quot;).ToString)]" sap2010:WorkflowViewState.IdRef="Throw_AssetsSheet" />
+                                  </Sequence>
+                                </If.Then>
+                              </If>
+                            </ActivityAction>
+                          </Catch>
+                        </TryCatch.Catches>
+                      </TryCatch>
                     </If.Then>
                   </If>
                 </ActivityAction>
