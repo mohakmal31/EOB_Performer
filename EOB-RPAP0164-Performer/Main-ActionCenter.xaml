@@ -184,7 +184,7 @@
       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
     </scg:Dictionary>
   </sap:WorkflowViewStateService.ViewState>
-  <Sequence sap2010:Annotation.AnnotationText="Root workflow sequence for the Action Center DU pipeline.&#xA;Loads and copies the config file, reads Settings/Constants,&#xA;then runs the DU classification and extraction HITL loop for each transaction item." DisplayName="Main Sequence - Action Center" sap:VirtualizedContainerService.HintSize="1834.6666666666667,3393.3333333333335" sap2010:WorkflowViewState.IdRef="Sequence_9">
+  <Sequence sap2010:Annotation.AnnotationText="Root workflow sequence for the Action Center DU pipeline.&#xA;Loads and copies the config file, reads Settings/Constants,&#xA;then runs the DU classification and extraction HITL loop for each transaction item." DisplayName="Main Sequence - Action Center" sap:VirtualizedContainerService.HintSize="1538.6666666666667,3378.6666666666665" sap2010:WorkflowViewState.IdRef="Sequence_9">
     <Sequence.Variables>
       <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" sap2010:Annotation.AnnotationText="Dictionary structure to store configuration data of the process (settings, constants and assets)." Name="config" />
       <Variable x:TypeArguments="x:Int32" sap2010:Annotation.AnnotationText="Used to control the number of attempts of retrying in case of a system exception." Name="maxAttempts" />
@@ -208,15 +208,15 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <If Condition="[String.IsNullOrEmpty(in_ConfigFileLocation)]" DisplayName="If Config File Argument Empty" sap:VirtualizedContainerService.HintSize="638.6666666666666,567.3333333333334" sap2010:WorkflowViewState.IdRef="If_11">
+    <If Condition="[String.IsNullOrEmpty(in_ConfigFileLocation)]" DisplayName="If Config File Argument Empty" sap:VirtualizedContainerService.HintSize="638.6666666666666,565.3333333333334" sap2010:WorkflowViewState.IdRef="If_11">
       <If.Then>
-        <Sequence sap2010:Annotation.AnnotationText="Config file location not provided as argument — retrieves the config file path from the Orchestrator asset RPAP0164_ConfigFileLocation in the VA/AIPO/RPAP0164 folder." DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,227.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_103">
+        <Sequence sap2010:Annotation.AnnotationText="Config file location not provided as argument — retrieves the config file path from the Orchestrator asset RPAP0164_ConfigFileLocation in the VA/AIPO/RPAP0164 folder." DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,226.66666666666666" sap2010:WorkflowViewState.IdRef="Sequence_103">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="RPAP0164_ConfigFileLocation" CacheStrategy="None" DisplayName="Get Asset" FolderPath="VA/AIPO/RPAP0164" sap:VirtualizedContainerService.HintSize="382,167.33333333333334" sap2010:WorkflowViewState.IdRef="GetRobotAsset_1">
+          <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="RPAP0164_ConfigFileLocation" CacheStrategy="None" DisplayName="Get Asset" FolderPath="VA/AIPO/RPAP0164" sap:VirtualizedContainerService.HintSize="382,166.66666666666666" sap2010:WorkflowViewState.IdRef="GetRobotAsset_1">
             <ui:GetRobotAsset.Value>
               <OutArgument x:TypeArguments="x:String">[originalConfigFileLocation]</OutArgument>
             </ui:GetRobotAsset.Value>
@@ -224,13 +224,13 @@
         </Sequence>
       </If.Then>
       <If.Else>
-        <Sequence sap2010:Annotation.AnnotationText="Config file location was provided as an argument — assigns in_ConfigFileLocation to originalConfigFileLocation for use throughout the workflow." DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,168" sap2010:WorkflowViewState.IdRef="Sequence_104">
+        <Sequence sap2010:Annotation.AnnotationText="Config file location was provided as an argument — assigns in_ConfigFileLocation to originalConfigFileLocation for use throughout the workflow." DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,167.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_104">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Assign sap:VirtualizedContainerService.HintSize="434,108" sap2010:WorkflowViewState.IdRef="Assign_55">
+          <Assign sap:VirtualizedContainerService.HintSize="434,107.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_55">
             <Assign.To>
               <OutArgument x:TypeArguments="x:String">[originalConfigFileLocation]</OutArgument>
             </Assign.To>
@@ -241,8 +241,8 @@
         </Sequence>
       </If.Else>
     </If>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="638.6666666666666,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_96" Message="[&quot;Using Config File: &quot; + originalConfigFileLocation]" />
-    <Sequence sap2010:Annotation.AnnotationText="Copies the original config Excel file to a user-and-job-specific&#xA;path in the temp folder so each robot run has its own isolated config copy.&#xA;Filename pattern: {Username}_{ProcessName}_Config.xlsx" DisplayName="Copy Config File" sap:VirtualizedContainerService.HintSize="638.6666666666666,1139.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_102">
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="638.6666666666666,175.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_96" Message="[&quot;Using Config File: &quot; + originalConfigFileLocation]" />
+    <Sequence sap2010:Annotation.AnnotationText="Copies the original config Excel file to a user-and-job-specific&#xA;path in the temp folder so each robot run has its own isolated config copy.&#xA;Filename pattern: {Username}_{ProcessName}_Config.xlsx" DisplayName="Copy Config File" sap:VirtualizedContainerService.HintSize="638.6666666666666,1134.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_102">
       <Sequence.Variables>
         <Variable x:TypeArguments="x:String" Name="str0164TempFolderLocation" />
         <Variable x:TypeArguments="ui:CurrentJobInfo" Name="jobData" />
@@ -254,8 +254,8 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
       <ui:GetCurrentJobInfo DisplayName="Get Current Job Info" sap:VirtualizedContainerService.HintSize="434,57.333333333333336" sap2010:WorkflowViewState.IdRef="GetCurrentJobInfo_1" Result="[jobData]" />
-      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_94" Message="[&quot;Started 'Copy Config Original'&quot;]" />
-      <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="RPAP0164_TempFolderLocation" CacheStrategy="None" DisplayName="Get Asset" FolderPath="VA/AIPO/RPAP0164" sap:VirtualizedContainerService.HintSize="434,176.66666666666666" sap2010:WorkflowViewState.IdRef="GetRobotAsset_2">
+      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,175.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_94" Message="[&quot;Started 'Copy Config Original'&quot;]" />
+      <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="RPAP0164_TempFolderLocation" CacheStrategy="None" DisplayName="Get Asset" FolderPath="VA/AIPO/RPAP0164" sap:VirtualizedContainerService.HintSize="434,176" sap2010:WorkflowViewState.IdRef="GetRobotAsset_2">
         <ui:GetRobotAsset.Value>
           <OutArgument x:TypeArguments="x:String">[str0164TempFolderLocation]</OutArgument>
         </ui:GetRobotAsset.Value>
@@ -284,7 +284,7 @@
           </scg:Dictionary>
         </sap:WorkflowViewStateService.ViewState>
       </ui:CommentOut>
-      <Assign sap:VirtualizedContainerService.HintSize="434,117.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_52">
+      <Assign sap:VirtualizedContainerService.HintSize="434,116.66666666666667" sap2010:WorkflowViewState.IdRef="Assign_52">
         <Assign.To>
           <OutArgument x:TypeArguments="x:String">[str_NewFilePathOnly]</OutArgument>
         </Assign.To>
@@ -292,7 +292,7 @@
           <InArgument x:TypeArguments="x:String">[str0164TempFolderLocation]</InArgument>
         </Assign.Value>
       </Assign>
-      <Assign sap:VirtualizedContainerService.HintSize="434,117.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_53">
+      <Assign sap:VirtualizedContainerService.HintSize="434,116.66666666666667" sap2010:WorkflowViewState.IdRef="Assign_53">
         <Assign.To>
           <OutArgument x:TypeArguments="x:String">[str_NewFileNameOnly]</OutArgument>
         </Assign.To>
@@ -308,9 +308,9 @@
           <OutArgument x:TypeArguments="x:String" x:Key="out_NewCopiedFile">[configFileLocation]</OutArgument>
         </ui:InvokeWorkflowFile.Arguments>
       </ui:InvokeWorkflowFile>
-      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,167.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_95" Message="[&quot;Completed 'Copy Config Original'&quot;]" />
+      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,166" sap2010:WorkflowViewState.IdRef="LogMessage_95" Message="[&quot;Completed 'Copy Config Original'&quot;]" />
     </Sequence>
-    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Read the config file first; all Log &amp; Exception messages are defined there" DisplayName="ReadConfigFile" sap:VirtualizedContainerService.HintSize="638.6666666666666,222.66666666666666" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_65" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\00_ReadConfigFile.xaml">
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Read the config file first; all Log &amp; Exception messages are defined there" DisplayName="ReadConfigFile" sap:VirtualizedContainerService.HintSize="638.6666666666666,221.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_65" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\00_ReadConfigFile.xaml">
       <ui:InvokeWorkflowFile.Arguments>
         <InArgument x:TypeArguments="x:String" x:Key="in_ConfigFile">[configFileLocation]</InArgument>
         <InArgument x:TypeArguments="s:String[]" x:Key="in_ConfigSheets">[{"Settings", "Constants"}]</InArgument>
@@ -335,8 +335,8 @@
         <InArgument x:TypeArguments="x:String" x:Key="in_Details">[String.Empty]</InArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
-    <ui:KillProcess ContinueOnError="{x:Null}" Process="{x:Null}" AppliesTo="OnlyCurrentUser" DisplayName="Kill Process" sap:VirtualizedContainerService.HintSize="638.6666666666666,176.66666666666666" sap2010:WorkflowViewState.IdRef="KillProcess_2" ProcessName="msedge" />
-    <TryCatch DisplayName="Try Catch - Process File" sap:VirtualizedContainerService.HintSize="638.6666666666666,910.6666666666666" sap2010:WorkflowViewState.IdRef="TryCatch_3">
+    <ui:KillProcess ContinueOnError="{x:Null}" Process="{x:Null}" AppliesTo="OnlyCurrentUser" DisplayName="Kill Process" sap:VirtualizedContainerService.HintSize="638.6666666666666,175.33333333333334" sap2010:WorkflowViewState.IdRef="KillProcess_2" ProcessName="msedge" />
+    <TryCatch DisplayName="Try Catch - Process File" sap:VirtualizedContainerService.HintSize="638.6666666666666,906.6666666666666" sap2010:WorkflowViewState.IdRef="TryCatch_3">
       <TryCatch.Variables>
         <Variable x:TypeArguments="x:String" Name="originalTifFilePath" />
         <Variable x:TypeArguments="x:Boolean" Name="TifFileFound" />
@@ -348,7 +348,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
       <TryCatch.Try>
-        <Flowchart sap2010:Annotation.AnnotationText="Top-level Document Understanding flowchart for a single file. Orchestrates the full DU pipeline: digitize, classify, classify BRV, train classifiers, then loops over each detected document to extract, validate, train extractors, and export results." DisplayName="File Processing Flowchart" sap:VirtualizedContainerService.HintSize="830,229.3733333333333" sap2010:WorkflowViewState.IdRef="Flowchart_10">
+        <Flowchart sap2010:Annotation.AnnotationText="Top-level Document Understanding flowchart for a single file. Orchestrates the full DU pipeline: digitize, classify, classify BRV, train classifiers, then loops over each detected document to extract, validate, train extractors, and export results." DisplayName="File Processing Flowchart" sap:VirtualizedContainerService.HintSize="1555.9999999999998,775.3733333333332" sap2010:WorkflowViewState.IdRef="Flowchart_10">
           <Flowchart.Variables>
             <Variable x:TypeArguments="p:DocumentTaxonomy" sap2010:Annotation.AnnotationText="Stores the project taxonomy against which the documents can be processed." Name="docTaxonomy" />
             <Variable x:TypeArguments="x:String" sap2010:Annotation.AnnotationText="The text extracted from the target document." Name="docText" />
@@ -716,13 +716,14 @@ Replace("{{ExceptionSource}}", "Deny In eCams")]</InArgument>
                                                 <av:Size x:Key="ShapeSize">110,70</av:Size>
                                               </scg:Dictionary>
                                             </sap:WorkflowViewStateService.ViewState>
-                                            <Sequence sap2010:Annotation.AnnotationText="Finalizes a successful transaction: runs end-process cleanup&#xA;and queue item status update, writes the daily success report entry,&#xA;and closes the browser process (msedge)." DisplayName="End Process and Report" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="Sequence_DailyReportSuccess">
+                                            <Sequence sap2010:Annotation.AnnotationText="Finalizes a successful transaction: runs end-process cleanup&#xA;and queue item status update, writes the daily success report entry,&#xA;and closes the browser process (msedge)." DisplayName="End Process and Report" sap:VirtualizedContainerService.HintSize="450.00000000000006,580.6666666666666" sap2010:WorkflowViewState.IdRef="Sequence_DailyReportSuccess">
                                               <sap:WorkflowViewStateService.ViewState>
                                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                  <x:Boolean x:Key="IsAnnotationDocked">False</x:Boolean>
                                                 </scg:Dictionary>
                                               </sap:WorkflowViewStateService.ViewState>
-                                              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Post-export &amp;&#xA;Set Transaction Status (Success) &amp;&#xA;Process Cleanup" DisplayName="EndProcess" sap:VirtualizedContainerService.HintSize="450,177.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_78" LogEntry="No" LogExit="WithArguments" UnSafe="False" WorkflowFileName="Framework\80_EndProcess.xaml">
+                                              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Post-export &amp;&#xA;Set Transaction Status (Success) &amp;&#xA;Process Cleanup" DisplayName="EndProcess" sap:VirtualizedContainerService.HintSize="416,177.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_78" LogEntry="No" LogExit="WithArguments" UnSafe="False" WorkflowFileName="Framework\80_EndProcess.xaml">
                                                 <ui:InvokeWorkflowFile.Arguments>
                                                   <InArgument x:TypeArguments="ui:QueueItem" x:Key="in_TransactionItem">[TransactionItem]</InArgument>
                                                   <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[config]</InArgument>
@@ -736,32 +737,21 @@ Replace("{{ExceptionSource}}", "Deny In eCams")]</InArgument>
                                                   </scg:Dictionary>
                                                 </sap:WorkflowViewStateService.ViewState>
                                               </ui:InvokeWorkflowFile>
-                                              <ui:RetryScope RetriedExceptionsLogLevel="{x:Null}" DisplayName="Retry Scope" sap:VirtualizedContainerService.HintSize="450,461.3333333333333" sap2010:WorkflowViewState.IdRef="RetryScope_2" LogRetriedExceptions="True" NumberOfRetries="3" RetryInterval="00:00:05">
-                                                <ui:RetryScope.ActivityBody>
-                                                  <ActivityAction>
-                                                    <Sequence sap2010:Annotation.AnnotationText="Retry body for writing the performer daily success report — invokes WritePerformerDailyReport with the current TCN, Repo Key, and Success status." DisplayName="Action" sap:VirtualizedContainerService.HintSize="416,228" sap2010:WorkflowViewState.IdRef="Sequence_132">
-                                                      <sap:WorkflowViewStateService.ViewState>
-                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                        </scg:Dictionary>
-                                                      </sap:WorkflowViewStateService.ViewState>
-                                                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Writes a successful transaction entry to the performer daily report log file." DisplayName="Write Performer Success Report" sap:VirtualizedContainerService.HintSize="382,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_DailyReportSuccess" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ReusableWorkflows\WritePerformerDailyReport.xaml">
-                                                        <ui:InvokeWorkflowFile.Arguments>
-                                                          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[config]</InArgument>
-                                                          <InArgument x:TypeArguments="x:String" x:Key="in_TCN">[currentTCN]</InArgument>
-                                                          <InArgument x:TypeArguments="x:String" x:Key="in_RepoKey">[currentRepoKey]</InArgument>
-                                                          <InArgument x:TypeArguments="x:String" x:Key="in_Status">Success</InArgument>
-                                                          <InArgument x:TypeArguments="x:String" x:Key="in_Details">[String.Empty]</InArgument>
-                                                        </ui:InvokeWorkflowFile.Arguments>
-                                                      </ui:InvokeWorkflowFile>
-                                                    </Sequence>
-                                                  </ActivityAction>
-                                                </ui:RetryScope.ActivityBody>
-                                                <ui:RetryScope.Condition>
-                                                  <ActivityFunc x:TypeArguments="x:Boolean" />
-                                                </ui:RetryScope.Condition>
-                                              </ui:RetryScope>
-                                              <ui:KillProcess ContinueOnError="{x:Null}" Process="{x:Null}" AppliesTo="OnlyCurrentUser" DisplayName="Kill Process" sap:VirtualizedContainerService.HintSize="450,167.33333333333334" sap2010:WorkflowViewState.IdRef="KillProcess_3" ProcessName="msedge" />
+                                              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Writes a successful transaction entry to the performer daily report log file." DisplayName="Write Performer Success Report" sap:VirtualizedContainerService.HintSize="416,177.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_DailyReportSuccess" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\ReusableWorkflows\WritePerformerDailyReport.xaml">
+                                                <ui:InvokeWorkflowFile.Arguments>
+                                                  <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[config]</InArgument>
+                                                  <InArgument x:TypeArguments="x:String" x:Key="in_TCN">[currentTCN]</InArgument>
+                                                  <InArgument x:TypeArguments="x:String" x:Key="in_RepoKey">[currentRepoKey]</InArgument>
+                                                  <InArgument x:TypeArguments="x:String" x:Key="in_Status">Success</InArgument>
+                                                  <InArgument x:TypeArguments="x:String" x:Key="in_Details">[String.Empty]</InArgument>
+                                                </ui:InvokeWorkflowFile.Arguments>
+                                                <sap:WorkflowViewStateService.ViewState>
+                                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                    <x:Boolean x:Key="IsAnnotationDocked">False</x:Boolean>
+                                                  </scg:Dictionary>
+                                                </sap:WorkflowViewStateService.ViewState>
+                                              </ui:InvokeWorkflowFile>
+                                              <ui:KillProcess ContinueOnError="{x:Null}" Process="{x:Null}" AppliesTo="OnlyCurrentUser" DisplayName="Kill Process" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="KillProcess_3" ProcessName="msedge" />
                                             </Sequence>
                                           </FlowStep>
                                         </FlowStep.Next>
@@ -844,7 +834,7 @@ Replace("{{ExceptionSource}}", "Deny In eCams")]</InArgument>
                                                 <av:PointCollection x:Key="ConnectorLocation">1205,400 1240,400</av:PointCollection>
                                               </scg:Dictionary>
                                             </sap:WorkflowViewStateService.ViewState>
-                                            <Sequence sap2010:Annotation.AnnotationText="Logs into the Datanet system (with retry on login failure),&#xA;searches for and downloads the TIF file associated with the current Repo Key,&#xA;and prepares the files for Document Understanding processing." DisplayName="Datanet Process" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="Sequence_67">
+                                            <Sequence sap2010:Annotation.AnnotationText="Logs into the Datanet system (with retry on login failure),&#xA;searches for and downloads the TIF file associated with the current Repo Key,&#xA;and prepares the files for Document Understanding processing." DisplayName="Datanet Process" sap:VirtualizedContainerService.HintSize="552,2218" sap2010:WorkflowViewState.IdRef="Sequence_67">
                                               <Sequence.Variables>
                                                 <Variable x:TypeArguments="x:String" Name="repoKeyOriginalFolderDirectory" />
                                                 <Variable x:TypeArguments="x:String" Name="repoKeyEOBFolderDirectory" />
@@ -929,9 +919,9 @@ Replace("{{ExceptionSource}}", "Deny In eCams")]</InArgument>
                                                 </sap:WorkflowViewStateService.ViewState>
                                               </ui:RetryScope>
                                               <d:Search_Repo_Key DisplayName="Search Repo Key" sap:VirtualizedContainerService.HintSize="518,227.33333333333334" sap2010:WorkflowViewState.IdRef="Search_Repo_Key_1" in_SearchRepoKeyURL="[Config(&quot;RPAP0164_DatanetSearchRepoKeyURL&quot;).ToString]" in_dcnToSearch="[currentRepoKey]" out_TifFileFound="[TifFileFound]" />
-                                              <If Condition="[TifFileFound=True]" DisplayName="If Tif File Found To Download" sap:VirtualizedContainerService.HintSize="518,1538" sap2010:WorkflowViewState.IdRef="If_12">
+                                              <If Condition="[TifFileFound=True]" DisplayName="If Tif File Found To Download" sap:VirtualizedContainerService.HintSize="518,1480.6666666666667" sap2010:WorkflowViewState.IdRef="If_12">
                                                 <If.Then>
-                                                  <Sequence sap2010:Annotation.AnnotationText="TIF file found in Datanet — downloads it, copies it to the Repo Key temp folder as {RepoKey}.TIF, logs the destination path, then signs off from Datanet." DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,1150" sap2010:WorkflowViewState.IdRef="Sequence_107">
+                                                  <Sequence sap2010:Annotation.AnnotationText="TIF file found in Datanet — downloads it, copies it to the Repo Key temp folder as {RepoKey}.TIF, logs the destination path, then signs off from Datanet." DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,1092.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_107">
                                                     <sap:WorkflowViewStateService.ViewState>
                                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -2050,7 +2040,7 @@ Replace("{{ExceptionSource}}", "HITL Classification Rejection")]</InArgument>
                                                                                                                     </scg:Dictionary>
                                                                                                                   </sap:WorkflowViewStateService.ViewState>
                                                                                                                   <TryCatch.Try>
-                                                                                                                    <Flowchart sap2010:Annotation.AnnotationText="Per-document DU flowchart. Routes through extraction BRV (business rule validation), human-in-the-loop extraction validation if required, train extractors, then export — running inside a TryCatch so document-level errors are handled without stopping the whole file." DisplayName="Process Each Document - Flowchart" sap:VirtualizedContainerService.HintSize="600,625.3333333333334" sap2010:WorkflowViewState.IdRef="Flowchart_11">
+                                                                                                                    <Flowchart sap2010:Annotation.AnnotationText="Per-document DU flowchart. Routes through extraction BRV (business rule validation), human-in-the-loop extraction validation if required, train extractors, then export — running inside a TryCatch so document-level errors are handled without stopping the whole file." DisplayName="Process Each Document - Flowchart" sap:VirtualizedContainerService.HintSize="1470,775.3733333333332" sap2010:WorkflowViewState.IdRef="Flowchart_11">
                                                                                                                       <Flowchart.Variables>
                                                                                                                         <Variable x:TypeArguments="x:Boolean" sap2010:Annotation.AnnotationText="Flag used for deciding if human validation is required in the extraction process." Name="extractionSuccessFlag" />
                                                                                                                       </Flowchart.Variables>
@@ -2140,7 +2130,7 @@ Replace("{{ExceptionSource}}", "HITL Classification Rejection")]</InArgument>
                                                                                                                                         <av:PointCollection x:Key="ConnectorLocation">615.4,160.2 650.2,160.2 650.2,225</av:PointCollection>
                                                                                                                                       </scg:Dictionary>
                                                                                                                                     </sap:WorkflowViewStateService.ViewState>
-                                                                                                                                    <Sequence sap2010:Annotation.AnnotationText="Extraction Validation &amp; Extractor training" DisplayName="Validate &amp; Train Extractors" sap:VirtualizedContainerService.HintSize="512,3428.6666666666665" sap2010:WorkflowViewState.IdRef="Sequence_58">
+                                                                                                                                    <Sequence sap2010:Annotation.AnnotationText="Extraction Validation &amp; Extractor training" DisplayName="Validate &amp; Train Extractors" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="Sequence_58">
                                                                                                                                       <Sequence.Variables>
                                                                                                                                         <Variable x:TypeArguments="p3:ExtractionResult" sap2010:Annotation.AnnotationText="Human validated extraction results used for training." Name="validatedExtractionResults" />
                                                                                                                                         <Variable x:TypeArguments="p1:DocumentValidationActionData" sap2010:Annotation.AnnotationText="Orchestrator Validation Action that needs to be human-handled in order to continue the process." Name="validationAction" />
@@ -2209,7 +2199,7 @@ Replace("{{ExceptionSource}}", "HITL Classification Rejection")]</InArgument>
                                                                                                                                         </sap:WorkflowViewStateService.ViewState>
                                                                                                                                       </p1:WaitForDocumentValidationActionAndResume>
                                                                                                                                       <ui:LogMessage DisplayName="Log Message - DataValidation Resume" sap:VirtualizedContainerService.HintSize="478,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_83" Message="[String.Format(config(&quot;LogMessage_ResumeAfterDataValidation&quot;), &quot; &quot; + &quot;action #&quot; + validationAction.Id.Value.ToString, validatedExtractionResults.ResultsDocument.DocumentTypeId + &quot; (pag &quot; +  currentPageRange +&quot;)&quot;+ Environment.NewLine + config(&quot;logKey&quot;))]" />
-                                                                                                                                      <If Condition="[CBool(config(&quot;AutocorrectionEnabled&quot;))]" DisplayName="If - Autocorrection is enabled" sap:VirtualizedContainerService.HintSize="478,429.3333333333333" sap2010:WorkflowViewState.IdRef="If_6">
+                                                                                                                                      <If Condition="[CBool(config(&quot;AutocorrectionEnabled&quot;))]" DisplayName="If - Autocorrection is enabled" sap:VirtualizedContainerService.HintSize="478,430" sap2010:WorkflowViewState.IdRef="If_6">
                                                                                                                                         <If.Then>
                                                                                                                                           <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Applies configured OCR autocorrection rules to normalize extraction field values before the extraction is presented in Action Center." DisplayName="Framework\ReusableWorkflows\AutocorrectOcrMistakes.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="416,145.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_91" UnSafe="False" WorkflowFileName="Framework\ReusableWorkflows\AutocorrectOcrMistakes.xaml">
                                                                                                                                             <ui:InvokeWorkflowFile.Arguments>
@@ -2220,7 +2210,7 @@ Replace("{{ExceptionSource}}", "HITL Classification Rejection")]</InArgument>
                                                                                                                                           </ui:InvokeWorkflowFile>
                                                                                                                                         </If.Then>
                                                                                                                                         <If.Else>
-                                                                                                                                          <Sequence sap2010:Annotation.AnnotationText="Autocorrection is disabled (AutocorrectionEnabled=False in config) — skips the OCR autocorrect step after HITL extraction." DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,90" sap2010:WorkflowViewState.IdRef="Sequence_61">
+                                                                                                                                          <Sequence sap2010:Annotation.AnnotationText="Autocorrection is disabled (AutocorrectionEnabled=False in config) — skips the OCR autocorrect step after HITL extraction." DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,90.66666666666667" sap2010:WorkflowViewState.IdRef="Sequence_61">
                                                                                                                                             <sap:WorkflowViewStateService.ViewState>
                                                                                                                                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                                                                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -2231,7 +2221,7 @@ Replace("{{ExceptionSource}}", "HITL Classification Rejection")]</InArgument>
                                                                                                                                       </If>
                                                                                                                                       <If Condition="[not CBool(config(&quot;SkipExtractorTraining&quot;))]" DisplayName="If - Train Extractors?" sap:VirtualizedContainerService.HintSize="478,430" sap2010:WorkflowViewState.IdRef="If_5">
                                                                                                                                         <If.Then>
-                                                                                                                                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Trains the Document Understanding extractors using the human-validated extraction results returned from Action Center." DisplayName="TrainExtractors" sap:VirtualizedContainerService.HintSize="334,145.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_75" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\60_TrainExtractors.xaml">
+                                                                                                                                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Trains the Document Understanding extractors using the human-validated extraction results returned from Action Center." DisplayName="TrainExtractors" sap:VirtualizedContainerService.HintSize="416,145.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_75" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\60_TrainExtractors.xaml">
                                                                                                                                             <ui:InvokeWorkflowFile.Arguments>
                                                                                                                                               <InArgument x:TypeArguments="x:String" x:Key="in_TargetDocument">[in_TargetFile]</InArgument>
                                                                                                                                               <InArgument x:TypeArguments="p:DocumentTaxonomy" x:Key="in_DocTaxonomy">[docTaxonomy]</InArgument>
@@ -2276,7 +2266,7 @@ Replace("{{ExceptionSource}}", "HITL Classification Rejection")]</InArgument>
                                                                                                                                             <av:Size x:Key="ShapeSize">110,70</av:Size>
                                                                                                                                           </scg:Dictionary>
                                                                                                                                         </sap:WorkflowViewStateService.ViewState>
-                                                                                                                                        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Post-extraction &amp;&#xA;Data Export" DisplayName="Export" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_77" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\70_Export.xaml">
+                                                                                                                                        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Post-extraction &amp;&#xA;Data Export" DisplayName="Export" sap:VirtualizedContainerService.HintSize="334,145.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_77" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\70_Export.xaml">
                                                                                                                                           <ui:InvokeWorkflowFile.Arguments>
                                                                                                                                             <InArgument x:TypeArguments="p3:ExtractionResult" x:Key="in_ExtractionResults">[extractionResults]</InArgument>
                                                                                                                                             <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[config]</InArgument>
@@ -2337,7 +2327,7 @@ Replace("{{ExceptionSource}}", "HITL Classification Rejection")]</InArgument>
                                                                                                                         <ActivityAction.Argument>
                                                                                                                           <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
                                                                                                                         </ActivityAction.Argument>
-                                                                                                                        <Sequence sap2010:Annotation.AnnotationText="Per-document exception handler in the DU extraction pipeline.&#xA;Logs the document error via ERR_HandleDocumentError, sends a manual processing&#xA;email when a human rejected the extraction task, then throws a BusinessRuleException." DisplayName="CatchDocumentExceptionSequence" sap:VirtualizedContainerService.HintSize="598.6666666666666,473.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_59">
+                                                                                                                        <Sequence sap2010:Annotation.AnnotationText="Per-document exception handler in the DU extraction pipeline.&#xA;Logs the document error via ERR_HandleDocumentError, sends a manual processing&#xA;email when a human rejected the extraction task, then throws a BusinessRuleException." DisplayName="CatchDocumentExceptionSequence" sap:VirtualizedContainerService.HintSize="598.6666666666666,632" sap2010:WorkflowViewState.IdRef="Sequence_59">
                                                                                                                           <Sequence.Variables>
                                                                                                                             <Variable x:TypeArguments="ui:CurrentJobInfo" Name="hitlExtJobData" />
                                                                                                                             <Variable x:TypeArguments="x:String" Name="hitlExtEmailSubject" />
@@ -2884,7 +2874,7 @@ Replace("{{ExceptionSource}}", "HITL Extraction Rejection")]</InArgument>
                                                                                                                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                                                                                                                 </scg:Dictionary>
                                                                                                                               </sap:WorkflowViewStateService.ViewState>
-                                                                                                                              <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="478.6666666666667,302.6666666666667" sap2010:WorkflowViewState.IdRef="MultipleAssign_9">
+                                                                                                                              <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="540.6666666666666,302" sap2010:WorkflowViewState.IdRef="MultipleAssign_9">
                                                                                                                                 <ui:MultipleAssign.AssignOperations>
                                                                                                                                   <scg:List x:TypeArguments="ui:AssignOperation" Capacity="8">
                                                                                                                                     <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_33">
@@ -2938,28 +2928,56 @@ Replace("{{ExceptionSource}}", "HITL Extraction Rejection")]</InArgument>
                                                                                                                                   </scg:List>
                                                                                                                                 </ui:MultipleAssign.AssignOperations>
                                                                                                                               </ui:MultipleAssign>
-                                                                                                                              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="478.6666666666667,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_108" Message="[&quot;Started INPUT TO ECAMS Process&quot;]" />
-                                                                                                                              <e:eCams_Login DisplayName="eCams Login" sap:VirtualizedContainerService.HintSize="478.6666666666667,176.66666666666666" sap2010:WorkflowViewState.IdRef="eCams_Login_1" in_LoginLoopCounter="3" in_eCamsHCEURL="[Config(&quot;RPAP0164_HCE_Url&quot;).ToString]" />
-                                                                                                                              <e:Navigate_To_Resolve_Claims DisplayName="Navigate To Resolve Claims" sap:VirtualizedContainerService.HintSize="478.6666666666667,124" sap2010:WorkflowViewState.IdRef="Navigate_To_Resolve_Claims_4" in_eCamsHCEUrl="[Config(&quot;RPAP0164_HCE_Url&quot;)]" />
-                                                                                                                              <e:Filter_Search DisplayName="Filter Search" sap:VirtualizedContainerService.HintSize="478.6666666666667,229.33333333333334" sap2010:WorkflowViewState.IdRef="Filter_Search_3" in_FilterType="TCN" in_FilterValue="[currentTCN]" in_eCamsHCEUrl="[Config(&quot;RPAP0164_HCE_Url&quot;)]" />
-                                                                                                                              <e:Open_TCN___Inquire_Claims_Header_Page DisplayName="Open TCN - Inquire Claims Header Page" sap:VirtualizedContainerService.HintSize="478.6666666666667,176.66666666666666" sap2010:WorkflowViewState.IdRef="Open_TCN___Inquire_Claims_Header_Page_3" in_CurrentTCN="[currentTCN]" in_eCamsHCEUrl="[Config(&quot;RPAP0164_HCE_Url&quot;)]" />
-                                                                                                                              <NoPersistScope DisplayName="No Persist Scope" sap:VirtualizedContainerService.HintSize="478.6666666666667,250.66666666666666" sap2010:WorkflowViewState.IdRef="NoPersistScope_4">
-                                                                                                                                <Delay DisplayName=" Delay 30 second" Duration="00:00:30" sap:VirtualizedContainerService.HintSize="334,92" sap2010:WorkflowViewState.IdRef="Delay_1" />
+                                                                                                                              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="540.6666666666666,175.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_108" Message="[&quot;Started INPUT TO ECAMS Process&quot;]" />
+                                                                                                                              <e:eCams_Login DisplayName="eCams Login" sap:VirtualizedContainerService.HintSize="540.6666666666666,175.33333333333334" sap2010:WorkflowViewState.IdRef="eCams_Login_1" in_LoginLoopCounter="3" in_eCamsHCEURL="[Config(&quot;RPAP0164_HCE_Url&quot;).ToString]" />
+                                                                                                                              <e:Navigate_To_Resolve_Claims DisplayName="Navigate To Resolve Claims" sap:VirtualizedContainerService.HintSize="540.6666666666666,123.33333333333333" sap2010:WorkflowViewState.IdRef="Navigate_To_Resolve_Claims_4" in_eCamsHCEUrl="[Config(&quot;RPAP0164_HCE_Url&quot;)]" />
+                                                                                                                              <e:Filter_Search DisplayName="Filter Search" sap:VirtualizedContainerService.HintSize="540.6666666666666,227.33333333333334" sap2010:WorkflowViewState.IdRef="Filter_Search_3" in_FilterType="TCN" in_FilterValue="[currentTCN]" in_eCamsHCEUrl="[Config(&quot;RPAP0164_HCE_Url&quot;)]" />
+                                                                                                                              <e:Open_TCN___Inquire_Claims_Header_Page DisplayName="Open TCN - Inquire Claims Header Page" sap:VirtualizedContainerService.HintSize="540.6666666666666,175.33333333333334" sap2010:WorkflowViewState.IdRef="Open_TCN___Inquire_Claims_Header_Page_3" in_CurrentTCN="[currentTCN]" in_eCamsHCEUrl="[Config(&quot;RPAP0164_HCE_Url&quot;)]" />
+                                                                                                                              <NoPersistScope DisplayName="No Persist Scope" sap:VirtualizedContainerService.HintSize="540.6666666666666,249.33333333333334" sap2010:WorkflowViewState.IdRef="NoPersistScope_4">
+                                                                                                                                <Delay DisplayName=" Delay 30 second" Duration="00:00:30" sap:VirtualizedContainerService.HintSize="334,91.33333333333333" sap2010:WorkflowViewState.IdRef="Delay_1" />
                                                                                                                               </NoPersistScope>
-                                                                                                                              <e:Navigate_To_Other_Payers DisplayName="Navigate To Other Payers" sap:VirtualizedContainerService.HintSize="478.6666666666667,124" sap2010:WorkflowViewState.IdRef="Navigate_To_Other_Payers_1" in_HCEURL="[Config(&quot;RPAP0164_HCE_Url&quot;)]" />
-                                                                                                                              <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="478.6666666666667,584" sap2010:WorkflowViewState.IdRef="TryCatch_8">
+                                                                                                                              <e:Navigate_To_Other_Payers DisplayName="Navigate To Other Payers" sap:VirtualizedContainerService.HintSize="540.6666666666666,123.33333333333333" sap2010:WorkflowViewState.IdRef="Navigate_To_Other_Payers_1" in_HCEURL="[Config(&quot;RPAP0164_HCE_Url&quot;)]" />
+                                                                                                                              <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="540.6666666666666,1710" sap2010:WorkflowViewState.IdRef="TryCatch_8">
                                                                                                                                 <TryCatch.Try>
-                                                                                                                                  <e:Add_Other_Payers_Information DisplayName="Add Other Payers Information" sap:VirtualizedContainerService.HintSize="548,25.333333333333332" sap2010:WorkflowViewState.IdRef="Add_Other_Payers_Information_2" in_AmountPaid="[extractedPaidAmount]" in_AmountPatientLiable="[extractedPayerResponsibility]" in_CoInsuranceAmount="[extractedCoInsurance]" in_CoPayAmount="[extractedCoPay]" in_DatePaid="[extractedDate]" in_DeductibleAmount="[extractedDeductible]" in_HCEURL="[Config(&quot;RPAP0164_HCE_Url&quot;)]" in_InsuranceCompanyName="[extractedInsuranceCompany]" in_OtherPayerID="Unknown" in_PayerResponsibilityAmount="[extractedPayerResponsibility]" in_PayerResponsibilityPosition="Primary">
+                                                                                                                                  <Sequence sap:VirtualizedContainerService.HintSize="502,1419.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_135">
+                                                                                                                                    <Sequence.Variables>
+                                                                                                                                      <Variable x:TypeArguments="x:String" Name="totalPatientLiable" />
+                                                                                                                                    </Sequence.Variables>
                                                                                                                                     <sap:WorkflowViewStateService.ViewState>
                                                                                                                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                                                                                                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                                                                                                                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                                                                                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                                                                                                                       </scg:Dictionary>
                                                                                                                                     </sap:WorkflowViewStateService.ViewState>
-                                                                                                                                  </e:Add_Other_Payers_Information>
+                                                                                                                                    <Sequence DisplayName="Calculating Amount Patient Liable" sap:VirtualizedContainerService.HintSize="468,725.3333333333334" sap2010:WorkflowViewState.IdRef="Sequence_136">
+                                                                                                                                      <sap:WorkflowViewStateService.ViewState>
+                                                                                                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                                                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                                                                                        </scg:Dictionary>
+                                                                                                                                      </sap:WorkflowViewStateService.ViewState>
+                                                                                                                                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,175.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_135" Message="[&quot;Current CoPay Determined - &quot; + extractedCoPay]" />
+                                                                                                                                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,175.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_136" Message="[&quot;Current CoInsurance Determined - &quot; + extractedCoInsurance]" />
+                                                                                                                                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,175.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_137" Message="[&quot;Current Deductible Determined - &quot; + extractedDeductible]" />
+                                                                                                                                      <Assign sap:VirtualizedContainerService.HintSize="434,107.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_65">
+                                                                                                                                        <Assign.To>
+                                                                                                                                          <OutArgument x:TypeArguments="x:String">[totalPatientLiable]</OutArgument>
+                                                                                                                                        </Assign.To>
+                                                                                                                                        <Assign.Value>
+                                                                                                                                          <InArgument x:TypeArguments="x:String">[({extractedDeductible, extractedCoPay, extractedCoInsurance}.Sum(Function(s) If(String.IsNullOrWhiteSpace(s), 0D, CDec(System.Text.RegularExpressions.Regex.Replace(s, "[^0-9.\-]", ""))))).ToString("0.00")]</InArgument>
+                                                                                                                                        </Assign.Value>
+                                                                                                                                      </Assign>
+                                                                                                                                    </Sequence>
+                                                                                                                                    <e:Add_Other_Payers_Information DisplayName="Add Other Payers Information" sap:VirtualizedContainerService.HintSize="468,634" sap2010:WorkflowViewState.IdRef="Add_Other_Payers_Information_2" in_AmountPaid="[extractedPaidAmount]" in_AmountPatientLiable="[totalPatientLiable]" in_CoInsuranceAmount="[extractedCoInsurance]" in_CoPayAmount="[extractedCoPay]" in_DatePaid="[extractedDate]" in_DeductibleAmount="[extractedDeductible]" in_HCEURL="[Config(&quot;RPAP0164_HCE_Url&quot;)]" in_InsuranceCompanyName="[extractedInsuranceCompany]" in_OtherPayerID="Unknown" in_PayerResponsibilityAmount="[extractedPayerResponsibility]" in_PayerResponsibilityPosition="Primary">
+                                                                                                                                      <sap:WorkflowViewStateService.ViewState>
+                                                                                                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                                                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                                                                                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                                                                                                        </scg:Dictionary>
+                                                                                                                                      </sap:WorkflowViewStateService.ViewState>
+                                                                                                                                    </e:Add_Other_Payers_Information>
+                                                                                                                                  </Sequence>
                                                                                                                                 </TryCatch.Try>
                                                                                                                                 <TryCatch.Catches>
-                                                                                                                                  <Catch x:TypeArguments="ui:BusinessRuleException" sap:VirtualizedContainerService.HintSize="422,23.333333333333332" sap2010:WorkflowViewState.IdRef="Catch`1_9">
+                                                                                                                                  <Catch x:TypeArguments="ui:BusinessRuleException" sap:VirtualizedContainerService.HintSize="506.6666666666667,22.666666666666668" sap2010:WorkflowViewState.IdRef="Catch`1_9">
                                                                                                                                     <sap:WorkflowViewStateService.ViewState>
                                                                                                                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                                                                         <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -2970,7 +2988,7 @@ Replace("{{ExceptionSource}}", "HITL Extraction Rejection")]</InArgument>
                                                                                                                                       <ActivityAction.Argument>
                                                                                                                                         <DelegateInArgument x:TypeArguments="ui:BusinessRuleException" Name="exception" />
                                                                                                                                       </ActivityAction.Argument>
-                                                                                                                                      <Sequence sap2010:Annotation.AnnotationText="Catch handler for a BusinessRuleException during eCams input — gets current job info, sends a manual processing email (using the OtherPayersInfo impact message), then rethrows." sap:VirtualizedContainerService.HintSize="484,222.66666666666666" sap2010:WorkflowViewState.IdRef="Sequence_128">
+                                                                                                                                      <Sequence sap2010:Annotation.AnnotationText="Catch handler for a BusinessRuleException during eCams input — gets current job info, sends a manual processing email (using the OtherPayersInfo impact message), then rethrows." sap:VirtualizedContainerService.HintSize="484,254.66666666666666" sap2010:WorkflowViewState.IdRef="Sequence_128">
                                                                                                                                         <Sequence.Variables>
                                                                                                                                           <Variable x:TypeArguments="ui:CurrentJobInfo" Name="jobData" />
                                                                                                                                         </Sequence.Variables>
@@ -3074,10 +3092,10 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                                                                                                                                       </Sequence>
                                                                                                                                     </ActivityAction>
                                                                                                                                   </Catch>
-                                                                                                                                  <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="422,356.6666666666667" sap2010:WorkflowViewState.IdRef="Catch`1_10">
+                                                                                                                                  <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="506.6666666666667,22.666666666666668" sap2010:WorkflowViewState.IdRef="Catch`1_10">
                                                                                                                                     <sap:WorkflowViewStateService.ViewState>
                                                                                                                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                                                                                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                                                                                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
                                                                                                                                         <x:Boolean x:Key="IsPinned">False</x:Boolean>
                                                                                                                                       </scg:Dictionary>
                                                                                                                                     </sap:WorkflowViewStateService.ViewState>
@@ -3085,24 +3103,24 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                                                                                                                                       <ActivityAction.Argument>
                                                                                                                                         <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
                                                                                                                                       </ActivityAction.Argument>
-                                                                                                                                      <Sequence sap2010:Annotation.AnnotationText="Catch handler for a generic System Exception during eCams input — logs the exception message and rethrows to propagate the error." sap:VirtualizedContainerService.HintSize="416,284.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_133">
+                                                                                                                                      <Sequence sap2010:Annotation.AnnotationText="Catch handler for a generic System Exception during eCams input — logs the exception message and rethrows to propagate the error." sap:VirtualizedContainerService.HintSize="416,195.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_133">
                                                                                                                                         <sap:WorkflowViewStateService.ViewState>
                                                                                                                                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                                                                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                                                                                                                           </scg:Dictionary>
                                                                                                                                         </sap:WorkflowViewStateService.ViewState>
-                                                                                                                                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_134" Message="[exception.Message]" />
+                                                                                                                                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,175.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_134" Message="[exception.Message]" />
                                                                                                                                         <Rethrow sap:VirtualizedContainerService.HintSize="382,48" sap2010:WorkflowViewState.IdRef="Rethrow_6" />
                                                                                                                                       </Sequence>
                                                                                                                                     </ActivityAction>
                                                                                                                                   </Catch>
                                                                                                                                 </TryCatch.Catches>
                                                                                                                               </TryCatch>
-                                                                                                                              <NoPersistScope DisplayName="No Persist Scope" sap:VirtualizedContainerService.HintSize="478.6666666666667,250.66666666666666" sap2010:WorkflowViewState.IdRef="NoPersistScope_3">
-                                                                                                                                <Delay DisplayName=" Delay 30 second" Duration="00:00:30" sap:VirtualizedContainerService.HintSize="334,92" sap2010:WorkflowViewState.IdRef="Delay_3" />
+                                                                                                                              <NoPersistScope DisplayName="No Persist Scope" sap:VirtualizedContainerService.HintSize="540.6666666666666,249.33333333333334" sap2010:WorkflowViewState.IdRef="NoPersistScope_3">
+                                                                                                                                <Delay DisplayName=" Delay 30 second" Duration="00:00:30" sap:VirtualizedContainerService.HintSize="334,91.33333333333333" sap2010:WorkflowViewState.IdRef="Delay_3" />
                                                                                                                               </NoPersistScope>
-                                                                                                                              <e:Change_Payer_Responsibility_Position DisplayName="Change Payer Responsibility Position" sap:VirtualizedContainerService.HintSize="478.6666666666667,176.66666666666666" sap2010:WorkflowViewState.IdRef="Change_Payer_Responsibility_Position_2" in_HCEURL="[Config(&quot;RPAP0164_HCE_Url&quot;)]" in_PayerResponsibilityPosition="[vaPayerResponsibilityPosition]" />
-                                                                                                                              <e:Navigate_To_Resolve_Errors_Code DisplayName="Navigate To Resolve Errors Code" sap:VirtualizedContainerService.HintSize="478.6666666666667,124" sap2010:WorkflowViewState.IdRef="Navigate_To_Resolve_Errors_Code_1" in_HCEURL="[Config(&quot;RPAP0164_HCE_Url&quot;)]" />
+                                                                                                                              <e:Change_Payer_Responsibility_Position DisplayName="Change Payer Responsibility Position" sap:VirtualizedContainerService.HintSize="540.6666666666666,175.33333333333334" sap2010:WorkflowViewState.IdRef="Change_Payer_Responsibility_Position_2" in_HCEURL="[Config(&quot;RPAP0164_HCE_Url&quot;)]" in_PayerResponsibilityPosition="[vaPayerResponsibilityPosition]" />
+                                                                                                                              <e:Navigate_To_Resolve_Errors_Code DisplayName="Navigate To Resolve Errors Code" sap:VirtualizedContainerService.HintSize="540.6666666666666,123.33333333333333" sap2010:WorkflowViewState.IdRef="Navigate_To_Resolve_Errors_Code_1" in_HCEURL="[Config(&quot;RPAP0164_HCE_Url&quot;)]" />
                                                                                                                               <e:Resolve_Errors DisplayName="Resolve Errors" sap:VirtualizedContainerService.HintSize="478.6666666666667,176.66666666666666" sap2010:WorkflowViewState.IdRef="Resolve_Errors_1" in_GeneralCommentToAdd="[config(&quot;RPAP0164_ResolveErrorsGeneralComment&quot;).ToString]" in_HCEURL="[Config(&quot;RPAP0164_HCE_Url&quot;)]" />
                                                                                                                               <e:Close_Other_Payers_Page DisplayName="Close Other Payers Page" sap:VirtualizedContainerService.HintSize="478.6666666666667,124" sap2010:WorkflowViewState.IdRef="Close_Other_Payers_Page_2" in_HCEURL="[Config(&quot;RPAP0164_HCE_Url&quot;)]" />
                                                                                                                               <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="478.6666666666667,167.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_109" Message="[&quot;Completed INPUT TO ECAMS Process&quot;]" />
@@ -3249,7 +3267,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
         </Flowchart>
       </TryCatch.Try>
       <TryCatch.Catches>
-        <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="604.6666666666666,23.333333333333332" sap2010:WorkflowViewState.IdRef="Catch`1_3">
+        <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="604.6666666666666,22.666666666666668" sap2010:WorkflowViewState.IdRef="Catch`1_3">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -3260,7 +3278,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
             <ActivityAction.Argument>
               <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
             </ActivityAction.Argument>
-            <Sequence sap2010:Annotation.AnnotationText="System exception handler for the outer transaction try-catch.&#xA;Takes a screenshot, runs ERR_AbortProcess cleanup, sets the queue item&#xA;status to Failed in Orchestrator, and writes the system exception to the daily report." DisplayName="AbortSequence" sap:VirtualizedContainerService.HintSize="598.6666666666666,874" sap2010:WorkflowViewState.IdRef="Sequence_48">
+            <Sequence sap2010:Annotation.AnnotationText="System exception handler for the outer transaction try-catch.&#xA;Takes a screenshot, runs ERR_AbortProcess cleanup, sets the queue item&#xA;status to Failed in Orchestrator, and writes the system exception to the daily report." DisplayName="AbortSequence" sap:VirtualizedContainerService.HintSize="484,872.6666666666666" sap2010:WorkflowViewState.IdRef="Sequence_48">
               <Sequence.Variables>
                 <Variable x:TypeArguments="x:String" Name="screenshotPath" />
               </Sequence.Variables>
@@ -3270,7 +3288,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_104" Message="[&quot;Process System Exception Block - Exception: &quot; + exception.Message]" />
+              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,175.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_104" Message="[&quot;Process System Exception Block - Exception: &quot; + exception.Message]" />
               <Sequence sap2010:Annotation.AnnotationText="Captures a screenshot of the current screen state to assist with&#xA;debugging system exceptions. Saves the image to the configured screenshot folder&#xA;with a timestamp-based filename." DisplayName="Take Screenshot" sap:VirtualizedContainerService.HintSize="450,57.333333333333336" sap2010:WorkflowViewState.IdRef="Sequence_109">
                 <Sequence.Variables>
                   <Variable x:TypeArguments="upr:ILocalResource" Name="screenshotFile" />
@@ -3338,7 +3356,7 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
             </Sequence>
           </ActivityAction>
         </Catch>
-        <Catch x:TypeArguments="ui:BusinessRuleException" sap:VirtualizedContainerService.HintSize="604.6666666666666,23.333333333333332" sap2010:WorkflowViewState.IdRef="Catch`1_7">
+        <Catch x:TypeArguments="ui:BusinessRuleException" sap:VirtualizedContainerService.HintSize="604.6666666666666,22.666666666666668" sap2010:WorkflowViewState.IdRef="Catch`1_7">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -3349,13 +3367,13 @@ Replace("{{ExceptionSource}}", exception.Source)]</InArgument>
             <ActivityAction.Argument>
               <DelegateInArgument x:TypeArguments="ui:BusinessRuleException" Name="exception" />
             </ActivityAction.Argument>
-            <Sequence sap2010:Annotation.AnnotationText="Outer TryCatch BusinessRuleException handler — logs the exception, takes a screenshot, invokes EndProcess to close the transaction as a business exception, and writes the daily business exception report." sap:VirtualizedContainerService.HintSize="598.6666666666666,639.3333333333334" sap2010:WorkflowViewState.IdRef="Sequence_122">
+            <Sequence sap2010:Annotation.AnnotationText="Outer TryCatch BusinessRuleException handler — logs the exception, takes a screenshot, invokes EndProcess to close the transaction as a business exception, and writes the daily business exception report." sap:VirtualizedContainerService.HintSize="598.6666666666666,550" sap2010:WorkflowViewState.IdRef="Sequence_122">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_130" Message="[&quot;Process Business Exception Block - Exception: &quot; + exception.Message]" />
+              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,175.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_130" Message="[&quot;Process Business Exception Block - Exception: &quot; + exception.Message]" />
               <Sequence sap2010:Annotation.AnnotationText="Captures a screenshot of the current screen state when a BusinessRuleException&#xA;is caught, aiding debugging and audit trail for manual processing scenarios." DisplayName="Take Screenshot" sap:VirtualizedContainerService.HintSize="450,57.333333333333336" sap2010:WorkflowViewState.IdRef="Sequence_123">
                 <Sequence.Variables>
                   <Variable x:TypeArguments="upr:ILocalResource" Name="screenshotFile" />

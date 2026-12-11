@@ -4,7 +4,7 @@
   "description": "New Document Understanding Process",
   "main": "Main-ActionCenter.xaml",
   "dependencies": {
-    "DataNet.Activities": "[1.0.29]",
+    "DataNet.Activities": "[1.0.30]",
     "eCams.Web.Activities": "[1.0.108]",
     "SystemExceptionEmail": "[1.0.4]",
     "UiPath.DocumentUnderstanding.ML.Activities": "[2.3.0]",
@@ -19,7 +19,7 @@
   "entitiesStores": [],
   "schemaVersion": "4.0",
   "studioVersion": "24.10.8.0",
-  "projectVersion": "1.0.71",
+  "projectVersion": "1.0.75",
   "runtimeOptions": {
     "autoDispose": false,
     "netFrameworkLazyLoading": false,

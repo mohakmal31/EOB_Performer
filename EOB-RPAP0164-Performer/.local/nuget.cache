@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "pzpydcyq2XcC2rb3tD4umiTPGjDdsGsvk57Oye1CeEtd+3+kYeZML54UaKZN9FRG+eZutYQntjoo9fVwns1LNg==",
+  "dgSpecHash": "M2CtSixM/ACHcaAf0JwZcmQsiDl3YUEl1s8V2btVt8ZEOaXdb8SeoXx8Flj0UsUmBDxr0L1+R+q6Sh8D/Y0rxQ==",
   "success": true,
   "projectFilePath": "C:\\Deloitte Workspace\\EOB_Performer\\EOB-RPAP0164-Performer\\.local\\",
   "expectedPackageFiles": [
@@ -13,7 +13,7 @@
     "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\closedxml\\0.105.1\\closedxml.0.105.1.nupkg.sha512",
     "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\closedxml.parser\\2.0.0\\closedxml.parser.2.0.0.nupkg.sha512",
     "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\csvhelper\\33.1.0\\csvhelper.33.1.0.nupkg.sha512",
-    "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\datanet.activities\\1.0.29\\datanet.activities.1.0.29.nupkg.sha512",
+    "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\datanet.activities\\1.0.30\\datanet.activities.1.0.30.nupkg.sha512",
     "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\diffmatchpatch\\1.0.3\\diffmatchpatch.1.0.3.nupkg.sha512",
     "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\documentformat.openxml\\3.5.1\\documentformat.openxml.3.5.1.nupkg.sha512",
     "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\documentformat.openxml.framework\\3.5.1\\documentformat.openxml.framework.3.5.1.nupkg.sha512",

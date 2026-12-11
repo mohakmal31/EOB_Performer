@@ -140,7 +140,7 @@
           }
         }
       },
-      "DataNet.Activities/1.0.29": {
+      "DataNet.Activities/1.0.30": {
         "type": "package",
         "dependencies": {
           "UiPath.System.Activities": "25.12.2",
@@ -158,14 +158,14 @@
           "lib/net8.0-windows7.0/DataNet Activities.dll": {
             "related": ".Core.xml"
           },
-          "lib/net8.0-windows7.0/DataNet Activities_Expressions_36213758.dll": {},
-          "lib/net8.0-windows7.0/DataNet Activities_Expressions_43986003.dll": {},
-          "lib/net8.0-windows7.0/DataNet Activities_Expressions_44893151.dll": {},
-          "lib/net8.0-windows7.0/DataNet Activities_Expressions_46515934.dll": {},
-          "lib/net8.0-windows7.0/DataNet Activities_Expressions_46562504.dll": {},
-          "lib/net8.0-windows7.0/DataNet Activities_Expressions_49218402.dll": {},
-          "lib/net8.0-windows7.0/DataNet Activities_Expressions_61141325.dll": {},
-          "lib/net8.0-windows7.0/DataNet Activities_Expressions_6571180.dll": {}
+          "lib/net8.0-windows7.0/DataNet Activities_Expressions_103653.dll": {},
+          "lib/net8.0-windows7.0/DataNet Activities_Expressions_26242748.dll": {},
+          "lib/net8.0-windows7.0/DataNet Activities_Expressions_32849502.dll": {},
+          "lib/net8.0-windows7.0/DataNet Activities_Expressions_38950992.dll": {},
+          "lib/net8.0-windows7.0/DataNet Activities_Expressions_53414263.dll": {},
+          "lib/net8.0-windows7.0/DataNet Activities_Expressions_5720734.dll": {},
+          "lib/net8.0-windows7.0/DataNet Activities_Expressions_606425.dll": {},
+          "lib/net8.0-windows7.0/DataNet Activities_Expressions_9556727.dll": {}
         },
         "contentFiles": {
           "contentFiles/any/any/_._": {
@@ -8001,7 +8001,7 @@
           }
         }
       },
-      "DataNet.Activities/1.0.29": {
+      "DataNet.Activities/1.0.30": {
         "type": "package",
         "dependencies": {
           "UiPath.System.Activities": "25.12.2",
@@ -8019,14 +8019,14 @@
           "lib/net8.0-windows7.0/DataNet Activities.dll": {
             "related": ".Core.xml"
           },
-          "lib/net8.0-windows7.0/DataNet Activities_Expressions_36213758.dll": {},
-          "lib/net8.0-windows7.0/DataNet Activities_Expressions_43986003.dll": {},
-          "lib/net8.0-windows7.0/DataNet Activities_Expressions_44893151.dll": {},
-          "lib/net8.0-windows7.0/DataNet Activities_Expressions_46515934.dll": {},
-          "lib/net8.0-windows7.0/DataNet Activities_Expressions_46562504.dll": {},
-          "lib/net8.0-windows7.0/DataNet Activities_Expressions_49218402.dll": {},
-          "lib/net8.0-windows7.0/DataNet Activities_Expressions_61141325.dll": {},
-          "lib/net8.0-windows7.0/DataNet Activities_Expressions_6571180.dll": {}
+          "lib/net8.0-windows7.0/DataNet Activities_Expressions_103653.dll": {},
+          "lib/net8.0-windows7.0/DataNet Activities_Expressions_26242748.dll": {},
+          "lib/net8.0-windows7.0/DataNet Activities_Expressions_32849502.dll": {},
+          "lib/net8.0-windows7.0/DataNet Activities_Expressions_38950992.dll": {},
+          "lib/net8.0-windows7.0/DataNet Activities_Expressions_53414263.dll": {},
+          "lib/net8.0-windows7.0/DataNet Activities_Expressions_5720734.dll": {},
+          "lib/net8.0-windows7.0/DataNet Activities_Expressions_606425.dll": {},
+          "lib/net8.0-windows7.0/DataNet Activities_Expressions_9556727.dll": {}
         },
         "contentFiles": {
           "contentFiles/any/any/_._": {
@@ -15769,10 +15769,10 @@
         "lib/netstandard2.1/CsvHelper.xml"
       ]
     },
-    "DataNet.Activities/1.0.29": {
-      "sha512": "H5Su/rOaYl0UGLDWjtexBoVWVakHL7R6GDkAGYQig+CIo4VV2ByQ7KZMOLh8uPTR75psmKV72LYnpFGdTXwS5w==",
+    "DataNet.Activities/1.0.30": {
+      "sha512": "dlFpA2wG7X+kCP5bBuB+nAGKXPCAxlN8GDQOUgeMkUKjGpN9X1KDDS9KAMaa+8vzvb89vEhJWi1hxQQoJa2jbw==",
       "type": "package",
-      "path": "datanet.activities/1.0.29",
+      "path": "datanet.activities/1.0.30",
       "files": [
         ".nupkg.metadata",
         "content/.project/PackageBindingsMetadata.json",
@@ -16176,19 +16176,19 @@
         "contentFiles/any/any/.objects/rPr_/xYZN/tAKu/QM4M/.data/ObjectRepositoryTargetData/.images/.design/0f41y1mgLbUiyqof8hV6Lag",
         "contentFiles/any/any/.objects/rPr_/xYZN/tAKu/QM4M/.metadata",
         "contentFiles/any/any/.objects/rPr_/xYZN/tAKu/QM4M/.type",
-        "datanet.activities.1.0.29.nupkg.sha512",
+        "datanet.activities.1.0.30.nupkg.sha512",
         "datanet.activities.nuspec",
         "lib/net8.0-windows7.0/DataNet Activities.Core.dll",
         "lib/net8.0-windows7.0/DataNet Activities.Core.xml",
         "lib/net8.0-windows7.0/DataNet Activities.dll",
-        "lib/net8.0-windows7.0/DataNet Activities_Expressions_36213758.dll",
-        "lib/net8.0-windows7.0/DataNet Activities_Expressions_43986003.dll",
-        "lib/net8.0-windows7.0/DataNet Activities_Expressions_44893151.dll",
-        "lib/net8.0-windows7.0/DataNet Activities_Expressions_46515934.dll",
-        "lib/net8.0-windows7.0/DataNet Activities_Expressions_46562504.dll",
-        "lib/net8.0-windows7.0/DataNet Activities_Expressions_49218402.dll",
-        "lib/net8.0-windows7.0/DataNet Activities_Expressions_61141325.dll",
-        "lib/net8.0-windows7.0/DataNet Activities_Expressions_6571180.dll"
+        "lib/net8.0-windows7.0/DataNet Activities_Expressions_103653.dll",
+        "lib/net8.0-windows7.0/DataNet Activities_Expressions_26242748.dll",
+        "lib/net8.0-windows7.0/DataNet Activities_Expressions_32849502.dll",
+        "lib/net8.0-windows7.0/DataNet Activities_Expressions_38950992.dll",
+        "lib/net8.0-windows7.0/DataNet Activities_Expressions_53414263.dll",
+        "lib/net8.0-windows7.0/DataNet Activities_Expressions_5720734.dll",
+        "lib/net8.0-windows7.0/DataNet Activities_Expressions_606425.dll",
+        "lib/net8.0-windows7.0/DataNet Activities_Expressions_9556727.dll"
       ]
     },
     "DiffMatchPatch/1.0.3": {
@@ -31688,7 +31688,7 @@
   "projectFileDependencyGroups": {
     "": [],
     "net8.0-windows7.0": [
-      "DataNet.Activities >= 1.0.29 <= 1.0.29",
+      "DataNet.Activities >= 1.0.30 <= 1.0.30",
       "SystemExceptionEmail >= 1.0.4 <= 1.0.4",
       "UiPath.DocumentUnderstanding.ML.Activities >= 2.3.0 <= 2.3.0",
       "UiPath.Excel.Activities >= 3.8.1 <= 3.8.1",
@@ -31717,7 +31717,7 @@
           "DataNet.Activities": {
             "include": "Runtime",
             "target": "Package",
-            "version": "[1.0.29, 1.0.29]"
+            "version": "[1.0.30, 1.0.30]"
           },
           "SystemExceptionEmail": {
             "include": "Runtime",
