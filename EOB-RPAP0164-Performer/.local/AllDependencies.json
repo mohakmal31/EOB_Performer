@@ -31707,9 +31707,9 @@
     "restore": {
       "projectUniqueName": "PTEMS_EOB_DU Performer",
       "projectName": "PTEMS_EOB_DU Performer",
-      "projectPath": "C:\\Deloitte Workspace\\EOB_Performer\\EOB-RPAP0164-Performer\\.local",
+      "projectPath": "C:\\Workspace\\EOB-RPAP0164-Performer\\.local",
       "packagesPath": "C:\\Users\\OITCOAKMALM\\.nuget\\packages\\",
-      "outputPath": "C:\\Deloitte Workspace\\EOB_Performer\\EOB-RPAP0164-Performer\\.local"
+      "outputPath": "C:\\Workspace\\EOB-RPAP0164-Performer\\.local"
     },
     "frameworks": {
       "net8.0-windows7.0": {

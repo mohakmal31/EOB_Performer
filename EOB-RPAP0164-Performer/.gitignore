@@ -1,0 +1,22 @@
+# UiPath Studio local / machine-specific folders
+.local/
+.settings/
+.tmh/
+.debug/
+
+# Test output
+TestResults/
+
+# Coded automations build output
+bin/
+obj/
+
+# Locally built packages (feed/Orchestrator is source of truth)
+*.nupkg
+
+# Restored NuGet dependencies (uncomment if your setup restores locally)
+# packages/
+
+# Object Repository screenshots (optional — informational only)
+.screenshots/
+.project/PackageBindingsMetadata.json
